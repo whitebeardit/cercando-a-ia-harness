@@ -1,0 +1,19 @@
+# Metadados do livro (lidos pelo pandoc via --metadata-file e pelos scripts em tools/)
+title: "Cercando a IA"
+subtitle: "Como preparar um repositório para a inteligência artificial desenvolver com engenharia de verdade"
+author: "Almerindo Rehem"
+lang: pt-BR
+date: "2026"
+publisher: "Whitebeard"
+rights: "© 2026 Whitebeard. Método de spec: tlc-spec-driven © Tech Leads Club / Felipe Rodrigues, CC-BY-4.0."
+description: "Guia prático, validado em clientes, sobre onde cada informação vive num repositório, como impor as garantias de engenharia e de regras de negócio para a IA desenvolver, e quando escalar."
+isbn: ""            # impresso: ISBN gratuito do KDP na 1ª edição; e-book não usa ISBN
+trim: "7in x 10in"  # AD-002
+kit:
+  repo: "https://github.com/whitebeardit/agentic-engineering-kit"
+  path: ".private/kit.path"   # caminho do clone fica fora do git (arquivo gitignorado com uma linha; ou KIT_PATH)
+  ref: "kit--v0.5.1"
+des:
+  name: "serviço de enriquecimento de dados"   # nome anônimo do fio condutor (AD-010)
+  path: ".private/des.path"   # caminho do clone fica fora do git (arquivo gitignored com uma linha)
+  ref: "da5c1e3"

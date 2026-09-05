@@ -1,0 +1,9 @@
+$ npm run build && node tools/lab-contrato-400.cjs   # kit @ kit--v0.5.1
+HTTP 400
+{
+  "erro": "BadRequestError",
+  "mensagem": "evento fora do schema 2.1",
+  "detalhes": [
+    "/ must NOT have additional properties"
+  ]
+}

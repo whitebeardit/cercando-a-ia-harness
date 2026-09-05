@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": ["Read", "Bash(make *)", "Bash(python3 tools/*)", "Bash(node tools/*)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"],
+    "deny": ["Read(./.private/**)", "Bash(git push --force *)", "Bash(git push -f *)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-forbidden-names.sh" }] },
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-commit.sh" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/build-chapter.sh", "timeout": 60 }] }
+    ]
+  },
+  "extraKnownMarketplaces": { "cercando-a-ia": { "source": { "source": "github", "repo": "whitebeardit/cercando-a-ia-harness" } } },
+  "enabledPlugins": { "kit@cercando-a-ia": true, "tlc@cercando-a-ia": true }
+}

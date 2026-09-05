@@ -1,0 +1,51 @@
+# Guia de estilo
+
+## Voz
+Sênior e experiente, sem arrogância. Escreve quem já quebrou e reconstruiu sistemas; não quem vende. Concreto antes de
+abstrato; mecanismo antes de conselho; caso real antes de princípio. Primeira pessoa do plural para a Whitebeard ("nós"),
+primeira do singular só na abertura e no "Sobre o autor".
+
+## Estrutura de capítulo
+tensão (o que dói) → mecanismo (por que dói) → artefato (o arquivo real) → caso real → "você consegue" (o que fazer hoje)
+→ honestidade (o que ainda não sabemos). Uma frase-regra citável por capítulo.
+
+## Caixas (fenced divs)
+`.caso-real` (com atributos da política de evidência) · `.tech` "Para quem é técnico" · `.analogia` · `.honesto` "Honestidade".
+O rótulo é inserido pelo filtro como texto — não depende de CSS.
+
+**Critério da caixa `.honesto` (31/08/2026).** Ela existe para o leitor saber onde o método ainda não se sustenta —
+não para prestar contas da produção do livro. Antes de escrever uma, responda: *isto muda o que o leitor faz na
+segunda-feira, ou é bastidor da nossa operação?* Entra: lacuna do método que o capítulo ensina ("não fechamos essa
+fase e eis o que falta"), limite da evidência ("um caso não prova o padrão"), e regra que nós mesmos furamos.
+**Não entra**: pendência administrativa nossa (autorização a anexar, artefato a arquivar, tarefa em aberto), nem
+contabilidade de rodadas de revisão. O fundador removeu a caixa do cap. 80 por esse motivo: era verdadeira e não
+interessava a quem lê para aprender. Se a caixa não sobrevive à pergunta, a informação vai para `docs/`, não para
+o livro.
+Epígrafe (só na abertura e no "Sobre o autor"): `::: {.epigrafe}` com assinatura em `[— …]{.assinatura}` (sem assinatura no "Sobre o autor", onde o capítulo já identifica o autor); itálico, sem borda, sem rótulo (CSS em `styles/`).
+
+## Palavras e construções proibidas
+Enchimento: "nos dias de hoje", "cada vez mais", "é importante destacar", "nesse contexto", "com foco em resultados",
+"soluções inovadoras", "transformação digital", "gerar valor". Guru: "isso vai mudar tudo", "ninguém está falando disso",
+"o segredo", "você está fazendo tudo errado", "a IA vai substituir". Marketing: "revolucionário", "disruptivo",
+"potencialize", "jornada", "o futuro chegou". Abstratas sem mecanismo: inovação, eficiência, escalabilidade, excelência,
+potencial, valor. Também proibido no texto final: ```mermaid (figura estática no lugar).
+
+## Forma (Kindle + impresso)
+Código ≤ 88 colunas, sempre injetado. Tabelas ≤ 4 colunas (5+ viram lista no EPUB). Sem cor semântica: P&B. Figuras com
+`alt`. Capítulo ≤ 18 páginas. Títulos: sentence case. Números: "US$ 8 mil", "1,63 s" (vírgula decimal).
+
+## Figuras e ilustrações
+- **Diagrama de estrutura** (casas, fluxos, sequências) nasce de código: `assets/figuras/<nome>.mmd`, tema neutro, caixas brancas com traço
+  preto, rótulos em português, fonte ≥ 20 px no init (legível a 5,5"). Nunca ```mermaid no texto.
+- **Ilustração conceitual** (abertura de capítulo, analogia) pode ser gerada por IA, com o bloco de estilo da série (tinta P&B, fundo
+  branco puro, **zero texto** na imagem, paisagem 3:2). Entra só depois de `node tools/trace-figure.mjs` (limiar → vetor) e com
+  ferramenta, data e termos registrados em `assets/figuras/README.md`. Uma abertura por capítulo, no máximo três figuras por capítulo.
+- Toda figura tem legenda (vira alt text no EPUB) que diz o que a imagem **mostra**, não o que ela "representa". Rejeitar: foto
+  realista, cor, cartoon, texto em inglês dentro da imagem, gradiente, área grande de preto chapado.
+
+## Citações no texto
+No máximo quatro citações `[Chave, ano]` por seção **em prosa**; tabelas que citam uma fonte por linha (ferramentas, estudos) são
+estruturais e não entram na conta — o gate é a leitura, não o número.
+
+## Documentos injetados
+Documento Markdown real (contexto canônico, spec, tasks, relatório do Verifier, skill, agente) entra como **painel renderizado** (`render: doc`): cabeçalho com repositório · caminho, conteúdo formatado, sem entrar no sumário. Código (bash, yaml, python, C#) continua como bloco de código. Cru só quando a sintaxe é a lição.

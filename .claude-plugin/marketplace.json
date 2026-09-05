@@ -1,0 +1,36 @@
+{
+  "name": "cercando-a-ia",
+  "owner": {
+    "name": "Whitebeard",
+    "email": "code@whitebeard.dev"
+  },
+  "metadata": {
+    "description": "Plugins do livro \"Cercando a IA\": o kit Whitebeard (adaptação para engenharia com agentes) e o tlc-spec-driven (Tech Leads Club, CC-BY-4.0, sempre do repositório original)."
+  },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": {
+        "source": "github",
+        "repo": "whitebeardit/agentic-engineering-kit",
+        "ref": "kit--v0.5.1"
+      },
+      "description": "Kit Whitebeard de engenharia com agentes: card-intake, agentes, hooks, MCP.",
+      "license": "MIT"
+    },
+    {
+      "name": "tlc",
+      "source": {
+        "source": "git-subdir",
+        "url": "tech-leads-club/agent-skills",
+        "path": "packages/skills-catalog/skills/(development)/tlc-spec-driven",
+        "ref": "main"
+      },
+      "description": "tlc-spec-driven, Tech Leads Club. Rastreia main do original; nunca vendorizado.",
+      "author": {
+        "name": "Tech Leads Club"
+      },
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

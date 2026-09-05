@@ -1,0 +1,46 @@
+name: Errata
+description: Um erro no texto publicado do livro — o que está impresso e o que deveria estar.
+title: "Errata: cap. NN — resumo em uma linha"
+labels: [errata]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado. Uma errata confirmada entra em `docs/errata.md` e na edição seguinte. Afirmações sobre
+        ferramentas são conferidas contra a documentação citada em `docs/referencias.md`.
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Edição / formato
+      options:
+        - e-book (Kindle)
+        - impresso
+        - os dois
+    validations:
+      required: true
+  - type: input
+    id: capitulo
+    attributes:
+      label: Capítulo e seção
+      placeholder: "cap. 04, seção 5"
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página (impresso) ou posição (e-book)
+      placeholder: "p. 62"
+  - type: textarea
+    id: impresso
+    attributes:
+      label: O que está impresso
+      description: Copie o trecho como está no livro.
+    validations:
+      required: true
+  - type: textarea
+    id: correto
+    attributes:
+      label: O que deveria estar
+      description: A correção, e a fonte que a sustenta (link, comando, arquivo do kit na tag).
+    validations:
+      required: true

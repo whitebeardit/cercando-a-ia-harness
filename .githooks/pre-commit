@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# catraca local: mesmos checks do hook do agente, para quem commita sem agente. Ative: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+staged=$(git diff --cached --name-only --diff-filter=ACM | grep -v -E '^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)' || true)
+[ -z "$staged" ] && exit 0
+bash .claude/hooks/check-forbidden-names.sh --files $staged || exit 1
+python3 tools/check-evidence.py $(echo "$staged" | grep '^book/' || true) || exit 1
+python3 tools/check-forbidden-words.py $(echo "$staged" | grep '^book/' || true) || exit 1

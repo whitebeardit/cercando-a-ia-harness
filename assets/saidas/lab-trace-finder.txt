@@ -1,0 +1,13 @@
+$ npm run build && node tools/lab-trace-finder.cjs   # kit @ kit--v0.5.1
+HTTP 202 {"message":"aceito","cid":"c-7a1f3e"}
+worker: ["descartado"]
+
+$ busca por cid=c-7a1f3e   # 1 linha(s)
+  nivel     warn
+  msg       evento descartado por regra
+  ruleId    RN-ENR-001
+  motivo    descartado-documento
+  eventId   6f1c2a9e-8b3d-4c1e-9a7f-2d5b8e4c1a30
+  cid       c-7a1f3e
+  trace_id  c-7a1f3e
+  documento *******8900

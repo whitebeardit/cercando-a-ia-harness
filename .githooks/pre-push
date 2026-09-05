@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# pre-push: o remoto de PUBLICAÇÃO (whitebeardit/cercando-a-ia-harness; o antigo -publico fica arquivado) só recebe o branch `publico` como `main`.
+# `main`, `livro/m4a` e as tags carregam o histórico com caminhos locais e nomes reais — nunca vão para lá.
+# O repositório de construção é o `cercando-a-ia-livro`, e para ele tudo continua liberado.
+remote="$1"; url="$2"
+case "$url" in *whitebeardit/cercando-a-ia-harness.git|*whitebeardit/cercando-a-ia-harness|*whitebeardit/cercando-a-ia-publico.git|*whitebeardit/cercando-a-ia-publico) ;; *) exit 0 ;; esac
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_ref" ] && continue
+  if [ "$local_ref" != "refs/heads/publico" ] || [ "$remote_ref" != "refs/heads/main" ]; then
+    echo "BLOQUEADO (livro): para o remoto público só vai publico:main — tentou $local_ref → $remote_ref" >&2
+    exit 1
+  fi
+done
+exit 0

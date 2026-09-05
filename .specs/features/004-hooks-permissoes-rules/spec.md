@@ -1,0 +1,105 @@
+# Capítulo 04 — Hooks, permissões e rules: placa vs catraca Specification
+
+**Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Abre a Parte II (Garantias)
+
+## Problem Statement
+
+O `AGENTS.md` tem uma seção *Never*: "nunca edite `.env`", "nunca `git push --force`", "nunca aplique migration". O agente
+lê — e, numa sessão longa, com um erro de build na frente e uma solução à mão, ignora. Não por malícia: porque texto é
+placa, e placa só funciona para quem está prestando atenção. O capítulo separa o que é placa (contexto, rules) do que é
+catraca (hook que bloqueia antes da ação, permissão que nem pergunta, configuração que o desenvolvedor não remove, PR que
+vale sem agente) e mostra como transformar cada *Never* numa catraca — com o kit, com este livro e com os limites de
+cada ferramenta ditos com fonte.
+
+## Goals
+
+- [ ] O leitor distingue placa de catraca e sabe em qual camada cada "nunca" do seu repositório precisa estar.
+- [ ] O leitor escreve um hook que bloqueia (exit 2) e uma regra `deny`, e prova que funcionam com uma entrada de teste.
+- [ ] O leitor sabe o que a sua ferramenta não impede (Cursor sem hook pré-escrita; usuário que desabilita hooks) e o que fazer no lugar.
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+| ------- | ------ |
+| Conteúdo do `AGENTS.md` | capítulo 03 |
+| Regras de negócio com ID | capítulo 05 |
+| Contratos e revisor de contrato | capítulo 06 |
+| Plugin e marketplace | capítulo 13 |
+| Sandbox e managed settings em detalhe | sem caso real; só o que a doc diz (classe B) |
+
+---
+
+## Assumptions & Open Questions
+
+Every ambiguity is resolved or recorded here - nothing is left silently unclear.
+
+| Assumption / decision | Chosen default | Rationale | Confirmed? |
+| --------------------- | -------------- | --------- | ---------- |
+| Afirmações sobre ferramentas | só com entrada verificada em `docs/referencias.md` (evidence-checker 2026-08-30) e citação inline | política classe B | y |
+| Caso 14 (wiki) | um caso de "fail-closed por construção" em infraestrutura de conhecimento, dito como tal; sem hosts, SHAs ou nomes de produto de terceiros além do que a política permite | sanitização | y |
+| Caso 25 | uma frase, referência ao cap. 01 | não repetir | y |
+| Demonstração | captura real do hook deste livro bloqueando (exit 2) — gerada por `make saidas` | evidência executável | y |
+
+**Open questions:** none - all resolved or logged above (required before the spec is confirmed).
+
+---
+
+## User Stories
+
+### P1: Transformar "nunca" em catraca ⭐ MVP
+
+**User Story**: As a tech lead que já escreveu a seção Never do contexto canônico, I want saber quais dessas regras precisam de bloqueio mecânico, em que camada, e como provar que o bloqueio funciona so that o agente não consiga fazer o que não deve — mesmo quando "faz sentido" para ele naquela hora.
+
+**Why P1**: sem catraca, todo o resto do método depende de atenção; e o capítulo 1 mostrou que atenção não é sensor.
+
+**Acceptance Criteria** (each line is one EARS pattern):
+1. WHEN o leitor termina o capítulo THEN the chapter SHALL ter apresentado a distinção placa × catraca e as camadas (rule por caminho, hook exit 2, permissão deny, configuração gerenciada, PR) com uma figura estática  <!-- event-driven -->
+2. The chapter SHALL injetar os hooks reais do kit (`protect-paths.sh`, `guard-bash.sh`) e o `settings.json` do kit em referência pinada, e o `settings.json` deste livro por captura  <!-- ubiquitous -->
+3. WHEN o capítulo afirma comportamento de ferramenta (eventos, exit 2, precedência, managed, bypass, Cursor) THEN the chapter SHALL citar `[Chave, ano]` verificada em `docs/referencias.md` — nada além do verificado  <!-- event-driven -->
+4. The chapter SHALL mostrar uma captura real de bloqueio (JSON no stdin → exit 2 com mensagem) gerada por comando  <!-- ubiquitous -->
+5. WHEN o capítulo narra os casos 14, 15 e 34 THEN the chapter SHALL seguir estritamente as linhas citadas, sem hosts, contas ou nomes de terceiros  <!-- event-driven -->
+6. IF a ferramenta não oferece uma catraca (Cursor sem hook pré-escrita; hooks desabilitáveis pelo usuário) THEN the chapter SHALL dizer isso e indicar o fallback (desfazer + registrar; PR como gate)  <!-- unwanted-behavior -->
+7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
+8. WHEN `make check` roda THEN the chapter SHALL passar em todos os gates com exit 0  <!-- event-driven -->
+
+**Independent Test**: o leitor pega a seção Never do próprio `AGENTS.md`, classifica cada linha (placa / hook / deny / gerenciada / PR), escreve o hook para uma delas e o executa com uma entrada de teste — vê o exit 2 e a mensagem.
+
+---
+
+## Edge Cases
+
+Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria:
+- IF um hook depende de um script que o próprio agente pode editar THEN the chapter SHALL dizer que o hook do repositório é catraca contra descuido, não contra intenção — a intenção fica para a configuração gerenciada e o PR
+- IF o modo de permissão ignora hooks THEN the chapter SHALL dizer isso com fonte, e o que fazer (não usar o modo; configuração gerenciada)
+- WHEN a estimativa passa de 16 páginas THEN the chapter SHALL cortar primeiro o trecho do Cursor
+
+---
+
+## Requirement Traceability
+
+Each requirement gets a unique ID for tracking across design, tasks, and validation.
+
+| Requirement ID | Story | Phase | Status |
+| -------------- | ----- | ----- | ------ |
+| CATR-01 | P1: placa × catraca e camadas, com figura | Done | Verified |
+| CATR-02 | P1: hooks e settings reais injetados | Done | Verified |
+| CATR-03 | P1: afirmações de ferramenta com fonte | Done | Verified |
+| CATR-04 | P1: captura real do bloqueio | Done | Verified |
+| CATR-05 | P1: casos 14/15/34 estritos | Done | Verified |
+| CATR-06 | P1: o que a ferramenta não impede, com fallback | Done | Verified |
+| CATR-07 | P1: forma Kindle | Done | Verified |
+| CATR-08 | P1: gates verdes | Done | Verified |
+
+**ID format:** `[CATEGORY]-[NUMBER]` · **Status values:** Pending → In Design → In Tasks → Implementing → Verified
+**Coverage:** 8 total, 8 mapped to tasks, 0 unmapped
+
+---
+
+## Success Criteria
+
+How we know the feature is successful:
+- [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
+- [ ] `make chapter N=04` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF.
+- [ ] Zero identificadores; toda afirmação de ferramenta com citação verificada; nenhum mecanismo afirmado sem fonte (L-004).

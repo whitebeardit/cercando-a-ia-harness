@@ -1,0 +1,9 @@
+$ sed -n '1,8p' .specs/features/002-onde-cada-coisa-vive/context.md   # cercando-a-ia-livro @ 9f94fdd
+# Intake do capítulo 02 — "Onde cada coisa vive" (skill `chapter-intake`, 2026-08-29)
+
+## Definition of Ready
+| Campo | Presente? |
+|---|---|
+| Tese em uma frase | ✅ Toda informação de um repositório tem uma casa — REPO, VAULT, GERADO ou ORG — e uma regra de decisão em uma frase diz qual |
+| Público e pré-requisito | ✅ engenheiro que já usa um agente de código no dia a dia; leu a abertura (cap. 00) — ou entra direto, o capítulo se sustenta |
+| Casos reais | ✅ 9 (uma regra, um arquivo · D · vault:agentes-ia/roteamento-trilhos.md · sanitizado · anon), 17 (o canônico é o git · D · vault:agentes-ia/arquitetura-stack-agentes.md · sanitizado · anon), 21 (`pilar: null`, fonte única · D+B · vault:comercial/diario-instagram.md · sanitizado · anon), 33 (o maior cliente não estava em lugar nenhum · D · vault:clientes/cliente-f.md · sanitizado · anon · **número não usado**) |

@@ -1,0 +1,15 @@
+$ sed -n '21,34p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ 9f94fdd
+    {
+      "name": "tlc",
+      "source": {
+        "source": "git-subdir",
+        "url": "tech-leads-club/agent-skills",
+        "path": "packages/skills-catalog/skills/(development)/tlc-spec-driven",
+        "ref": "main"
+      },
+      "description": "tlc-spec-driven, Tech Leads Club. Rastreia main do original; nunca vendorizado.",
+      "author": {
+        "name": "Tech Leads Club"
+      },
+      "license": "CC-BY-4.0"
+    }

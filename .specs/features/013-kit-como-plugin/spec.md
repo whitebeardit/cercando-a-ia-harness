@@ -1,0 +1,120 @@
+# Capítulo 13 — O kit como plugin Specification
+
+**Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Abre a Parte V — Escalar
+
+## Problem Statement
+
+O leitor montou o setup de agentes num repositório: contexto canônico, hooks que bloqueiam, regras por caminho,
+skills, agentes. Agora existe um segundo repositório, e a resposta óbvia é copiar. A cópia não custa tempo — custa
+**versão**: seis meses depois ninguém sabe qual repositório tem o hook velho, e a correção feita num deles não
+alcança os outros. O capítulo troca a cópia por duas rotas de entrega com donos e gates diferentes: o que viaja com
+a pessoa (plugin, instalado de uma ref de git, que **avisa**) e o que viaja no repositório (enforcement versionado,
+revisado em PR, que **bloqueia**).
+
+## Goals
+
+- [ ] O leitor classifica cada artefato do seu setup numa das duas rotas, pela pergunta "quem quebra se faltar?".
+- [ ] O leitor publica um marketplace com fonte e ref explícitas, sabendo o preço de pinar e o de rastrear.
+- [ ] O leitor prova a instalação pelo bloqueio acontecendo, não pela lista de arquivos que apareceram.
+
+## Out of Scope
+
+| Feature | Reason |
+| ------- | ------ |
+| Casas da informação e a regra de decisão | cap. 02 — o cap. 13 começa depois da regra |
+| Modelo de eventos de hook, exit 2, precedência, managed settings, sandbox | cap. 04 |
+| A tabela de paridade Claude × Cursor | publicada inteira no cap. 04 |
+| `AGENTS.root.md`, ondas, multi-repo, `tlc-adaptacao.md` | cap. 14 — o 13 para no **segundo** repositório |
+| Quando (não) escalar, as 7 fases | cap. 15 |
+| O que cada agente e skill do kit faz | apêndice D — aqui eles são carga, não conteúdo |
+
+---
+
+## Assumptions & Open Questions
+
+| Assumption / decision | Chosen default | Rationale | Confirmed? |
+| --------------------- | -------------- | --------- | ---------- |
+| Eixo do capítulo | caso 10, inédito no livro | é o único dos quatro nunca publicado | y |
+| Caso 9 | entra **em prosa**, sem caixa | já está encaixotado no cap. 02; re-encaixotar é repetição | y |
+| Casos 17 e 18 | só por linhas de fonte **inéditas** | os caps. 01 e 02 já usaram outras linhas do mesmo arquivo | y |
+| Caso novo `livro-03` | registrado no inventário nesta feature | este repo é o 2º repo **e** o marketplace; é a prova reprodutível | y |
+| Lições do livro no kit | **consertadas antes** de escrever (kit v0.5.0) | decisão do fundador em 31/08: contar a história resolvida | y |
+| `kit_ref` | `kit--v0.5.0`; não-regressão provada por `make stats` antes/depois | o kit v0.5 só acrescenta arquivo | y |
+| Instalação por clone | o capítulo **nega** explicitamente: o repo carrega a lista, a instalação é um comando | `[Claude Code plugins, 2026]`, coluna "o que NÃO diz" | y |
+| Vocabulário de pino | `ref` = branch/tag; `sha` = commit; marketplace aceita `ref`, não `sha` | mesma ficha | y |
+| Figura | só o diagrama `duas-rotas` | decisão do fundador em 31/08 | y |
+
+**Open questions:** none - all resolved or logged above.
+
+### Implicit-requirement dimensions (Large: cada dimensão vira requisito ou N/A)
+
+| Dimension | Resolution |
+| --------- | ---------- |
+| Input validation & bounds | PLUG-05 (o script valida flag e diretório, e só isso — o gate é o PR) |
+| Failure / partial-failure states | PLUG-06 (rollback: desligar, nunca remover — remover apaga os tokens) |
+| Idempotency / retry | PLUG-05 (`copy()`: segunda execução só imprime `= mantido`) |
+| Auth boundaries & rate limits | PLUG-03 (o marketplace só é honrado após o diálogo de confiança da pasta) |
+| Concurrency / ordering | N/A |
+| Data lifecycle / expiry | PLUG-03 (pinar × rastrear; tag pode ser movida; sem lockfile) |
+| Observability | PLUG-04 (o hook do plugin avisa: ausente, duplicado, desatualizado, caminho mudou) |
+| External-dependency failure | PLUG-04 (silêncio sem rede, timeout) |
+| State-transition integrity | PLUG-06 (o pacote leva código, não estado) |
+| Personal data | N/A |
+
+---
+
+## User Stories
+
+### P1: Distribuir o setup sem clonar o setup ⭐ MVP
+
+**User Story**: As a tech lead com um segundo repositório na frente, I want distribuir o setup de agentes como pacote versionado em vez de copiar arquivos so that a correção feita uma vez alcance todos os repositórios e ninguém precise adivinhar qual deles está velho.
+
+**Acceptance Criteria** (each line is one EARS pattern):
+1. The chapter SHALL apresentar as duas rotas de entrega (o que viaja com a pessoa × o que viaja no repositório) com a pergunta de decisão "quem quebra se faltar — o desenvolvedor ou o repositório?", uma figura e um artefato real por rota  <!-- ubiquitous -->
+2. WHEN o capítulo trata do manifesto THEN the chapter SHALL mostrar as duas escolhas de coordenada (pinar uma ref × rastrear um branch) com o preço de cada uma, usando `ref` e `sha` com o significado da documentação  <!-- event-driven -->
+3. IF o texto afirmar o que o repositório entrega a quem clona THEN the chapter SHALL dizer que ele carrega a lista e a intenção, e que a instalação continua sendo um comando de cada pessoa  <!-- unwanted-behavior -->
+4. The chapter SHALL mostrar que um hook que viaja no plugin só pode avisar — nunca instalar nem bloquear — e nomear os quatro avisos, incluindo o caso em que o upstream muda de caminho  <!-- ubiquitous -->
+5. The chapter SHALL mostrar a política de implantação sem sobrescrever (`+ criado` / `= mantido`), com a segunda execução como teste, e SHALL registrar que a instalação só está feita quando o bloqueio acontece  <!-- ubiquitous -->
+6. The chapter SHALL nomear três preços do pacote: ele leva código e não estado; a primeira aplicação num alvo com história diverge; e desinstalar não é o inverso de instalar  <!-- ubiquitous -->
+7. WHEN o capítulo narra o caso 18 THEN the chapter SHALL parafrasear a versão da instância, sem citar a string exata  <!-- event-driven -->
+8. The chapter SHALL declarar numa caixa Honestidade as quatro lacunas verificáveis (canal de mão única até este capítulo; o script não avisa template novo; o drift encontrado na própria ref; a paridade do Cursor)  <!-- ubiquitous -->
+9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 16 páginas, e sem repetir trecho já publicado dos caps. 02 e 04  <!-- event-driven -->
+
+**Independent Test**: o leitor pega dois repositórios seus, escreve a rota de cada artefato do setup, publica um
+marketplace com ref explícita, roda o script duas vezes (a segunda só com `= mantido`) e prova a instalação tentando
+uma escrita que deve ser bloqueada.
+
+---
+
+## Edge Cases
+
+- IF o manifesto declarar dependência com faixa de versão THEN a resolução exige tags no formato `{plugin-name}--v{version}` no repositório da dependência
+- IF a mesma dependência puder ser pinada ou rastreada THEN a decisão vai escrita ao lado da entrada, não na cabeça de quem escolheu
+- WHEN um plugin precisa sair THEN desligar (`enabled: false`), nunca remover — remover apaga as credenciais
+
+---
+
+## Requirement Traceability
+
+| Requirement ID | Story | Phase | Status |
+| -------------- | ----- | ----- | ------ |
+| PLUG-01 | P1: as duas rotas, com figura e artefato por rota | Verified | Verified |
+| PLUG-02 | P1: pinar × rastrear, com o vocabulário da fonte | Verified | Verified |
+| PLUG-03 | P1: o que o repo entrega a quem clona (a lista, não a instalação) | Verified | Verified |
+| PLUG-04 | P1: o hook do plugin avisa, nunca instala; os quatro avisos | Verified | Verified |
+| PLUG-05 | P1: implantar sem sobrescrever; a instalação se prova pelo bloqueio | Verified | Verified |
+| PLUG-06 | P1: os três preços do pacote | Verified | Verified |
+| PLUG-07 | P1: caso 18 parafraseado | Verified | Verified |
+| PLUG-08 | P1: as quatro lacunas honestas | Verified | Verified |
+| PLUG-09 | P1: gates verdes, forma e não-repetição | Verified | Verified |
+
+**ID format:** `[CATEGORY]-[NUMBER]` · **Status values:** Pending → In Design → In Tasks → Implementing → Verified
+**Coverage:** 9 total, 9 mapped to tasks, 0 unmapped
+
+---
+
+## Success Criteria
+
+- [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`; `leitor-teste.md` com placar.
+- [ ] `make chapter N=13` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF.
+- [ ] Nenhuma diretiva repete trecho publicado; nenhuma afirmação sobre plugins fora do que a ficha sustenta.

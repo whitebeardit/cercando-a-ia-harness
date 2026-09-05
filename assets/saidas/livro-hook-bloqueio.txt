@@ -1,0 +1,3 @@
+$ printf '{"tool_input":{"file_path":"./book/x.md","content":"conta 123456789012"}}' | bash .claude/hooks/check-forbidden-names.sh; echo "exit=$?"   # cercando-a-ia-livro @ 9f94fdd
+BLOQUEADO (livro): identificador proibido em ./book/x.md → 1:123456789012 . Sanitize (make des-sync / case-sanitizer) ou registre em docs/autorizacoes/.
+exit=2

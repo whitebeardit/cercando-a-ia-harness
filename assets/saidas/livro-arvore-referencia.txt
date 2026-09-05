@@ -1,0 +1,31 @@
+$ git clone -q --branch kit--v0.5.1 https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa
+$ bash ../kit/apply.sh .   # num diretório vazio, perfil padrão · kit @ kit--v0.5.1
+kit → .
+  + criado    ./AGENTS.md
+  + criado    ./docs/definition-of-ready.md
+  + criado    ./docs/adr/0000-template.md
+  + criado    ./docs/debug-prod.md
+  + criado    ./CLAUDE.md
+  + criado    ./.claude/settings.json
+  + criado    ./.claude/hooks/protect-paths.sh
+  + criado    ./.claude/hooks/guard-bash.sh
+  + criado    ./.claude/hooks/format.sh
+  + criado    ./.claude/hooks/dotnet-format.sh
+  + criado    ./.claude/rules/contracts.md
+  + criado    ./.claude/rules/legacy.md
+
+próximos passos: (1) preencha AGENTS.md (comandos com custo, gotchas, Never, matriz de testes); (2) abra o agente e rode /context; (3) tente editar .env — deve ser bloqueado (Claude) ou revertido (Cursor).
+
+$ find . -type f | LC_ALL=C sort
+./.claude/hooks/dotnet-format.sh
+./.claude/hooks/format.sh
+./.claude/hooks/guard-bash.sh
+./.claude/hooks/protect-paths.sh
+./.claude/rules/contracts.md
+./.claude/rules/legacy.md
+./.claude/settings.json
+./AGENTS.md
+./CLAUDE.md
+./docs/adr/0000-template.md
+./docs/debug-prod.md
+./docs/definition-of-ready.md

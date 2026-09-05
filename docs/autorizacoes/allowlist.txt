@@ -1,0 +1,13 @@
+# Identificadores PRÓPRIOS (não de cliente) que o gate de nomes deve ignorar — um por linha.
+code@whitebeard.dev
+git@github.com
+noreply@anthropic.com
+# e-mails SINTÉTICOS do laboratório Node/TS (samples/enrichment-lab) — dados de teste, não são pessoas
+ana@exemplo.test
+outra@exemplo.test
+c@exemplo.test
+a@b.test
+nao@informado.com
+sem@email.com
+a@hotmail.com
+b@bol.com.br

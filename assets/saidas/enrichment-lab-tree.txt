@@ -1,0 +1,71 @@
+$ tree -a --dirsfirst -L 3 -I '<node_modules, dist, .ts, .js…>' enrichment-lab   # kit @ kit--v0.5.1
+enrichment-lab
+├── .claude
+│   ├── hooks
+│   │   ├── format.sh
+│   │   ├── guard-bash.sh
+│   │   └── protect-paths.sh
+│   ├── rules
+│   │   ├── contracts.md
+│   │   └── legacy.md
+│   └── settings.json
+├── .cursor
+│   ├── hooks
+│   │   ├── format.sh
+│   │   ├── guard-bash.sh
+│   │   └── protect-paths.sh
+│   ├── rules
+│   │   ├── contracts.mdc
+│   │   └── legacy.mdc
+│   └── hooks.json
+├── docs
+│   ├── adr
+│   │   ├── 0003-dominio-puro.md
+│   │   └── 0004-regra-no-dominio.md
+│   ├── cards
+│   │   ├── ENR-042.briefing.md
+│   │   └── ENR-042.md
+│   ├── regras
+│   │   └── enriquecimento.md
+│   └── definition-of-ready.md
+├── jest
+├── legacy
+├── .specs
+│   ├── features
+│   │   └── 001-merge-por-unidade
+│   ├── lessons.json
+│   ├── LESSONS.md
+│   └── STATE.md
+├── src
+│   ├── application
+│   ├── contracts
+│   │   ├── asyncapi.yaml
+│   │   ├── evento-ingestao.schema.json
+│   │   └── service.yaml
+│   ├── domain
+│   │   ├── cliente
+│   │   └── errors
+│   ├── infrastructure
+│   │   ├── config
+│   │   ├── contracts
+│   │   ├── memory
+│   │   ├── messaging
+│   │   └── telemetry
+│   ├── interfaces
+│   │   └── http
+│   └── __tests__
+│       ├── helpers
+│       ├── integration
+│       └── unit
+├── AGENTS.md
+├── CLAUDE.md
+├── .cursorignore
+├── .env.example
+├── .gitignore
+├── .nvmrc
+├── package.json
+├── .prettierignore
+├── .prettierrc
+├── README.md
+├── tsconfig.build.json
+└── tsconfig.json

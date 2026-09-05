@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guia do leitor
+    url: https://github.com/whitebeardit/cercando-a-ia-harness/blob/main/docs/guia-do-leitor.md
+    about: Conceito, onde vive e como reproduzir, capítulo a capítulo — leia antes de abrir uma pergunta.
+  - name: O kit (instalação e laboratórios)
+    url: https://github.com/whitebeardit/agentic-engineering-kit
+    about: Dúvidas sobre o kit em si (apply.sh, hooks, agentes, skills, laboratórios) vão no repositório do kit.

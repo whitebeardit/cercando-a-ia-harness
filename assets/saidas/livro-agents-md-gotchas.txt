@@ -1,0 +1,25 @@
+$ sed -n '/^## Gotchas/,/^## Onde/p' AGENTS.md | head -n -1   # cercando-a-ia-livro @ 9f94fdd
+## Gotchas
+- Kindle não renderiza mermaid nem cor semântica: figuras estáticas em `assets/figuras/` (SVG impresso, PNG Kindle); tabelas com ≥ 5 colunas viram lista no EPUB (`wide-tables.lua`).
+- Figuras: diagrama nasce de `.mmd` (tema neutro, P&B, `mmdc --scale 3`); ilustração gerada por IA só entra vetorizada (`node tools/trace-figure.mjs`), sem texto dentro da imagem e com proveniência em `assets/figuras/README.md`. PNG ≥ 1650 px (300 DPI em 5,5"); o PDF troca `.png` → `.svg` (`print-svg.lua`). Gate: `tools/check-figures.py`.
+- Código NUNCA é digitado à mão: só por diretiva `<!-- snip: kit:… -->` (lido em `kit.ref`) ou `<!-- snip: des:… -->` (só de `assets/des/`, já sanitizado). Linhas ≤ 88 colunas.
+- Documento Markdown injetado (AGENTS.md, spec, tasks, validation, skills, agentes): use `| render: doc` — vira painel `.documento` renderizado (títulos viram rótulos, front matter vira bloco yaml, tabelas reais). Deixe cru (sem `render`) só quando a sintaxe é a lição (esqueleto do `AGENTS.md`, front matter com `paths:`).
+- Diretiva `snip`: os campos são separados por `|`, então a regex de `start:`/`end:` **não pode conter `|`** — para ancorar numa linha de tabela use `^..CANC-04` em vez de `^\| CANC-04`. Blocos > 25 linhas quebram entre páginas (`.longo`); mantenha trechos ≤ 25 linhas. Um painel curto que deixa meia página em branco pode receber `| longo: yes` para poder quebrar.
+- Trechos do serviço real entram apenas via `make des-sync` → `assets/des/`; o clone do serviço nunca é lido direto pelo texto.
+- `book.yaml › kit.path` e `des.path` são **ponteiros** para arquivos de uma linha em `.private/` (gitignorado), ou a
+  variável `KIT_PATH`. Caminho absoluto da máquina nunca entra no git: o primeiro commit deste repositório versionou o
+  caminho do clone de um cliente, e por isso o repositório público nasce de snapshot limpo (ver `README.md`).
+- Hifenização pt-BR no Chrome headless não é garantida: `print.css` usa `text-align: left`; revisar viúvas/órfãs no PDF.
+- `make print` só regenera o HTML paginável; para inspecionar páginas rode `make pdf` (ou `make print pdf`) — checar forma num PDF velho dá falso "sem defeito".
+- `validate_state.py` do tlc lê a palavra `FAIL` em **qualquer** lugar do `validation.md` como veredito e acusa `unfilled`:
+  num registro histórico de rodada anterior, escreva o resultado por extenso ("reprovado, acima do limite").
+- **Nunca escreva a ref do kit no `title:` de um painel**: o `inject.py` a carimba sozinho a partir de `book.yaml`, e
+  título escrito à mão vira mentira de procedência no próximo bump (aconteceu: 16 arquivos diziam `kit--v0.4.0`
+  enquanto injetavam de v0.5.0). A função `titulo()` põe a tag em code span para o `--` não virar travessão na
+  impressão — sem isso, quem copia o título pede ao git uma tag que não existe.
+- **Fechar um bump do kit** = `book.yaml`, front matter `kit_ref:` dos capítulos, `marketplace.json`, `make saidas`, e um
+  `grep -rn 'kit--v0\.' .specs/STATE.md docs/inventario-casos.md docs/sumario.md` atrás de qualquer linha que chame a tag
+  velha de "atual"/"hoje" — a rodada 4 do cap. 13 achou três, envelhecidas exatamente como o capítulo avisa.
+- `pandoc` está em `~/.local/bin` (sem sudo); `epubcheck.jar` em `tools/bin/`; Chrome do sistema é usado pelo `print-pdf.mjs`.
+- Saídas reais do laboratório (`assets/saidas/lab-*.txt`, `enrichment-lab-tree.txt`) nascem de `make saidas`, que roda o laboratório Node/TS de verdade (`git archive` do kit em `kit.ref` + `npm ci` + `jest --ci`): exige Node ≥ 22 e rede na primeira vez; sem Node o script pula e mantém as saídas commitadas. Nunca edite `assets/saidas/` à mão.
+

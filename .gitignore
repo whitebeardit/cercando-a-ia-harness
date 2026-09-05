@@ -1,0 +1,12 @@
+build/
+node_modules/
+tools/node_modules/
+tools/bin/*.jar
+tools/bin/epubcheck*/
+.private/
+*.received.txt
+.DS_Store
+tools/bin/lib/
+tools/puppeteer.json
+__pycache__/
+*.pyc

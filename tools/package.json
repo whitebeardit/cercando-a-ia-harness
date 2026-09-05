@@ -1,0 +1,1 @@
+{"name":"cercando-a-ia-tools","private":true,"type":"module","dependencies":{"@mermaid-js/mermaid-cli":"^11.0.0","pagedjs":"^0.4.3","potrace":"^2.1.8","puppeteer-core":"^24.0.0"}}

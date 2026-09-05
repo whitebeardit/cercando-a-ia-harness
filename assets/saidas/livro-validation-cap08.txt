@@ -1,0 +1,13 @@
+$ sed -n '/^## Summary/,/^## Gate/p' .specs/features/008-definition-of-ready/validation.md | head -12   # cercando-a-ia-livro @ 9f94fdd
+## Summary
+
+**Overall: ✅ Ready**
+
+**Veredito**: **PASS** (rodada 2). Os dois fatos apontados na rodada 1 — "cinco" em vez de "sete" requisitos na
+caixa `lab-01`, e um "teste de arquitetura" inventado no parágrafo sobre "Nunca modificar" — foram corrigidos e
+reconferidos linha a linha contra a spec pinada do laboratório (`kit--v0.2.0`). `tasks.md` T2/T3 refletem o estado
+real (✅ Done). A leitura adversarial desta rodada testou três afirmações diferentes das da rodada 1 (padrões EARS,
+as três regras próprias de dimensionamento do porteiro do kit, e a linha da tabela Out of Scope citada em `lab-01`)
+e nenhuma foi refutada. Todos os gates determinísticos (`make check`) e o build do capítulo (`make chapter N=08`,
+`make stats`, 9,9 pp) passam. Nenhum gap bloqueante, de alta ou de média severidade permanece.
+

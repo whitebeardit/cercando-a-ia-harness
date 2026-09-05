@@ -1,0 +1,28 @@
+name: Pergunta sobre um capítulo ou mecanismo
+description: Algo do livro ou deste repositório que não ficou claro, ou que não funcionou ao reproduzir.
+title: "Pergunta: cap. NN — resumo em uma linha"
+labels: [pergunta]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes, veja `docs/guia-do-leitor.md` (conceito → onde vive → como reproduzir) e o README do kit.
+        Se o que não funcionou foi um comando, cole o comando e a saída como estão.
+  - type: input
+    id: onde
+    attributes:
+      label: Capítulo, apêndice ou arquivo
+      placeholder: "cap. 13, seção 5 · ou: .claude/hooks/check-forbidden-names.sh"
+    validations:
+      required: true
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: A pergunta, ou o que você tentou e o que aconteceu
+    validations:
+      required: true
+  - type: input
+    id: contexto
+    attributes:
+      label: Seu contexto (opcional)
+      placeholder: "stack, ferramenta de agente e versão, sistema operacional"
