@@ -1,4 +1,4 @@
-$ sed -n '1,8p' .specs/features/002-onde-cada-coisa-vive/context.md   # cercando-a-ia-livro @ 9f94fdd
+$ sed -n '1,8p' .specs/features/002-onde-cada-coisa-vive/context.md   # cercando-a-ia-livro @ b8827ec
 # Intake do capítulo 02 — "Onde cada coisa vive" (skill `chapter-intake`, 2026-08-29)
 
 ## Definition of Ready

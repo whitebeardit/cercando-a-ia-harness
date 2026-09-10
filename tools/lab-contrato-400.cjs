@@ -10,7 +10,7 @@ const srv = criarApp(s).listen(0, async () => {
   const evento = {
     schemaVersion: '2.1', type: 'CLIENTE.NOVO', origin: 'cliente:app',
     eventId: '7d2f1e1c-2b7c-4b1e-9d5c-0a1b2c3d4e5f', updatedAt: '2026-08-30T12:00:00Z',
-    documento: '52998224725', tipoPessoa: 'F',
+    documento: '12345678900', tipoPessoa: 'F',  // reprova na validação de propósito (AD-036)
     data: { cadastro: { nome: 'Ana Exemplo' } },
     campoNovo: 'que o front precisava',
   };

@@ -1,4 +1,4 @@
-$ tree -a --dirsfirst -L 3 -I '<node_modules, dist, .ts, .js…>' enrichment-lab   # kit @ kit--v0.5.1
+$ tree -a --dirsfirst -L 3 -I '<node_modules, dist, .ts, .js…>' enrichment-lab   # kit @ kit--v0.5.2
 enrichment-lab
 ├── .claude
 │   ├── hooks
@@ -25,6 +25,10 @@ enrichment-lab
 │   ├── cards
 │   │   ├── ENR-042.briefing.md
 │   │   └── ENR-042.md
+│   ├── generated
+│   │   ├── deps.md
+│   │   ├── endpoints.md
+│   │   └── eventos.md
 │   ├── regras
 │   │   └── enriquecimento.md
 │   └── definition-of-ready.md
@@ -57,6 +61,7 @@ enrichment-lab
 │       ├── helpers
 │       ├── integration
 │       └── unit
+├── tools
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── .cursorignore

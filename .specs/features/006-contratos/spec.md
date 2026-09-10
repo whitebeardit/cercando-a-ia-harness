@@ -55,7 +55,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 **Acceptance Criteria** (each line is one EARS pattern):
 1. WHEN o leitor termina o capítulo THEN the chapter SHALL ter apresentado os três mecanismos (runtime valida, CI compara, revisor lista) com a figura e um artefato real por mecanismo  <!-- event-driven -->
-2. The chapter SHALL injetar trechos do contrato real (`service.yaml`), das convenções e do schema do evento, e a rule de contratos do kit (cru: `paths:`), o record do evento público e o ADR com `enforced-by`  <!-- ubiquitous -->
+2. The chapter SHALL injetar trechos do contrato real (`service.yaml`), das convenções e do schema do evento, e a rule de contratos do kit (renderizada; o cabeçalho `paths:` está no cap. 02 — AD-029, 07/09/2026), o record do evento público e o ADR com `enforced-by`  <!-- ubiquitous -->
 3. WHEN o capítulo afirma comportamento de ferramenta (validateResponses, oasdiff, Pact, AsyncAPI, Ajv, OAS 3.0/3.1) THEN the chapter SHALL citar `[Chave, ano]` verificada — nada além  <!-- event-driven -->
 4. The chapter SHALL conter as regras citáveis "compatível ou versionado; remoção = deprecação com prazo", "contrato → produtor → consumidor" e "consumidor não encontrado não é 'não existe'"  <!-- ubiquitous -->
 5. WHEN o capítulo narra os casos 26 e 16 THEN the chapter SHALL seguir estritamente as linhas citadas, sem URLs, hosts ou nomes de ferramenta de terceiros além do permitido  <!-- event-driven -->
@@ -70,7 +70,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 ## Edge Cases
 
 Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria:
-- IF a resposta não conforma ao contrato THEN the chapter SHALL dizer o que acontece em produção segundo o artefato real (falha em runtime), não segundo a intuição
+- IF a resposta não conforma ao contrato THEN the chapter SHALL dizer o que acontece em produção segundo o artefato real — o que o validador pega e o que não pega, conferido rodando a ferramenta na versão em uso (AD-030, 07/09/2026) —, não segundo a intuição
 - IF o serviço não tem API HTTP (só eventos) THEN the chapter SHALL mostrar o contrato como schema/record versionado
 - WHEN a estimativa passa de 16 páginas THEN the chapter SHALL cortar primeiro o caso 16
 

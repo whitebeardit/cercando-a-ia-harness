@@ -1,3 +1,9 @@
+> **Nota de 09/09/2026 (revisão externa contra-verificada, plano `2026-09-09-revisao-externa-gpt-cap-10.md`)**: este
+> documento é do intake/design original (`agents/dotnet-reviewer.md`, `kit--v0.2.0`). O capítulo foi rebaseado para
+> `agents/code-reviewer.md` em `kit--v0.5.1`, e em 09/09 corrigiu o que a rodada anterior não pegou: os dois revisores
+> declaram `Bash` (não são só-leitura) e o gate de evidência não pega qualquer número. **Dívida registrada**: esta
+> feature não tem `leitor-teste.md` (22 das 27 têm) — entra antes do fechamento do M6.
+
 # Capítulo 10 — Revisor independente e evidência Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Fecha a Parte III

@@ -15,7 +15,7 @@ cada ferramenta ditos com fonte.
 
 - [ ] O leitor distingue placa de catraca e sabe em qual camada cada "nunca" do seu repositório precisa estar.
 - [ ] O leitor escreve um hook que bloqueia (exit 2) e uma regra `deny`, e prova que funcionam com uma entrada de teste.
-- [ ] O leitor sabe o que a sua ferramenta não impede (Cursor sem hook pré-escrita; usuário que desabilita hooks) e o que fazer no lugar.
+- [ ] O leitor sabe o que a sua ferramenta impede e o que não impede, com data (hook fail-open em timeout e erro; usuário que desabilita hooks; paridade entre ferramentas que muda — o Cursor passou a documentar `preToolUse` para escrita entre 30/08 e 07/09/2026) e o que fazer no lugar.
 
 ## Out of Scope
 
@@ -37,7 +37,10 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Afirmações sobre ferramentas | só com entrada verificada em `docs/referencias.md` (evidence-checker 2026-08-30) e citação inline | política classe B | y |
+| Afirmações sobre ferramentas | só com entrada verificada em `docs/referencias.md` (evidence-checker 2026-08-30; hooks do Claude Code, do Cursor e do Copilot reconferidos em 2026-09-07) e citação inline, com data no texto para o que muda | política classe B; L-023 | y |
+| Catraca 4 em produção | não existe em repositório nosso nem no serviço real (leituras de 06 e 07/09/2026: serviço real sem proteção; livro e harness privados no plano gratuito; kit público sem regra); a caixa Honestidade diz isso e o parágrafo "O PR" é condicional | L-022 | y |
+| Hook do livro fail-closed | desde 07/09/2026 nega a escrita quando não consegue ler a entrada (JSON inválido, `file_path` ausente, python3 ausente) e normaliza caminho relativo; a caixa `livro-02` restringe a prova à captura e conta a mudança | revisão externa de 07/09 (GPT04-11), verificada no script | y |
+| Paridade com o Cursor | o painel do kit (`kit--v0.5.1`) é da doc de agosto; o texto data a mudança (07/09: `preToolUse` cobre Write, `failClosed`) e anuncia a troca do fallback na próxima versão do kit | decisão do fundador: anotar agora, bump do kit depois | y |
 | Caso 14 (wiki) | um caso de "fail-closed por construção" em infraestrutura de conhecimento, dito como tal; sem hosts, SHAs ou nomes de produto de terceiros além do que a política permite | sanitização | y |
 | Caso 25 | uma frase, referência ao cap. 01 | não repetir | y |
 | Demonstração | captura real do hook deste livro bloqueando (exit 2) — gerada por `make saidas` | evidência executável | y |
@@ -60,7 +63,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo afirma comportamento de ferramenta (eventos, exit 2, precedência, managed, bypass, Cursor) THEN the chapter SHALL citar `[Chave, ano]` verificada em `docs/referencias.md` — nada além do verificado  <!-- event-driven -->
 4. The chapter SHALL mostrar uma captura real de bloqueio (JSON no stdin → exit 2 com mensagem) gerada por comando  <!-- ubiquitous -->
 5. WHEN o capítulo narra os casos 14, 15 e 34 THEN the chapter SHALL seguir estritamente as linhas citadas, sem hosts, contas ou nomes de terceiros  <!-- event-driven -->
-6. IF a ferramenta não oferece uma catraca (Cursor sem hook pré-escrita; hooks desabilitáveis pelo usuário) THEN the chapter SHALL dizer isso e indicar o fallback (desfazer + registrar; PR como gate)  <!-- unwanted-behavior -->
+6. IF a ferramenta não oferece uma catraca, ou a oferece com falha aberta (hook fail-open em timeout/erro; hooks desabilitáveis pelo usuário; paridade que mudou de data) THEN the chapter SHALL dizer isso com fonte e data e indicar o fallback (fail-closed onde existir; desfazer + registrar; PR como gate)  <!-- unwanted-behavior -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em todos os gates com exit 0  <!-- event-driven -->
 
@@ -73,7 +76,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 Edge cases are usually unwanted-behavior (IF/THEN) or boundary (WHEN) criteria:
 - IF um hook depende de um script que o próprio agente pode editar THEN the chapter SHALL dizer que o hook do repositório é catraca contra descuido, não contra intenção — a intenção fica para a configuração gerenciada e o PR
 - IF o modo de permissão ignora hooks THEN the chapter SHALL dizer isso com fonte, e o que fazer (não usar o modo; configuração gerenciada)
-- WHEN a estimativa passa de 16 páginas THEN the chapter SHALL cortar primeiro o trecho do Cursor
+- WHEN a estimativa passa de 16 páginas THEN the chapter SHALL registrar o desvio (teto de 18 do guia) e a decisão do fundador — cortar o trecho do Cursor deixou de ser opção em 07/09/2026, porque a AC 6 exige a seção de ferramentas com data
 
 ---
 
@@ -101,5 +104,5 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 
 How we know the feature is successful:
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
-- [ ] `make chapter N=04` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF.
+- [ ] `make chapter N=04` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF — **desvio aceito pelo fundador em 07/09/2026** (16,4 pp estimadas na aceitação; 16,8 depois das ressalvas da passada das fichas — abaixo do teto de 18 do guia; mesmo precedente dos caps. 02 e 03); ver `tasks.md` T4.
 - [ ] Zero identificadores; toda afirmação de ferramenta com citação verificada; nenhum mecanismo afirmado sem fonte (L-004).

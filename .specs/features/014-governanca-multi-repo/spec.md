@@ -39,7 +39,7 @@ avançar — além do que acontece quando a regra existe num repositório e não
 | Casos 30 e 31 | fora, mesmo autorizados | autorização destrava o uso, não muda o capítulo a que o caso pertence | y |
 | Caso 16 | não volta como caixa; no máximo remissão | publicado inteiro no cap. 06 | y |
 | Segundo repositório do cliente | **descrito, não mostrado** | o sanitizador cobre um repositório só; declarado na Honestidade | y |
-| Contagem de repositórios | **oito** versionam um `AGENTS.md`, dois têm `.claude/`, **um** tem o enforcement versionado | recontado no artefato com `git ls-files` e estável de `-maxdepth 4` até sem limite (L-007 e L-011); as contagens anteriores eram artefato do parâmetro de busca | y |
+| Contagem de repositórios | **dez** versionam um `AGENTS.md`, três têm `.claude/`, **dois** têm o arquivo que configura o bloqueio versionado (recontagem de 10/09/2026, com worktree e URL de remoto normalizada; a de 31/08 dava oito/dois/um) | recontado no artefato com `git ls-files` e estável de `-maxdepth 4` até sem limite (L-007 e L-011); as contagens anteriores eram artefato do parâmetro de busca | y |
 | Números | nenhum novo em `numeros.md` | contagens operacionais próprias; nenhum valor comercial (regra de 31/08) | y |
 
 **Open questions:** none - all resolved or logged above.
@@ -74,7 +74,7 @@ avançar — além do que acontece quando a regra existe num repositório e não
 4. WHEN o capítulo apresenta o analisador de impacto THEN the chapter SHALL mostrar a ordem das fontes que ele consulta (o mapa antes do código) e a guarda que recusa inventar consumidor  <!-- event-driven -->
 5. The chapter SHALL narrar duas ondas de naturezas diferentes — adoção entre times (caso 37) e produção por vertical (caso 28) — e dizer explicitamente o que as separa  <!-- ubiquitous -->
 6. IF uma regra vale para mais de um repositório THEN the chapter SHALL mostrar o caminho de promoção (decisão leve → ADR quando cruza serviços; lição → kit) e o caso real de uma regra que **ainda não subiu**  <!-- unwanted-behavior -->
-7. The chapter SHALL declarar, com medição e não com adjetivo, que o template do diretório-pai nunca foi instanciado — provado pela **assinatura do conteúdo**, porque a instalação renomeia o arquivo — e que, dos oito repositórios que versionam um `AGENTS.md`, só um versiona o enforcement  <!-- ubiquitous -->
+7. The chapter SHALL declarar, com medição e não com adjetivo, que o template do diretório-pai nunca foi instanciado — provado pela **assinatura do conteúdo**, porque a instalação renomeia o arquivo — e que, dos dez repositórios que versionam um `AGENTS.md` (recontagem de 10/09/2026), só dois versionam o arquivo que configura o bloqueio  <!-- ubiquitous -->
 8. The chapter SHALL manter zero nomes de cliente, de produto e de pessoa, e nenhum valor comercial  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 16 páginas, sem repetir trecho já publicado dos caps. 02, 06, 08 e 13  <!-- event-driven -->
 

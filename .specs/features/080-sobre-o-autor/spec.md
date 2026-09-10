@@ -50,7 +50,7 @@ escrito em primeira pessoa do singular; e é o lugar onde a bio pode citar o que
 **User Story**: As a leitor que terminou o livro, I want saber quem escreveu e o que essa pessoa realmente fez so that eu calibre quanto peso dar ao método — sem depender de currículo inflado nem de nomes que o livro não pode citar.
 
 **Acceptance Criteria** (each line is one EARS pattern):
-1. The chapter SHALL abrir com a frase do autor (P8) como epígrafe e apresentar a trajetória — 1997, RIMA, NFC-e com a liderança dividida e as 17 UFs, a fintech sem nome, o doutorado — em prosa de primeira pessoa  <!-- ubiquitous -->
+1. The chapter SHALL abrir com a frase do autor (P8) como epígrafe e apresentar a trajetória — 1997, a integração de serviços públicos em Aracaju em 2001 (sem nomear o projeto: decisão do autor, 06/09/2026), NFC-e com a liderança dividida e as 17 UFs, a fintech sem nome, o doutorado — em prosa de primeira pessoa  <!-- ubiquitous -->
 2. The chapter SHALL explicar por que a Whitebeard existe usando o padrão relatado na entrevista (consultoria que entrega relatório e não resultado; ele acabando por assumir a execução em governo, startup e big tech) e a definição aprovada da empresa  <!-- ubiquitous -->
 3. The chapter SHALL contar a origem do nome com o fecho aprovado ("Experiência suficiente para respeitar os fundamentos. Curiosidade suficiente para continuar redefinindo conceitos.") e ligar ao slogan  <!-- ubiquitous -->
 4. WHEN o capítulo trata de IA THEN the chapter SHALL registrar que o método precede o livro como prática, que este livro é a primeira formalização reprodutível dela, e que ele é vivo — não dogma  <!-- event-driven -->

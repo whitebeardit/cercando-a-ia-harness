@@ -1,7 +1,8 @@
-$ cd ~/DEV && grep -rl 'Ordem padrão entre serviços' . --include='AGENTS*.md' | sed 's|^\.|~/DEV|' | sort   # medido em 05/09/2026
+$ cd ~/DEV && grep -rl 'Ordem padrão entre serviços' . --include='AGENTS*.md' | sed 's|^\.|~/DEV|' | sort   # medido em 10/09/2026
 ~/DEV/WHITEBEARD/agentic-engineering-kit/templates/AGENTS.root.md
 
 $ # repositorios git com AGENTS.md versionado, e quantos levam o enforcement junto
-  repositorios que versionam um AGENTS.md ........ 8
-  ... que tambem tem .claude/ .................... 2
-  ... com settings.json versionado no git ........ 1
+  # universo: ate seis niveis abaixo de ~/DEV; um por remoto (URL normalizada); worktree conta
+  repositorios que versionam um AGENTS.md ........ 10
+  ... que tambem tem .claude/ .................... 3
+  ... com settings.json versionado no git ........ 2

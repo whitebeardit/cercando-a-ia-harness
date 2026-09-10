@@ -1,0 +1,91 @@
+# Fecho — O que fica quando os nomes passarem Specification
+
+**Intake**: `context.md` (DoR completo) · **Tamanho**: Medium · Fecho do livro (depois do cap. 15, antes de "Sobre o autor")
+
+## Problem Statement
+
+O livro não tem conclusão: o cap. 15 termina em três linhas depois do checklist, e o leitor que chegou até ali
+fecha o livro sem a resposta à pergunta que o próprio livro levanta na abertura — as ferramentas trocam de nome a
+cada estação; o que fica? O fecho responde com uma tabela de dez linhas (prática do livro → fundamento anterior aos
+nomes → o que foi medido → relação) e com a resposta à pergunta que um brief de pesquisa fez ao livro em 09/09/2026:
+sem os termos *harness engineering* e *loop engineering*, o argumento fica de pé? Fica — porque nunca se apoiou
+neles. E diz o que mantém a tabela honesta: um componente do cerco sai dela a cada modelo novo (cap. 15 §7).
+
+## Goals
+
+- [ ] O leitor diz, para cada mecanismo que adotou, qual é o fundamento anterior ao nome e o que foi medido — e com que relação (direta, indireta, analogia, hipótese nossa).
+- [ ] O leitor sabe o que manter quando a ferramenta ou o termo mudar: os fundamentos, não os nomes.
+- [ ] O leitor sai com a frase final do livro, que retoma a frase-regra do cap. 0.
+
+## Out of Scope
+
+| Feature | Reason |
+| ------- | ------ |
+| Método novo ou caso novo | é fecho, não capítulo de método (o "cap. 16 second brain" foi vetado em 31/08 por outro motivo) |
+| "Harness engineering" como disciplina; "loop engineering" | o primeiro é nome de 2026 para parte do que o livro faz (uma frase, com fonte); o segundo não tem fonte primária |
+| Os números industriais do brief (2–3×; Vercel 80 %; LangChain top 30 → 5) | sem métrica, n = 5, snapshot autorreportado — não passam na H.1 |
+| Citação nova | toda chave da tabela já existe em `docs/referencias.md`, conferida na Onda 2 |
+| Painel injetado, figura | não há artefato; o fecho é prosa e uma tabela |
+
+---
+
+## Assumptions & Open Questions
+
+| Assumption / decision | Chosen default | Rationale | Confirmed? |
+| --------------------- | -------------- | --------- | ---------- |
+| Posição e parte | arquivo `book/16-…`, `part: "Fecho"`, `number: 16` | o build ordena por nome; não há página de parte (conferido no PDF) | y — plano aprovado 09/09 |
+| Voz | primeira do plural; nenhuma seção numerada | como a Abertura; é fecho, não método | y |
+| A tabela | 4 colunas × 10 linhas; a coluna *Relação* usa só direta / indireta / analogia / hipótese nossa | ≤ 4 colunas no EPUB; a classificação é a do brief, mantida | y |
+| Frase final | retoma a frase-regra do cap. 0 e acrescenta "quando os nomes passarem, são as condições que ficam" | a redação final é do fundador; a spec fixa que existe e que retoma | y — reversível na revisão |
+| Contagens de capítulos em outros arquivos | atualizadas onde contam o livro inteiro (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`); `book/15:306` não muda | regra *Never*: contar no arquivo antes de escrever | y |
+
+**Open questions:** none - all resolved or logged above.
+
+---
+
+## User Stories
+
+### P1: O que fica ⭐ MVP
+
+**User Story**: As a leitor que terminou o livro, I want saber o que de cada mecanismo é engenharia anterior aos nomes e o que foi medido so that eu decida o que manter quando a ferramenta trocar de nome — sem depender do termo da estação.
+
+**Acceptance Criteria** (each line is one EARS pattern):
+1. The chapter SHALL abrir dizendo que o livro foi escrito no ano em que a indústria deu nome ao que ele descreve, que os nomes passam (remissão ao cap. 0 §7) e que o fecho lista o que fica  <!-- ubiquitous -->
+2. The chapter SHALL trazer uma tabela de **dez linhas e quatro colunas** — prática (com o capítulo), fundamento anterior aos nomes, o que foi medido, relação — cobrindo: quatro casas, placa vs catraca, porteiro/DoR, tarefa atômica com gate, testes como sensores e mutante, Verifier ≠ autor, revisor com evidência, contrato que quebra o build, o repositório decide, tirar um componente a cada modelo novo  <!-- ubiquitous -->
+3. WHEN uma célula da tabela cita uma fonte THEN the chapter SHALL usar apenas chaves `[Chave, ano]` que já existem em `docs/referencias.md` — nenhuma chave nova nesta feature  <!-- event-driven -->
+4. The chapter SHALL escrever a coluna *Relação* só com as quatro palavras do brief (direta / indireta / analogia / hipótese nossa) e explicar, em prosa, que apenas duas linhas são diretas e quais  <!-- ubiquitous -->
+5. The chapter SHALL responder à regra final do brief — sem os termos *harness engineering* e *loop engineering* o argumento fica de pé — listando os fundamentos que ficam (defesas em camadas, verificação independente, contrato como gate, especificação verificável, sensor externo como condição de parada, menor privilégio, fonte única, ironias da automação, *mutation testing*) e dizendo, com a fonte, que o nome é de fevereiro de 2026 e é convergência, não origem  <!-- ubiquitous -->
+6. The chapter SHALL fechar com o loop do cap. 15 §7 como o que mantém a tabela honesta (a cada modelo novo, tirar um componente e medir; a data em que o contexto encolhe) e com a frase final do livro, que retoma a frase-regra do cap. 0  <!-- ubiquitous -->
+7. IF o fecho afirmar uma quantidade sobre o livro (capítulos, linhas, fontes) THEN the chapter SHALL tê-la contado no arquivo antes de escrever, com o `grep` registrado na nota do autor  <!-- unwanted -->
+8. The chapter SHALL trazer uma caixa Honestidade de uma linha: nenhuma medição do cerco completo — remissão à Honestidade do cap. 1  <!-- ubiquitous -->
+9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 3 páginas impressas no PDF, ≤ 4 citações em prosa por bloco (a tabela é estrutural), e o Fecho entre o cap. 15 e "Sobre o autor" no PDF e no sumário do EPUB  <!-- event-driven -->
+10. WHEN o fecho entra THEN `docs/sumario.md`, `docs/guia-do-leitor.md`, `book/15:364` ("depois daqui são apêndices"), `book/00:187` ("cinco movimentos") e as contagens de capítulos (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`) SHALL ser atualizados, e a coluna "Caps." das fichas citadas SHALL ganhar `16`  <!-- event-driven -->
+
+**Independent Test**: um leitor que terminou o livro aponta, na tabela, o mecanismo que já usa, lê o fundamento e a medição, e diz em uma frase o que manteria se a ferramenta trocasse de nome amanhã.
+
+---
+
+## Edge Cases
+
+- IF uma linha da tabela não tiver medição THEN a célula diz "sem medição" e a relação é "hipótese nossa" — nunca uma fonte encaixada
+- IF o texto tender a resumo do livro (recontar os capítulos) THEN volta à forma da tabela: um mecanismo, um fundamento, uma medição
+- WHEN o nome *harness engineering* aparecer THEN vem com a fonte e com "parte disso", nunca como nome do método do livro
+
+---
+
+## Requirement Traceability
+
+| Requirement ID | Story | Phase | Status |
+| -------------- | ----- | ----- | ------ |
+| FECHO-01 | P1: abertura — os nomes passam | Specified | Pending |
+| FECHO-02 | P1: tabela 10 × 4 | Specified | Pending |
+| FECHO-03 | P1: só chaves existentes | Specified | Pending |
+| FECHO-04 | P1: coluna Relação e as duas diretas | Specified | Pending |
+| FECHO-05 | P1: sem os nomes, o argumento fica de pé | Specified | Pending |
+| FECHO-06 | P1: o loop e a frase final | Specified | Pending |
+| FECHO-07 | P1: quantidades contadas no arquivo | Specified | Pending |
+| FECHO-08 | P1: Honestidade de uma linha | Specified | Pending |
+| FECHO-09 | P1: gates e forma | Specified | Pending |
+| FECHO-10 | P1: o que muda fora do capítulo | Specified | Pending |
+
+**Coverage:** 10 total, 0 mapped to tasks, 0 unmapped

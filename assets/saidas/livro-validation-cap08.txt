@@ -1,4 +1,4 @@
-$ sed -n '/^## Summary/,/^## Gate/p' .specs/features/008-definition-of-ready/validation.md | head -12   # cercando-a-ia-livro @ 9f94fdd
+$ sed -n '/^## Summary/,/^## Gate/p' .specs/features/008-definition-of-ready/validation.md | head -12   # cercando-a-ia-livro @ b8827ec
 ## Summary
 
 **Overall: ✅ Ready**

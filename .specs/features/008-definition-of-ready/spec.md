@@ -1,3 +1,9 @@
+> **Nota de 08/09/2026 (revisão externa contra-verificada, plano `2026-09-08-revisao-externa-gpt-cap-08.md`)**: este
+> documento é do intake/design original (laboratório .NET, card ORD-231, `orders-sample`, `kit--v0.2.0`, "briefing de sete
+> itens"). O capítulo foi rebaseado em 30/08 para o laboratório Node/TS (`kit--v0.5.1`, card ENR-042) e, em 08/09, a
+> regra do porteiro passou a "não decide em silêncio" (três estados). Leia os critérios com essa tradução; o registro do
+> que vale está em `validation.md`.
+
 # Capítulo 08 — Definition of Ready e o porteiro Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Abre a Parte III (do card ao PR)

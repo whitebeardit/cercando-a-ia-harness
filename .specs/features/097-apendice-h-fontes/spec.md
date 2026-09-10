@@ -10,7 +10,7 @@
 
 ## Problem Statement
 
-O livro cita 48 fontes na forma `[Chave, ano]`, cada uma com classe de confiança, e afirma que número com confiança
+O livro cita 51 fontes (48 até 06/09/2026; `[METR, 2026]` entrou em 06/09, `[GitHub Docs hooks, 2026]` e `[Böckeler, 2026]` em 07/09) na forma `[Chave, ano]`, cada uma com classe de confiança, e afirma que número com confiança
 média ou baixa não entra no corpo do texto. Até a leitura de teste, essa política era invisível para o leitor: a
 tabela de referências vivia só no repositório, o livro **não imprimia bibliografia nenhuma**, e as contagens de
 confiança do apêndice estavam escritas de cabeça (34/12/2; a tabela tem 35/11/2). Um apêndice de fontes que não lista
@@ -53,8 +53,8 @@ as fontes e erra a própria contagem contradiz o que o capítulo 10 ensina sobre
 | FON-03 | H.1 tem a régua e a regra em negrito | leitura |
 | FON-04 | H.3 tem as duas URLs; H.4 separa E de F | `grep -c 'github.com/' book/97-fontes.md` ≥ 2; H.4 menciona "apêndice E" com "autorização" |
 | FON-05 | tabela A–D e os quatro atributos | leitura contra `tools/check-evidence.py` |
-| FON-06 | "produtos de clientes" | `grep -c 'produtos de clientes' book/97-fontes.md` = 1 |
-| FON-07 | 48 / 35 / 11 / 2 / três famílias / quatro linhas | script + `grep -c '^| ' book/97-fontes.md` na tabela H.3 |
+| FON-06 | "produtos de clientes" | `grep -c 'os produtos dele' book/97-fontes.md` = 1 |
+| FON-07 | 51 / 39 / 10 / 2 / três famílias / quatro linhas | script + `grep -c '^| ' book/97-fontes.md` na tabela H.3 |
 | FON-08 | gates verdes, ≤ 8 pp | `make check`, `make stats` |
 
 ## Out of Scope

@@ -16,15 +16,43 @@ REGEX = [(r"\b\d{12}\b", "<conta>"), (r"arn:aws:[A-Za-z0-9:/_.-]+", "<arn>"), (r
          (r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "<ip>"), (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", "<email>"),
          (r"https?://github\.com/[A-Za-z0-9_.-]+/", "https://github.com/<org>/"),
          (r"\b[a-z0-9-]+(\.[a-z0-9-]+)*\.com\.br\b", "<host>"), (r"\b[a-z0-9-]+\.(internal|local)\b", "<host>")]
+def documento_valido(n):
+    """CPF (11) / CNPJ (14) com dígitos verificadores corretos. Número com FORMA de documento e dígitos válidos não vai
+    para cópia sanitizada: pode ser de alguém, mesmo quando o original o chama de teste (AD-036, 09/09/2026)."""
+    if len(n) == 11:
+        if n == n[0] * 11: return False
+        for k in (9, 10):
+            d = (sum(int(n[i]) * ((k + 1) - i) for i in range(k)) * 10) % 11 % 10
+            if d != int(n[k]): return False
+        return True
+    if len(n) == 14:
+        if n == n[0] * 14: return False
+        p1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+        for pesos, pos in ((p1, 12), ([6] + p1, 13)):
+            r = sum(int(n[i]) * pesos[i] for i in range(pos)) % 11
+            if (0 if r < 2 else 11 - r) != int(n[pos]): return False
+        return True
+    return False
+def mascara_documentos(text):
+    return re.sub(r"\b(\d{11}|\d{14})\b", lambda m: "<documento>" if documento_valido(m.group(1)) else m.group(1), text)
 def sanitize(text):
     for k in sorted(mapping, key=len, reverse=True):
-        if " " in k:
+        if " " in k:  # chave de várias palavras pode atravessar uma quebra de linha no original: a troca preserva a quebra
             pat = r"\s+".join(re.escape(w) for w in k.split())
-            text = re.sub(pat, mapping[k], text)
+            def _troca(m, rep=mapping[k]):
+                s = m.group(0)
+                if "\n" not in s: return rep
+                # sem isto a substituição juntava duas linhas e a cópia sanitizada ficava com uma linha a menos que o original
+                words = rep.split(" ")
+                if len(words) < 2: return rep + "\n"
+                cut = max(1, min(len(words) - 1, round(s.index("\n") / len(s) * len(words))))
+                return " ".join(words[:cut]) + "\n" + " ".join(words[cut:])
+            text = re.sub(pat, _troca, text)
         else:  # chave de uma palavra: fronteira de palavra dos dois lados — senão "DES" casa dentro de "design"
             pre = r"(?<![A-Za-z0-9_])" if re.match(r"\w", k) else ""
             pos = r"(?![A-Za-z0-9_])" if re.search(r"\w$", k) else ""
             text = re.sub(pre + re.escape(k) + pos, mapping[k], text, flags=re.I)
+    text = mascara_documentos(text)
     for pat, rep in REGEX: text = re.sub(pat, rep, text)
     return text
 def reverse_map(path, mapping):

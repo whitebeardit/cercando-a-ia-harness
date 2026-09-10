@@ -48,4 +48,7 @@ No máximo quatro citações `[Chave, ano]` por seção **em prosa**; tabelas qu
 estruturais e não entram na conta — o gate é a leitura, não o número.
 
 ## Documentos injetados
-Documento Markdown real (contexto canônico, spec, tasks, relatório do Verifier, skill, agente) entra como **painel renderizado** (`render: doc`): cabeçalho com repositório · caminho, conteúdo formatado, sem entrar no sumário. Código (bash, yaml, python, C#) continua como bloco de código. Cru só quando a sintaxe é a lição.
+Documento Markdown real (contexto canônico, spec, tasks, relatório do Verifier, skill, agente) entra como **painel renderizado** (`render: doc`): cabeçalho com repositório · caminho, conteúdo formatado, sem entrar no sumário. Código (bash, yaml, python, C#) continua como bloco de código. Cru só o trecho em que a sintaxe é a lição — a linha de
+import `@AGENTS.md`, um cabeçalho `paths:` isolado —, e o corpo do mesmo documento vai renderizado num painel ao lado;
+o painel renderizado já preserva front matter como bloco YAML, então `paths:` e `enforced-by` continuam visíveis
+(decisão do fundador, 07/09/2026: nenhum documento Markdown inteiro sai cru).

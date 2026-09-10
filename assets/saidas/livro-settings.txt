@@ -1,4 +1,4 @@
-$ cat .claude/settings.json   # cercando-a-ia-livro @ 9f94fdd
+$ cat .claude/settings.json   # cercando-a-ia-livro @ b8827ec
 {
   "permissions": {
     "allow": ["Read", "Bash(make *)", "Bash(python3 tools/*)", "Bash(node tools/*)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"],

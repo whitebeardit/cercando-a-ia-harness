@@ -1,3 +1,10 @@
+> **Nota de 09/09/2026 (revisão externa contra-verificada, plano `2026-09-09-revisao-externa-gpt-cap-12.md`)**: as
+> referências a `kit--v0.4.0` neste documento são do intake/design original; o capítulo está em `kit--v0.5.1`. A
+> rodada de 09/09 corrigiu o aviso que faltava no replay (o serviço reprocessa e grava), os "sempre" que só valem
+> no caminho instrumentado deste serviço, a guarda de 11/14 dígitos como arame de tropeço, o `Bash` no agente e o
+> comando da captura do laboratório. Ver também AD-036: documento que passa na validação não vai para artefato de
+> exibição — o sanitizador passou a mascarar CPF/CNPJ válidos em `assets/des/`.
+
 # Capítulo 12 — Sub-agentes de logs e traceId Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Segundo e último da Parte IV

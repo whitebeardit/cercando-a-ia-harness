@@ -1,0 +1,21 @@
+$ bash tools/test-hooks.sh   # kit @ kit--v0.5.2
+test-hooks: 28 ok, 0 falha(s)
+$ grep -oE 'check "[^"]+"' tools/test-hooks.sh | sed 's/^check //'   # os casos da matriz
+"claude Write .env (relativo)"
+"claude Edit docs/generated (absoluto)"
+"claude Write snapshot (relativo)"
+"claude Write src livre"
+"cursor preToolUse Write .env"
+"cursor preToolUse Write migrations"
+"cursor preToolUse Write livre → allow"
+"cursor preToolUse Shell (sem caminho) → allow"
+"cursor beforeReadFile secrets"
+"cursor beforeReadFile livre → allow"
+"protect JSON inválido → nega"
+"protect entrada vazia → nega"
+"guard JSON inválido → nega"
+"claude Bash git push --force"
+"claude Bash npm test → passa"
+"cursor preToolUse Shell jest -u → deny"
+"cursor beforeShellExecution --no-verify"
+"cursor beforeShellExecution livre"

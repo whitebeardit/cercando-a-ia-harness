@@ -38,7 +38,7 @@ echo "livro-validation-cap08.txt: $(wc -l < assets/saidas/livro-validation-cap08
 # a conta fictícia é montada em duas partes para que este script não contenha um identificador de doze dígitos (o hook
 # de nomes o barraria no make check); a captura resultante é o único arquivo isento — ver check-forbidden-names.sh
 CONTA="123456789"; CONTA="${CONTA}012"
-{ echo "\$ printf '{\"tool_input\":{\"file_path\":\"./book/x.md\",\"content\":\"conta ${CONTA}\"}}' | bash .claude/hooks/check-forbidden-names.sh; echo \"exit=\$?\"   # cercando-a-ia-livro @ $(git rev-parse --short HEAD)"; rc=0; printf "{\"tool_input\":{\"file_path\":\"./book/x.md\",\"content\":\"conta ${CONTA}\"}}" | bash .claude/hooks/check-forbidden-names.sh 2>&1 || rc=$?; echo "exit=$rc"; } > assets/saidas/livro-hook-bloqueio.txt
+{ echo "\$ printf '{\"tool_input\":{\"file_path\":\"./book/x.md\",\"content\":\"conta ${CONTA}\"}}' | bash .claude/hooks/check-forbidden-names.sh; echo \"exit=\$?\"   # cercando-a-ia-livro @ $(sha_de .claude/hooks/check-forbidden-names.sh)"; rc=0; printf "{\"tool_input\":{\"file_path\":\"./book/x.md\",\"content\":\"conta ${CONTA}\"}}" | bash .claude/hooks/check-forbidden-names.sh 2>&1 || rc=$?; echo "exit=$rc"; } > assets/saidas/livro-hook-bloqueio.txt
 echo "livro-hook-bloqueio.txt: $(wc -l < assets/saidas/livro-hook-bloqueio.txt) linhas"
 
 # a árvore de referência de um repositório cercado — apêndice A
@@ -81,16 +81,25 @@ echo "livro-fase-5.txt: $(wc -l < assets/saidas/livro-fase-5.txt) linhas"
 # (contagens e o caminho do próprio kit: nenhum nome de cliente sai daqui)
 # P-2: o comando impresso é o comando executado, com acentos. P-3: "versionado" se afere com git ls-files, não com a
 # presença do arquivo. P-9: a medição lê a árvore de trabalho, então carimba a data, não um commit.
+# 10/09/2026 (revisão externa do cap. 14): repositório = remoto com a URL normalizada (git@ / https://, sufixo .git,
+# caixa) — a mesma origem em duas formas contava duas vezes; e `.git` pode ser ARQUIVO (worktree, submódulo), que o
+# teste de diretório pulava. O universo (seis níveis abaixo de ~/DEV) sai impresso no comentário da medição.
 {
   echo "\$ cd ~/DEV && grep -rl 'Ordem padrão entre serviços' . --include='AGENTS*.md' | sed 's|^\.|~/DEV|' | sort   # medido em $(date +%d/%m/%Y)"
   ( cd "$HOME/DEV"; grep -rl 'Ordem padrão entre serviços' . --include='AGENTS*.md' 2>/dev/null | sed 's|^\.|~/DEV|' | sort ) || true
   echo
   echo "\$ # repositorios git com AGENTS.md versionado, e quantos levam o enforcement junto"
+  echo "  # universo: ate seis niveis abaixo de ~/DEV; um por remoto (URL normalizada); worktree conta"
   ( cd "$HOME/DEV"
-    tot=0; cl=0; ver=0
+    tot=0; cl=0; ver=0; vistos=" "
     while read -r f; do
       d=$(dirname "$f")
-      if [ -d "$d/.git" ] && git -C "$d" ls-files --error-unmatch AGENTS.md >/dev/null 2>&1; then
+      if [ -e "$d/.git" ] && git -C "$d" ls-files --error-unmatch AGENTS.md >/dev/null 2>&1; then
+        # 07/09/2026: uma segunda cópia de trabalho deste livro (revisão externa) fez a contagem subir de 8 para 9 —
+        # repositório é o remoto, não o diretório; o segundo checkout do mesmo remoto não conta
+        origem=$(git -C "$d" remote get-url origin 2>/dev/null || echo "$d")
+        origem=$(printf '%s' "$origem" | sed -E 's#^(ssh://)?(git@|https?://)##; s#^([^/:]+):#\1/#; s#\.git$##' | tr '[:upper:]' '[:lower:]')
+        case "$vistos" in *" $origem "*) continue;; esac; vistos="$vistos$origem "
         tot=$((tot+1))
         if [ -d "$d/.claude" ]; then
           cl=$((cl+1))
@@ -146,9 +155,52 @@ if command -v node >/dev/null 2>&1 && [ "$(node -v | sed 's/v\([0-9]*\).*/\1/')"
     (cd "$LAB" && npm test 2>&1) | grep -E "^(Test Suites:|Tests:|Snapshots:)"; } > assets/saidas/lab-characterization-verde.txt
   { echo "\$ npm run build && node tools/lab-contrato-400.cjs   # kit @ $REF"
     (cd "$LAB" && npm run -s build >/dev/null 2>&1 && node "$OLDPWD/tools/lab-contrato-400.cjs"); } > assets/saidas/lab-contrato-400.txt
-  { echo "\$ npm run build && node tools/lab-trace-finder.cjs   # kit @ $REF"
+  # o comando impresso é o executado: o laboratório é clonado do kit e o script de demonstração vive no repositório do
+  # livro (por isso o caminho externo). Sem isso, quem copia a linha de dentro do laboratório recebe "module not found"
+  # (achado da revisão externa do cap. 12, 09/09/2026).
+  { echo "\$ cd samples/enrichment-lab && npm run build && node <repo-do-livro>/tools/lab-trace-finder.cjs   # kit @ $REF"
     (cd "$LAB" && npm run -s build >/dev/null 2>&1 && node "$OLDPWD/tools/lab-trace-finder.cjs"); } > assets/saidas/lab-trace-finder.txt
+  # v0.5.2 — três capturas novas: a casa GERADO produzida, o contrato de resposta (campo a mais → 500) e a matriz
+  # fail-closed dos hooks. Cada uma imprime o comando executado.
+  { echo "\$ npm run generate:check && head -12 docs/generated/endpoints.md   # kit @ $REF"
+    (cd "$LAB" && npm run -s generate:check 2>&1 && head -12 docs/generated/endpoints.md); } > assets/saidas/lab-generated.txt
+  { echo "\$ grep -oE \"it\\('[^']+'\" src/__tests__/integration/contrato.int.test.ts   # os dois casos (kit @ $REF)"
+    (cd "$LAB" && grep -oE "it\('[^']+'" src/__tests__/integration/contrato.int.test.ts | sed "s/^it('//; s/'$//")
+    echo "\$ npx jest --ci src/__tests__/integration/contrato.int.test.ts"
+    (cd "$LAB" && npx jest --ci src/__tests__/integration/contrato.int.test.ts 2>&1) | grep -E "^Tests:"; } > assets/saidas/lab-contrato-500.txt
+  # a matriz roda do kit inteiro na tag (tools/, hooks/ e as cópias nos samples), não só do laboratório
+  HK="$TMP/kit-hooks"; mkdir -p "$HK"; git -C "$KIT" archive "$REF" tools hooks samples/enrichment-lab/.claude samples/enrichment-lab/.cursor samples/orders-sample/.claude samples/orders-sample/.cursor | tar -x -C "$HK"
+  { echo "\$ bash tools/test-hooks.sh   # kit @ $REF"
+    (cd "$HK" && bash tools/test-hooks.sh 2>&1) | tail -1
+    echo "\$ grep -oE 'check \"[^\"]+\"' tools/test-hooks.sh | sed 's/^check //'   # os casos da matriz"
+    (cd "$HK" && grep -oE 'check "[^"]+"' tools/test-hooks.sh | sed 's/^check //'); } > assets/saidas/lab-hooks-matriz.txt
+  echo "lab-generated.txt: $(wc -l < assets/saidas/lab-generated.txt) linhas · lab-contrato-500.txt: $(wc -l < assets/saidas/lab-contrato-500.txt) · lab-hooks-matriz.txt: $(wc -l < assets/saidas/lab-hooks-matriz.txt)"
   echo "lab-characterization-primeira.txt: $(wc -l < assets/saidas/lab-characterization-primeira.txt) linhas · lab-characterization-verde.txt: $(wc -l < assets/saidas/lab-characterization-verde.txt) linhas · lab-contrato-400.txt: $(wc -l < assets/saidas/lab-contrato-400.txt) linhas · lab-trace-finder.txt: $(wc -l < assets/saidas/lab-trace-finder.txt) linhas"
 else
   echo "node ≥ 22 ausente: saídas do laboratório Node/TS mantidas" >&2
+fi
+
+# O gate determinístico do método, testado com um mutante — cap. 09.
+# Roda o validador de spec do tlc-spec-driven instalado (dependência do kit) contra a spec do laboratório e contra uma
+# cópia com um critério de aceite deliberadamente estragado. Se o mutante sobreviver, o gate não está lendo critério.
+TLC=$(ls -d "$HOME"/.claude/plugins/cache/whitebeard-kit/tlc/*/ 2>/dev/null | head -1)
+if [ -n "$TLC" ] && [ -f "$TLC/scripts/validate_spec.py" ]; then
+  V="$TLC/scripts/validate_spec.py"; VER=$(grep -m1 -E '^\s*version:' "$TLC/SKILL.md" | tr -d ' ' | cut -d: -f2)
+  WT=$(mktemp -d); git -C "$KIT" show "$REF:samples/enrichment-lab/.specs/features/001-merge-por-unidade/spec.md" > "$WT/spec.md"
+  python3 - "$WT/spec.md" <<'EOP'
+import re, sys
+p = sys.argv[1]; s = open(p, encoding="utf-8").read()
+open(p.replace("spec.md", "spec-mutante.md"), "w", encoding="utf-8").write(
+    re.sub(r"^(\s*1\.\s+).*$", r"\1O sistema deve fazer a coisa certa quando der.", s, count=1, flags=re.M))
+EOP
+  { echo "\$ python3 <tlc>/scripts/validate_spec.py spec.md            # tlc-spec-driven $VER, spec do laboratório"
+    (cd "$WT" && python3 "$V" spec.md 2>&1 | grep -v '^$')
+    echo
+    echo "# o critério 1 vira \"O sistema deve fazer a coisa certa quando der.\" — sem WHEN, sem SHALL:"
+    echo "\$ python3 <tlc>/scripts/validate_spec.py spec-mutante.md"
+    (cd "$WT" && python3 "$V" spec-mutante.md 2>&1 | grep -v '^$'); } > assets/saidas/tlc-validador-mutante.txt
+  rm -rf "$WT"
+  echo "tlc-validador-mutante.txt: $(wc -l < assets/saidas/tlc-validador-mutante.txt) linhas"
+else
+  echo "tlc-spec-driven não instalado: assets/saidas/tlc-validador-mutante.txt mantido" >&2
 fi

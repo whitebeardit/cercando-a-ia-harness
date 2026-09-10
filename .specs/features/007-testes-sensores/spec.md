@@ -1,3 +1,9 @@
+> **Nota de 07/09/2026 (revisão externa contra-verificada, plano `2026-09-07-revisao-externa-gpt-cap-07.md`)**: este
+> documento é do intake original (laboratório .NET: "anatomia" do documento de testes como artefato, `.verified.txt`,
+> Feathers "baixa-média"). O capítulo foi rebaseado em 30/08 para o laboratório Node/TS (`kit--v0.5.1`: Jest, snapshot
+> `.snap`) e, em 07/09, a "anatomia" passou a ser o teste real sanitizado; Feathers subiu a fonte primária. Leia os
+> critérios com essa tradução; o registro do que vale está em `validation.md`.
+
 # Capítulo 07 — Testes como sensores; legado: congelar antes de mexer Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Quarto e último da Parte II

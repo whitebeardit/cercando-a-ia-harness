@@ -8,9 +8,11 @@
 
 **[METR, 2025]** — METR. "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity". jul. 2025. arXiv:2507.09089 *(alta)*
 
+**[METR, 2026]** — METR. "We are Changing our Developer Productivity Experiment Design". Blog, 24 fev. 2026. https://metr.org/blog/2026-02-24-uplift-update/ (acesso 2026-09-06) *(alta)*
+
 **[Peng et al., 2023]** — Peng, S.; Kalliamvakou, E.; Cihon, P.; Demirer, M. "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot". fev. 2023. arXiv:2302.06590 *(alta)*
 
-**[Cui et al., 2025]** — Cui, Z.; Demirer, M.; Jaffe, S.; Musolff, L.; Peng, S.; Salz, T. "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers". *Management Science*, 2025 (doi 10.1287/mnsc.2025.00535; SSRN 4945566) *(alta)*
+**[Cui et al., 2026]** — Cui, Z.; Demirer, M.; Jaffe, S.; Musolff, L.; Peng, S.; Salz, T. "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers". *Management Science*, publicado online em 27 fev. 2026 (doi 10.1287/mnsc.2025.00535; versão de trabalho anterior: SSRN 4945566) *(alta)*
 
 **[Pearce et al., 2022]** — Pearce, H.; Ahmad, B.; Tan, B.; Dolan-Gavitt, B.; Karri, R. "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions". *IEEE S&P*, 2022. doi 10.1109/SP46214.2022.9833571 *(alta)*
 
@@ -42,29 +44,33 @@
 
 **[Sweller, 1988]** — Sweller, J. "Cognitive Load During Problem Solving". *Cognitive Science*, 12(2), 1988, pp. 257–285. doi 10.1207/s15516709cog1202_4 *(média)*
 
-**[Feathers, 2004]** — Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004. *(baixa)*
+**[Feathers, 2004]** — Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004 (página de créditos © 2005; ISBN 0-13-117705-2). *(alta)*
 
-**[AGENTS.md, 2026]** — agents.md — página oficial do formato. https://agents.md/ (acesso 2026-08-29); Linux Foundation, "Formation of the Agentic AI Foundation (AAIF)", 09/12/2025 *(alta)*
+**[AGENTS.md, 2026]** — agents.md — página oficial do formato. https://agents.md/ (acesso 2026-08-29; reconferido 2026-09-07, sem mudança); Linux Foundation, "Formation of the Agentic AI Foundation (AAIF)", 09/12/2025 *(alta)*
 
-**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29) *(alta)*
+**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29; reconferido 2026-09-06 e 2026-09-10) *(alta)*
 
-**[Cursor docs, 2026]** — Cursor. "Rules" e "Agent Skills" — Cursor Docs. https://cursor.com/docs/rules · https://cursor.com/docs/skills (acesso 2026-08-29) *(alta)*
+**[Codex docs, 2026]** — OpenAI. "Custom instructions with AGENTS.md" — documentação do Codex. https://learn.chatgpt.com/docs/agent-configuration/agents-md (acesso 2026-09-10; a URL developers.openai.com/codex/guides/agents-md redireciona para esta) *(alta)*
 
-**[GitHub Docs, 2026]** — GitHub. "Adding repository custom instructions for GitHub Copilot". https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot (acesso 2026-08-29); Changelog "Copilot coding agent now supports AGENTS.md", 28/08/2025 *(alta)*
+**[Cursor docs, 2026]** — Cursor. "Rules" e "Agent Skills" — Cursor Docs. https://cursor.com/docs/rules · https://cursor.com/docs/skills (acesso 2026-08-29; reconferido 2026-09-06) *(alta)*
 
-**[Gemini CLI docs, 2026]** — Google. "Provide context with GEMINI.md files" — Gemini CLI docs. https://geminicli.com/docs/cli/gemini-md/ (acesso 2026-08-29) *(alta)*
+**[GitHub Docs, 2026]** — GitHub. "Adding repository custom instructions for GitHub Copilot". https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot (acesso 2026-08-29); Changelog "Copilot coding agent now supports AGENTS.md", 28/08/2025; "Support for different types of custom instructions" — https://docs.github.com/en/copilot/reference/custom-instructions-support (acesso 2026-09-06) *(alta)*
 
-**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30) *(alta)*
+**[Gemini CLI docs, 2026]** — Google. "Provide context with GEMINI.md files" — Gemini CLI docs. https://geminicli.com/docs/cli/gemini-md/ (acesso 2026-08-29; reconferido 2026-09-07) *(alta)*
 
-**[Claude Code permissions, 2026]** — Anthropic. "Configure permissions" e "Choose a permission mode" — Claude Code Docs. https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/permission-modes · Agent SDK "Permissions" https://code.claude.com/docs/en/agent-sdk/permissions (acesso 2026-08-30) *(alta)*
+**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
 
-**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30) *(alta)*
+**[Claude Code permissions, 2026]** — Anthropic. "Configure permissions" e "Choose a permission mode" — Claude Code Docs. https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/permission-modes · Agent SDK "Permissions" https://code.claude.com/docs/en/agent-sdk/permissions (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.260 (acesso 2026-09-07) *(alta)*
 
-**[Claude Code sandbox, 2026]** — Anthropic. "Configure the sandboxed Bash tool" — Claude Code Docs. https://code.claude.com/docs/en/sandboxing (acesso 2026-08-30) *(alta)*
+**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.259 — https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (acesso 2026-09-07) *(alta)*
 
-**[Cursor hooks, 2026]** — Cursor. "Hooks" — Cursor Docs. https://cursor.com/docs/hooks (acesso 2026-08-30) *(média)*
+**[Claude Code sandbox, 2026]** — Anthropic. "Configure the sandboxed Bash tool" — Claude Code Docs. https://code.claude.com/docs/en/sandboxing (acesso 2026-08-30; reconferido 2026-09-07 — frases mantidas; CHANGELOG 2.1.257 corrigiu domínio terminado em ponto que escapava de `deniedDomains`) *(alta)*
 
-**[GitHub Docs firewall, 2026]** — GitHub. "Customizing or disabling the firewall for GitHub Copilot" — GitHub Docs. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall (acesso 2026-08-30) *(alta)*
+**[Cursor hooks, 2026]** — Cursor. "Hooks" — Cursor Docs. https://cursor.com/docs/hooks (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
+
+**[GitHub Docs firewall, 2026]** — GitHub. "Customizing or disabling the firewall for GitHub Copilot" — GitHub Docs. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
+
+**[GitHub Docs hooks, 2026]** — GitHub. "Hooks reference" e "About hooks" — GitHub Docs. https://docs.github.com/en/copilot/reference/hooks-reference · https://docs.github.com/en/copilot/concepts/agents/hooks (acesso 2026-09-07) *(alta)*
 
 **[Express OpenAPI Validator, 2026]** — cdimascio. *express-openapi-validator* — documentação (opções; "validate responses") e código-fonte `src/middlewares/openapi.response.validator.ts`. https://cdimascio.github.io/express-openapi-validator-documentation/ · https://github.com/cdimascio/express-openapi-validator (acesso 2026-08-30) *(alta)*
 
@@ -72,26 +78,60 @@
 
 **[Pact, 2026]** — Pact Foundation. docs.pact.io (início) e `pact_broker/can_i_deploy` (acesso 2026-08-30) *(alta)*
 
+**[Confluent, 2026]** — Confluent. "Schema Evolution and Compatibility" — Confluent Documentation. https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html (acesso 2026-09-10; página datada de 20/08/2026) *(alta)*
+
 **[AsyncAPI, 2026]** — AsyncAPI Initiative. asyncapi.com/docs e especificação v3.1.0 (acesso 2026-08-30) *(média)*
 
 **[Ajv, 2026]** — Ajv. `docs/json-schema.md` — https://github.com/ajv-validator/ajv (= ajv.js.org/json-schema.html) (acesso 2026-08-30) *(alta)*
 
 **[OpenAPI 3.1, 2026]** — OpenAPI Initiative. "Upgrading from OpenAPI 3.0 to 3.1" — learn.openapis.org/upgrading/v3.0-to-v3.1.html (acesso 2026-08-30) *(média)*
 
-**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit, conferida em 2026-08-29) *(alta)*
+**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) *(alta)*
 
 **[W3C Trace Context, 2021]** — W3C. "Trace Context" — W3C Recommendation, 23 nov. 2021. https://www.w3.org/TR/2021/REC-trace-context-1-20211123/ (o link "latest", https://www.w3.org/TR/trace-context/, ainda aponta para este REC — `specStatus: REC` conferido no HTML, acesso 2026-08-30) · Trace Context Level 2 continua em rascunho: Candidate Recommendation Draft de 28 mar. 2024, https://www.w3.org/TR/trace-context-2/ (`specStatus: CRD` conferido no HTML, acesso 2026-08-30) — ainda não é Recommendation *(alta)*
 
-**[OpenTelemetry, 2026]** — OpenTelemetry. "Sampling" (Concepts). https://opentelemetry.io/docs/concepts/sampling/ · "Sampling" (JavaScript). https://opentelemetry.io/docs/languages/js/sampling/ · OpenTelemetry Specification, "Trace SDK — Sampling". https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/sdk.md (acesso 2026-08-30) *(alta)*
+**[OpenTelemetry, 2026]** — OpenTelemetry. "Sampling" (Concepts). https://opentelemetry.io/docs/concepts/sampling/ · "Sampling" (JavaScript). https://opentelemetry.io/docs/languages/js/sampling/ · OpenTelemetry Specification, "Trace SDK — Sampling". https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/sdk.md (acesso 2026-08-30; relida 2026-09-09) *(alta)*
 
 **[Beyer et al., 2016]** — Beyer, B.; Jones, C.; Petoff, J.; Murphy, N. R. (eds.). *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. Texto completo gratuito: cap. 6 "Monitoring Distributed Systems", https://sre.google/sre-book/monitoring-distributed-systems/ (sumário em https://sre.google/sre-book/table-of-contents/; acesso 2026-08-30) *(alta)*
 
 **[Majors et al., 2022]** — Majors, C.; Fong-Jones, L.; Miranda, G. *Observability Engineering: Achieving Production Excellence*. O'Reilly Media, mai. 2022. ISBN 978-1-492-07644-5 *(baixa)*
 
-**[Grafana Cloud docs, 2026]** — Grafana Labs. "Understand your Grafana Cloud Metrics invoice" — Grafana Cloud documentation. https://grafana.com/docs/grafana-cloud/account-management/billing-and-usage/active-series-and-dpm/ (acesso 2026-08-30) *(alta)*
+**[Grafana Cloud docs, 2026]** — Grafana Labs. "Understand your Grafana Cloud Metrics invoice" — Grafana Cloud documentation. https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/metrics/ (a URL de 2026-08-30, `account-management/billing-and-usage/active-series-and-dpm/`, responde 301 para esta; conteúdo relido em 2026-09-09: as duas grandezas, o percentil 95 e a janela de 20 minutos continuam iguais) *(alta)*
 
 **[traceability, 2025]** — Rehem, A. *traceability — "Traceability tools - middleware and winston logger"*. Pacote npm público, versão 3.2.3, licença MIT, última publicação em 30 jun. 2025. https://www.npmjs.com/package/traceability · https://github.com/almerindo/traceability · resumo navegável gerado por IA: https://deepwiki.com/almerindo/traceability *(alta)*
 
 **[Martin, 2026]** — Martin, R. C. ("Uncle Bob"). Post (reply) no X, @unclebobmartin, 23/07/2026 11h44 UTC. https://x.com/unclebobmartin/status/2080257779395154409 (acesso 2026-08-30) *(alta)*
 
-**[Claude Code plugins, 2026]** — Anthropic. "Create plugins" · "Create and distribute a plugin marketplace" · "Plugins reference" · "Constrain plugin dependency versions" · "Settings reference" — Claude Code Docs. https://code.claude.com/docs/en/plugins · /plugin-marketplaces · /plugins-reference · /plugin-dependencies · /settings-reference (acesso 2026-08-31) *(alta)*
+**[Claude Code plugins, 2026]** — Anthropic. "Create plugins" · "Create and distribute a plugin marketplace" · "Plugins reference" · "Constrain plugin dependency versions" · "Settings reference" — Claude Code Docs. https://code.claude.com/docs/en/plugins · /plugin-marketplaces · /plugins-reference · /plugin-dependencies · /settings-reference (acesso 2026-08-31; reconferido 2026-09-07: frases mantidas — a de merge de hooks vive na página de hooks, ficha `[Claude Code hooks, 2026]`; a linha de `extraKnownMarketplaces` foi reformulada na settings-reference, mesmo sentido) *(alta)*
+
+**[Böckeler, 2026]** — Böckeler, B. "TDD inside the agent loop — theater or actual value?". Série *Exploring Gen AI* (martinfowler.com), 10 ago. 2026. https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html (acesso 2026-09-07) *(alta)*
+
+**[Faker, 2026]** — Faker. "Usage" — guia oficial, https://fakerjs.dev/guide/usage (acesso 2026-09-07) *(alta)*
+
+**[Jest, 2026]** — Jest. "Snapshot Testing" — documentação oficial, https://jestjs.io/docs/snapshot-testing (acesso 2026-09-07) *(alta)*
+
+**[ts-jest, 2026]** — ts-jest. "isolatedModules" — documentação oficial (29.4), https://kulshekhar.github.io/ts-jest/docs/getting-started/options/isolatedModules (acesso 2026-09-07) *(alta)*
+
+**[Scrum Guide, 2020]** — Schwaber, K.; Sutherland, J. *The 2020 Scrum Guide*. Nov. 2020. https://scrumguides.org/scrum-guide.html (acesso 2026-09-08) *(alta)*
+
+**[OWASP LLM01, 2025]** — OWASP. *LLM01:2025 Prompt Injection* — OWASP Top 10 for LLM Applications 2025. https://genai.owasp.org/llmrisk/llm01-prompt-injection/ (acesso 2026-09-08) *(alta)*
+
+**[Jia e Harman, 2011]** — Jia, Y.; Harman, M. "An Analysis and Survey of the Development of Mutation Testing". *IEEE Transactions on Software Engineering*, 37(5), 2011, pp. 649–678. doi 10.1109/TSE.2010.62 (acesso 2026-09-08) *(alta)*
+
+**[Kamoi et al., 2024]** — Kamoi, R.; Zhang, Y.; Zhang, N.; Han, J.; Zhang, R. "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs". *TACL*, 2024. doi 10.1162/tacl_a_00713 (acesso 2026-09-08) *(alta)*
+
+**[Cihan et al., 2025]** — Cihan, U.; İçöz, A.; Haratian, V.; Tüzün, E. "Evaluating Large Language Models for Code Review". arXiv:2505.20206, 26/05/2025 (preprint; acesso 2026-09-09) *(média)*
+
+**[Huang et al., 2024]** — Huang, J.; Chen, X.; Mishra, S.; Zheng, H. S.; Yu, A. W.; Song, X.; Zhou, D. "Large Language Models Cannot Self-Correct Reasoning Yet". *ICLR 2024*. arXiv:2310.01798v2 (acesso 2026-09-09) *(alta)*
+
+**[OpenAI, 2024]** — OpenAI. "Introducing SWE-bench Verified". 13 ago. 2024. https://openai.com/index/introducing-swe-bench-verified/ (acesso 2026-09-09, via cópia arquivada — openai.com devolve 403 a fetch automatizado) *(alta)*
+
+**[Kapoor et al., 2026]** — Kapoor, S.; Stroebl, B.; Kirgis, P.; Nadgir, N.; Siegel, Z. S. *et al.* (31 autores) "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation". arXiv:2510.11977v1, 13 out. 2025; aceito como *poster* no **ICLR 2026** (acesso 2026-09-09) *(alta)*
+
+**[Kwa et al., 2025]** — Kwa, T.; West, B.; Becker, J.; Deng, A. *et al.* (METR) "Measuring AI Ability to Complete Long Tasks". arXiv:2503.14499**v2** (30 mar. 2025). Versão atual v4 (10 jul. 2026) mudou o título para "…Long **Software** Tasks" e traz *journal-ref* NeurIPS 2025 (acesso 2026-09-09) *(alta)*
+
+**[NIST/SEMATECH, 2002]** — Heckert, N.; Filliben, J.; Croarkin, C.; Hembree, B.; Guthrie, W.; Tobias, P.; Prinz, J. *NIST/SEMATECH e-Handbook of Statistical Methods* (NIST Handbook 151), 2002 — cap. 8 "Assessing Product Reliability", cap. 8, "Series model" (seção 8.1.8, item 2). https://www.itl.nist.gov/div898/handbook/apr/section1/apr182.htm (acesso 2026-09-09) *(alta)*
+
+**[Laban et al., 2026]** — Laban, P.; Hayashi, H.; Zhou, Y.; Neville, J. "LLMs Get Lost In Multi-Turn Conversation". *ICLR 2026* (oral; Best Paper Award) · arXiv:2505.06120 (9 mai. 2025). https://proceedings.iclr.cc/paper_files/paper/2026/file/59f6421e64707225fdf5b28840679a07-Paper-Conference.pdf (acesso 2026-09-09) *(alta)*
+
+**[Hashimoto, 2026]** — Hashimoto, M. "My AI Adoption Journey". Blog, 5 fev. 2026. https://mitchellh.com/writing/my-ai-adoption-journey (acesso 2026-09-09) *(alta)*

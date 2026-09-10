@@ -38,7 +38,7 @@ for l in linhas:
 (ROOT / "docs/bibliografia.md").write_text("\n".join(fora).rstrip() + "\n", encoding="utf-8")
 
 h = (ROOT / "book/97-fontes.md").read_text(encoding="utf-8")
-m = re.search(r"São \*\*(\d+)\*\*\s+referências.*?(\d+) altas, (\d+) médias, (\d+) baixas", h, re.S)
+m = re.search(r"São \*\*(\d+)\*\*\s+referências.*?(\d+) altas?, (\d+) médias?, (\d+) baixas?", h, re.S)
 if not m:
     sys.exit("bibliografia: não achei no apêndice H a frase 'São **N** referências … N altas, N médias, N baixas'")
 dito = tuple(int(x) for x in m.groups()); medido = (len(linhas), tally["alta"], tally["média"], tally["baixa"])

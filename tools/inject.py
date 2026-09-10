@@ -97,7 +97,11 @@ def titulo(t):
     for tag in re.findall(r"\b([a-z0-9-]+--v[0-9][0-9.]*)", t):
         if tag != M["kit_ref"]:
             raise ValueError(f"título carimba `{tag}` à mão, mas o kit fixado é `{M['kit_ref']}` — use {{ref}}: {t!r}")
-    return re.sub(r"(?<!`)\b([a-z0-9-]+--v[0-9][0-9.]*)(?!`)", r"`\1`", t)
+    t = re.sub(r"(?<!`)\b([a-z0-9-]+--v[0-9][0-9.]*)(?!`)", r"`\1`", t)
+    # `_` fora de code span é ênfase para o pandoc: `src/__tests__/` virava `src/tests/` no título impresso
+    # (rodada 4 do cap. 07, 07/09/2026). Escapa só fora dos crases, onde o pandoc já lê literal.
+    partes = t.split("`")
+    return "`".join(seg.replace("_", "\\_") if i % 2 == 0 else seg for i, seg in enumerate(partes))
 def render(kind, first, kv):
     if kind == "snip":
         text, origin = read_source(first)

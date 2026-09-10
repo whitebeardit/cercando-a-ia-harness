@@ -128,6 +128,96 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/094-perfil-node-ts/validation.md
 - last seen: 2026-09-04T10:07:11Z
 
+### L-020 - Gate que declara não cobrir uma forma é onde a lição reincide: o check-capturas listava os blocos inline como 'não conferidos' e foi neles que um cut escondido cortou o settings.json do cap. 4 e quatro capturas do laboratório — cobertura declarada vira a próxima tarefa, não uma nota; e ao ampliar o gate, rode-o antes de consertar, para que o conserto seja medido.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools/` · harmful: 0
+- features: 004-hooks-permissoes-rules
+- evidence: tools/check-capturas.py:9 (tools/)
+- last seen: 2026-09-06T00:45:52Z
+
+### L-021 - Sensor que mede o próprio processo mente em silêncio: o placar de rodadas do cap. 10 lia 'rodada 11' como 1 e contava menções a rodadas de outros capítulos, e nenhum gate lê captura velha (check-capturas compara o gerador consigo mesmo) — quando o gerador de uma captura muda, a captura é regerada no mesmo commit, e a rodada do capítulo que imprime um placar reconta o placar contra a fonte.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `assets/saidas/` · harmful: 0
+- features: 010-revisor-independente
+- evidence: tools/capture-tree.sh:28 (assets/saidas/)
+- last seen: 2026-09-06T00:45:52Z
+
+### L-022 - Garantia 'da plataforma' (proteção de branch, política gerenciada, ruleset) só entra no texto lida na plataforma, com data: a correção da rodada 3 do cap. 1 atribuiu o bloqueio do merge à proteção de branch sem conferir, e a API mostrou a main do serviço real sem proteção uma semana depois — nada disso está em arquivo do repositório, a evidência é a saída da API sanitizada.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/` · harmful: 0
+- features: 001-fundacao-antes-do-agente
+- evidence: book/01-fundacao-antes-do-agente.md:185 (book/)
+- last seen: 2026-09-06T22:35:01Z
+
+### L-023 - Fonte dinâmica conferida numa data é retrato, não garantia: o evidence-checker de agosto confirmou as frases citadas e não viu a atualização da METR (fev/2026) nem a auto memory na mesma página do Claude Code que citava — para toda fonte de classe B/C, procure o que a organização publicou depois da data citada antes de fechar a edição, e registre 'nada posterior' quando não houver.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `docs/referencias.md` · harmful: 0
+- features: 097-apendice-h-fontes
+- evidence: docs/referencias.md:13 (docs/referencias.md)
+- last seen: 2026-09-06T22:35:01Z
+
+### L-024 - Cópia sanitizada tem que preservar a forma do original: o sanitizador juntava duas linhas quando um nome mapeado atravessava a quebra de linha, as cópias ficaram com uma linha a menos e a contagem do capítulo foi conferida contra o artefato errado — compare número e comprimento das linhas do sanitizado com o original na ref pinada, e trate diferença fora das trocas de nome como falha.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools/` · harmful: 0
+- features: 003-agents-md
+- evidence: tools/sanitize-des.py:22 (tools/)
+- last seen: 2026-09-06T22:35:01Z
+
+### L-025 - Hook que deixa passar o que não entende é placa, não catraca: entrada ilegível, caminho fora do formato esperado ou interpretador ausente devem negar (fail-closed) — e a doc da ferramenta diz que timeout e exit ≠ 2 não bloqueiam por si sós, então a prova do hook inclui os casos de falha, não só o feliz.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `.claude/hooks/` · harmful: 0
+- features: 004-hooks-permissoes-rules
+- evidence: .claude/hooks/check-forbidden-names.sh:31 (.claude/hooks/)
+- last seen: 2026-09-07T14:21:09Z
+
+### L-026 - O que uma ferramenta 'não impede' é classe B e envelhece para a frente: a paridade Cursor × Claude Code virou falsa em uma semana — toda comparação entre ferramentas leva produto, superfície, evento, comportamento em falha e data, e o kit que a codifica precisa de versão nova quando a doc muda.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `docs/referencias.md` · harmful: 0
+- features: 004-hooks-permissoes-rules
+- evidence: docs/referencias.md:42 (docs/referencias.md)
+- last seen: 2026-09-07T14:21:09Z
+
+### L-027 - Frase 'literal' se confere por busca exata na fonte (texto ou git log -S no repositório), não por resumo do fetch: a ficha do middleware de contratos registrou em agosto uma mensagem de erro que nunca existiu no código, e o capítulo a citou entre aspas por uma semana.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `docs/referencias.md` · harmful: 0
+- features: 006-contratos
+- evidence: docs/referencias.md:45 (docs/referencias.md)
+- last seen: 2026-09-07T16:05:04Z
+
+### L-028 - Armadilha escrita no contexto canônico do cliente sobre o que a ferramenta faz é afirmação, não evidência: o livro repetiu 'campo novo sem contrato falha em runtime' por uma rodada, e um experimento de cinco minutos com a versão fixada no lockfile mostrou que objeto sem additionalProperties: false aceita campo a mais — garantia de ferramenta se prova rodando a ferramenta na versão em uso, não lendo quem a configurou.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/,assets/des/` · harmful: 0
+- features: 006-contratos
+- evidence: book/06-contratos.md:61 (assets/des/CLAUDE.md:119) (book/,assets/des/)
+- last seen: 2026-09-07T23:18:41Z
+
+### L-029 - Regex de identificador precisa de fronteira que exclua ponto decimal e letra, não só \b: doze dígitos aparecem em coordenada de SVG gerado e em código de catálogo, e o gate reprovou uma figura correta — teste a regex contra um falso positivo de cada classe antes de fechá-la.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `.claude/hooks/` · harmful: 0
+- features: 004-hooks-permissoes-rules
+- evidence: .claude/hooks/check-forbidden-names.sh:17 (assets/figuras/quatro-casas.svg) (.claude/hooks/)
+- last seen: 2026-09-08T13:12:38Z
+
+### L-030 - Gate que só sabe dizer 'zero erros' precisa de um mutante para provar que enxerga: o validador de spec do método não leu um critério em nenhuma das 27 specs deste livro, porque o cabeçalho que o próprio template gera não casa a regex — teste todo gate herdado com uma entrada deliberadamente quebrada antes de citá-lo como garantia.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `.specs/,tools/` · harmful: 0
+- features: 009-do-plano-ao-verifier
+- evidence: assets/saidas/tlc-validador-mutante.txt (tlc-spec-driven 3.3.0 validate_spec.py) (.specs/,tools/)
+- last seen: 2026-09-09T02:02:39Z
+
+### L-031 - Edição que aborta numa asserção não grava nada: confira a correção no artefato (o arquivo, o PDF), nunca no comando que você acha que rodou — reportei um bloqueante como corrigido depois de um script que morreu antes do write.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book/,tools/` · harmful: 0
+- features: 009-do-plano-ao-verifier
+- evidence: book/09-do-plano-ao-verifier.md:164 (rodada 4 → reverificação) (book/,tools/)
+- last seen: 2026-09-09T02:36:14Z
+
+### L-032 - Reformatar arquivo inteiro por script trata metadado como prosa: o reenrolamento juntou o front matter YAML de dois capítulos e ele saiu impresso no PDF e no EPUB, com make check e check-forma em zero — toda transformação em massa precisa de um gate que conheça a estrutura do arquivo, não só o conteúdo.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book/,tools/` · harmful: 0
+- features: 010-revisor-independente
+- evidence: book/09-do-plano-ao-verifier.md:1 e book/10-revisor-independente.md:1 (commit c20b1ca) (book/,tools/)
+- last seen: 2026-09-09T11:16:56Z
+
+### L-033 - Regex de limpeza com count=0 apaga tudo o que casa, inclusive o que você não viu: um sub() que eu tinha deixado no script para tirar prefixos removeu a palavra 'Não' de uma ressalva e inverteu o sentido da ficha — toda edição por script precisa de diff lido antes do commit, e sub() de limpeza precisa de count explícito.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `docs/,tools/` · harmful: 0
+- features: 011-ruido-para-sinal
+- evidence: docs/referencias.md:53 (rodada 3 → reverificação) (docs/,tools/)
+- last seen: 2026-09-09T12:44:12Z
+
+### L-034 - Contra-verificar o achado não basta: o conteúdo da correção também precisa de fonte — adotei de uma revisão externa a frase 'publica o evento de saída' e o serviço é pull-only, então escrevi um fato falso ao consertar um problema real.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/,.specs/plans/` · harmful: 0
+- features: 012-busca-por-traceid
+- evidence: book/12-busca-por-traceid.md:105 (rodada 5) (book/,.specs/plans/)
+- last seen: 2026-09-09T18:30:18Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

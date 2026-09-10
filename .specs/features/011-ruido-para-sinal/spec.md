@@ -1,3 +1,9 @@
+> **Nota de 09/09/2026 (revisão externa contra-verificada, plano `2026-09-09-revisao-externa-gpt-cap-11.md`)**: as
+> referências a versões anteriores do kit neste documento são do intake/design original; o capítulo está em
+> `kit--v0.5.1`. A rodada de 09/09 corrigiu três contradições internas (o fluxo raro, a lista de spans e a tabela de
+> métricas), a unidade de cobrança, o amostrador depreciado e o "agente que só lê". `svc-08` saiu de `cases`: não há
+> caixa com esse identificador — o serviço entra por painéis injetados.
+
 # Capítulo 11 — Ruído → sinal: telemetria com dono e custo Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Primeiro da Parte IV

@@ -35,8 +35,10 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Exemplo central | RN-ORD-012 no laboratório (único com os quatro lugares verificáveis) | rastreável na tag | y |
-| Serviço real | motor de merge: as regras vivem no cabeçalho de uma função pura com referência à spec; os casos dourados são testes nomeados — "o mesmo mecanismo, com números de seção no lugar de IDs" | fidelidade | y |
+| Exemplo central | RN-ENR-004 no laboratório Node/TS (`kit--v0.5.1`; única regra `verified`, com os quatro lugares verificáveis) — era RN-ORD-012/C# em `kit--v0.2.0` até o rebase de 30/08/2026 (AD-014, rodada 3); `context.md` e `design.md` são do intake original e foram anotados em 07/09/2026 | rastreável na tag | y |
+| Alcance das promessas (07/09/2026) | "o teste é a evidência" (não prova); `verified` = evidência no escopo do teste; o `grep` confirma presença, não equivalência; o teste de arquitetura é sensor — bloqueia só como check obrigatório da esteira (cap. 04); serviço real = rastreabilidade parcial; casos motivam, não medem; hipóteses rotuladas (caso 8); ciclo de vida do ID no exercício | revisão externa contra-verificada (plano `2026-09-07-revisao-externa-gpt-cap-05.md`) | y |
+| Frase da Thoughtworks no painel da skill | a fonte existe — Böckeler (Thoughtworks), "TDD inside the agent loop", série Exploring Gen AI — e diz o que o kit resume; ficha `[Böckeler, 2026]` e uma frase no §7; issue no kit para a skill citar | política classe C: claim de pesquisa impresso exige ficha, mesmo injetado | y |
+| Serviço real | motor de merge: as regras vivem no cabeçalho de uma função pura com referência à spec; os casos dourados são testes nomeados — "o mesmo objetivo, outro mecanismo": rastreabilidade parcial, sem identificador único nos quatro lugares (07/09/2026) | fidelidade | y |
 | Casos 8, 20, 22 | curtos, uma lição cada (regra mal lida; operação irreversível sem regra escrita; convenção que virou comando) | ritmo | y |
 | Honestidade | as regras `inferred` do laboratório ficam visíveis no painel — é o estado real | não maquiar | y |
 
@@ -58,7 +60,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo cita EARS THEN the chapter SHALL citar `[Mavin et al., 2009]` conforme a confiança registrada  <!-- event-driven -->
 4. WHEN o capítulo cita o serviço real THEN the chapter SHALL usar só trechos de `assets/des/src/…` (sanitizados) em caixa `.caso-real`, dizendo que lá os IDs são seções da spec e casos numerados  <!-- event-driven -->
 5. WHEN o capítulo narra os casos 8, 20 e 22 THEN the chapter SHALL seguir estritamente as linhas citadas, sem nomes de clientes, provedores ou produtos de terceiros, sem números  <!-- event-driven -->
-6. IF o laboratório tem regras sem teste (`inferred`) THEN the chapter SHALL mostrar isso como está e explicar a confiança, em vez de esconder  <!-- unwanted-behavior -->
+6. IF o laboratório tem regras sem teste completo (`inferred` = lida do código, sem prova completa) THEN the chapter SHALL mostrar isso como está e explicar a confiança — `verified` como evidência no escopo do teste, não prova da regra —, em vez de esconder  <!-- unwanted-behavior -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em todos os gates com exit 0  <!-- event-driven -->
 

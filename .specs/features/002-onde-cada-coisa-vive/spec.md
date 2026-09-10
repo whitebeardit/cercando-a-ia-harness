@@ -34,7 +34,8 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| As quatro casas bastam | REPO, VAULT, GERADO, ORG — sem quinta casa "pessoal" (`CLAUDE.local.md`, `~/.claude`) | pessoal não é da empresa; citar como nota, não como casa | y |
+| As quatro casas bastam | REPO, VAULT, GERADO, ORG — sem quinta casa "pessoal" (`CLAUDE.local.md`, `~/.claude`, a auto memory do Claude Code) | pessoal não é da empresa; citar como nota, não como casa; auto memory acrescentada em 06/09/2026 pela doc oficial | y |
+| As casas são modelo do livro | o texto diz "modelo deste livro, não padrão da indústria"; ORG definida por quem pode remover, não pelo tamanho do dano; VAULT consultado por MCP ou pasta compartilhada | revisão externa de 06/09/2026 | y |
 | O serviço real aparece anônimo | "um serviço de enriquecimento de dados em produção" | AD-010 | y |
 | Caso 33 sem número | usar "o maior cliente" sem valores | números exigem aprovação | y |
 | Casa GERADO sem exemplo executado | declarar em caixa Honestidade; mostrar só o que o kit descreve (`docs/generated/`) | não inventar artefato | y |

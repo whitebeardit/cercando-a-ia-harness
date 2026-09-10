@@ -1,3 +1,10 @@
+> **Nota de 08/09/2026 (revisão externa contra-verificada, plano `2026-09-08-revisao-externa-gpt-cap-09.md`)**: este
+> documento é do intake/design original (laboratório .NET: ORD-231, `orders-sample`, CANC-0n, RN-ORD-012, `kit--v0.2.0`).
+> O capítulo foi rebaseado em 30/08 para o laboratório Node/TS (`kit--v0.5.1`, feature ENR-042, critérios ING-01..07) e,
+> em 08/09, corrigiu o que a rodada de 30/08 herdou do .NET: a tabela "evidência ou zero" existe no laboratório antigo,
+> não no atual, e o gate determinístico do método foi testado com um mutante (L-030). Leia os critérios com essa
+> tradução; o registro do que vale está em `validation.md`.
+
 # Capítulo 09 — Do plano ao Verifier Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Meio da Parte III

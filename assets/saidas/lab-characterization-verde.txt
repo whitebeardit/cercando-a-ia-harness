@@ -1,4 +1,4 @@
-$ npm test   # com o baseline aprovado por um humano (kit @ kit--v0.5.1)
-Test Suites: 9 passed, 9 total
-Tests:       44 passed, 44 total
+$ npm test   # com o baseline aprovado por um humano (kit @ kit--v0.5.2)
+Test Suites: 12 passed, 12 total
+Tests:       51 passed, 51 total
 Snapshots:   1 passed, 1 total

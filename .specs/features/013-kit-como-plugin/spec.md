@@ -1,3 +1,9 @@
+> **Nota de 10/09/2026 (revisão externa contra-verificada, plano `2026-09-10-revisao-externa-gpt-cap-13.md`)**: as
+> referências a `kit--v0.5.0`/`v0.5.1` neste documento são históricas; o capítulo está em `kit--v0.5.2`. A rodada de
+> 10/09 corrigiu o que o texto dizia sobre o instalador (quatro defeitos provados por experimento na tag; issues kit#10–#12
+> para a v0.5.3), os escopos de instalação, a atualização não automática do catálogo de terceiros, o sensor de versão
+> e a política desligar × remover com a ferramenta atual.
+
 # Capítulo 13 — O kit como plugin Specification
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Abre a Parte V — Escalar

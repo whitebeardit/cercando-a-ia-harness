@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 20,
+  "next_id": 35,
   "lessons": [
     {
       "id": "L-001",
@@ -346,6 +346,276 @@
       ],
       "created": "2026-09-04T10:07:11Z",
       "last_seen": "2026-09-04T10:07:11Z"
+    },
+    {
+      "id": "L-020",
+      "key": "gate_fail::gate que declara nao cobrir uma forma e onde a licao reincide o check capturas listava os blocos inline como nao conferidos e foi neles que um cut escondido cortou o settings json do cap 4 e quatro capturas do laboratorio cobertura declarada vira a proxima tarefa nao uma nota e ao ampliar o gate rode o antes de consertar para que o conserto seja medido",
+      "text": "Gate que declara não cobrir uma forma é onde a lição reincide: o check-capturas listava os blocos inline como 'não conferidos' e foi neles que um cut escondido cortou o settings.json do cap. 4 e quatro capturas do laboratório — cobertura declarada vira a próxima tarefa, não uma nota; e ao ampliar o gate, rode-o antes de consertar, para que o conserto seja medido.",
+      "signal": "gate_fail",
+      "scope": "tools/",
+      "status": "candidate",
+      "features": [
+        "004-hooks-permissoes-rules"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/check-capturas.py:9 (tools/)"
+      ],
+      "created": "2026-09-06T00:45:52Z",
+      "last_seen": "2026-09-06T00:45:52Z"
+    },
+    {
+      "id": "L-021",
+      "key": "gate_fail::sensor que mede o proprio processo mente em silencio o placar de rodadas do cap 10 lia rodada 11 como 1 e contava mencoes a rodadas de outros capitulos e nenhum gate le captura velha check capturas compara o gerador consigo mesmo quando o gerador de uma captura muda a captura e regerada no mesmo commit e a rodada do capitulo que imprime um placar reconta o placar contra a fonte",
+      "text": "Sensor que mede o próprio processo mente em silêncio: o placar de rodadas do cap. 10 lia 'rodada 11' como 1 e contava menções a rodadas de outros capítulos, e nenhum gate lê captura velha (check-capturas compara o gerador consigo mesmo) — quando o gerador de uma captura muda, a captura é regerada no mesmo commit, e a rodada do capítulo que imprime um placar reconta o placar contra a fonte.",
+      "signal": "gate_fail",
+      "scope": "assets/saidas/",
+      "status": "candidate",
+      "features": [
+        "010-revisor-independente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/capture-tree.sh:28 (assets/saidas/)"
+      ],
+      "created": "2026-09-06T00:45:52Z",
+      "last_seen": "2026-09-06T00:45:52Z"
+    },
+    {
+      "id": "L-022",
+      "key": "spec_precision_gap::garantia da plataforma protecao de branch politica gerenciada ruleset so entra no texto lida na plataforma com data a correcao da rodada 3 do cap 1 atribuiu o bloqueio do merge a protecao de branch sem conferir e a api mostrou a main do servico real sem protecao uma semana depois nada disso esta em arquivo do repositorio a evidencia e a saida da api sanitizada",
+      "text": "Garantia 'da plataforma' (proteção de branch, política gerenciada, ruleset) só entra no texto lida na plataforma, com data: a correção da rodada 3 do cap. 1 atribuiu o bloqueio do merge à proteção de branch sem conferir, e a API mostrou a main do serviço real sem proteção uma semana depois — nada disso está em arquivo do repositório, a evidência é a saída da API sanitizada.",
+      "signal": "spec_precision_gap",
+      "scope": "book/",
+      "status": "candidate",
+      "features": [
+        "001-fundacao-antes-do-agente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/01-fundacao-antes-do-agente.md:185 (book/)"
+      ],
+      "created": "2026-09-06T22:35:01Z",
+      "last_seen": "2026-09-06T22:35:01Z"
+    },
+    {
+      "id": "L-023",
+      "key": "spec_precision_gap::fonte dinamica conferida numa data e retrato nao garantia o evidence checker de agosto confirmou as frases citadas e nao viu a atualizacao da metr fev 2026 nem a auto memory na mesma pagina do claude code que citava para toda fonte de classe b c procure o que a organizacao publicou depois da data citada antes de fechar a edicao e registre nada posterior quando nao houver",
+      "text": "Fonte dinâmica conferida numa data é retrato, não garantia: o evidence-checker de agosto confirmou as frases citadas e não viu a atualização da METR (fev/2026) nem a auto memory na mesma página do Claude Code que citava — para toda fonte de classe B/C, procure o que a organização publicou depois da data citada antes de fechar a edição, e registre 'nada posterior' quando não houver.",
+      "signal": "spec_precision_gap",
+      "scope": "docs/referencias.md",
+      "status": "candidate",
+      "features": [
+        "097-apendice-h-fontes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/referencias.md:13 (docs/referencias.md)"
+      ],
+      "created": "2026-09-06T22:35:01Z",
+      "last_seen": "2026-09-06T22:35:01Z"
+    },
+    {
+      "id": "L-024",
+      "key": "gate_fail::copia sanitizada tem que preservar a forma do original o sanitizador juntava duas linhas quando um nome mapeado atravessava a quebra de linha as copias ficaram com uma linha a menos e a contagem do capitulo foi conferida contra o artefato errado compare numero e comprimento das linhas do sanitizado com o original na ref pinada e trate diferenca fora das trocas de nome como falha",
+      "text": "Cópia sanitizada tem que preservar a forma do original: o sanitizador juntava duas linhas quando um nome mapeado atravessava a quebra de linha, as cópias ficaram com uma linha a menos e a contagem do capítulo foi conferida contra o artefato errado — compare número e comprimento das linhas do sanitizado com o original na ref pinada, e trate diferença fora das trocas de nome como falha.",
+      "signal": "gate_fail",
+      "scope": "tools/",
+      "status": "candidate",
+      "features": [
+        "003-agents-md"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/sanitize-des.py:22 (tools/)"
+      ],
+      "created": "2026-09-06T22:35:01Z",
+      "last_seen": "2026-09-06T22:35:01Z"
+    },
+    {
+      "id": "L-025",
+      "key": "gate_fail::hook que deixa passar o que nao entende e placa nao catraca entrada ilegivel caminho fora do formato esperado ou interpretador ausente devem negar fail closed e a doc da ferramenta diz que timeout e exit 2 nao bloqueiam por si sos entao a prova do hook inclui os casos de falha nao so o feliz",
+      "text": "Hook que deixa passar o que não entende é placa, não catraca: entrada ilegível, caminho fora do formato esperado ou interpretador ausente devem negar (fail-closed) — e a doc da ferramenta diz que timeout e exit ≠ 2 não bloqueiam por si sós, então a prova do hook inclui os casos de falha, não só o feliz.",
+      "signal": "gate_fail",
+      "scope": ".claude/hooks/",
+      "status": "candidate",
+      "features": [
+        "004-hooks-permissoes-rules"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".claude/hooks/check-forbidden-names.sh:31 (.claude/hooks/)"
+      ],
+      "created": "2026-09-07T14:21:09Z",
+      "last_seen": "2026-09-07T14:21:09Z"
+    },
+    {
+      "id": "L-026",
+      "key": "spec_precision_gap::o que uma ferramenta nao impede e classe b e envelhece para a frente a paridade cursor claude code virou falsa em uma semana toda comparacao entre ferramentas leva produto superficie evento comportamento em falha e data e o kit que a codifica precisa de versao nova quando a doc muda",
+      "text": "O que uma ferramenta 'não impede' é classe B e envelhece para a frente: a paridade Cursor × Claude Code virou falsa em uma semana — toda comparação entre ferramentas leva produto, superfície, evento, comportamento em falha e data, e o kit que a codifica precisa de versão nova quando a doc muda.",
+      "signal": "spec_precision_gap",
+      "scope": "docs/referencias.md",
+      "status": "candidate",
+      "features": [
+        "004-hooks-permissoes-rules"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/referencias.md:42 (docs/referencias.md)"
+      ],
+      "created": "2026-09-07T14:21:09Z",
+      "last_seen": "2026-09-07T14:21:09Z"
+    },
+    {
+      "id": "L-027",
+      "key": "spec_precision_gap::frase literal se confere por busca exata na fonte texto ou git log s no repositorio nao por resumo do fetch a ficha do middleware de contratos registrou em agosto uma mensagem de erro que nunca existiu no codigo e o capitulo a citou entre aspas por uma semana",
+      "text": "Frase 'literal' se confere por busca exata na fonte (texto ou git log -S no repositório), não por resumo do fetch: a ficha do middleware de contratos registrou em agosto uma mensagem de erro que nunca existiu no código, e o capítulo a citou entre aspas por uma semana.",
+      "signal": "spec_precision_gap",
+      "scope": "docs/referencias.md",
+      "status": "candidate",
+      "features": [
+        "006-contratos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/referencias.md:45 (docs/referencias.md)"
+      ],
+      "created": "2026-09-07T16:05:04Z",
+      "last_seen": "2026-09-07T16:05:04Z"
+    },
+    {
+      "id": "L-028",
+      "key": "spec_precision_gap::armadilha escrita no contexto canonico do cliente sobre o que a ferramenta faz e afirmacao nao evidencia o livro repetiu campo novo sem contrato falha em runtime por uma rodada e um experimento de cinco minutos com a versao fixada no lockfile mostrou que objeto sem additionalproperties false aceita campo a mais garantia de ferramenta se prova rodando a ferramenta na versao em uso nao lendo quem a configurou",
+      "text": "Armadilha escrita no contexto canônico do cliente sobre o que a ferramenta faz é afirmação, não evidência: o livro repetiu 'campo novo sem contrato falha em runtime' por uma rodada, e um experimento de cinco minutos com a versão fixada no lockfile mostrou que objeto sem additionalProperties: false aceita campo a mais — garantia de ferramenta se prova rodando a ferramenta na versão em uso, não lendo quem a configurou.",
+      "signal": "spec_precision_gap",
+      "scope": "book/,assets/des/",
+      "status": "candidate",
+      "features": [
+        "006-contratos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/06-contratos.md:61 (assets/des/CLAUDE.md:119) (book/,assets/des/)"
+      ],
+      "created": "2026-09-07T23:18:41Z",
+      "last_seen": "2026-09-07T23:18:41Z"
+    },
+    {
+      "id": "L-029",
+      "key": "gate_fail::regex de identificador precisa de fronteira que exclua ponto decimal e letra nao so b doze digitos aparecem em coordenada de svg gerado e em codigo de catalogo e o gate reprovou uma figura correta teste a regex contra um falso positivo de cada classe antes de fecha la",
+      "text": "Regex de identificador precisa de fronteira que exclua ponto decimal e letra, não só \\b: doze dígitos aparecem em coordenada de SVG gerado e em código de catálogo, e o gate reprovou uma figura correta — teste a regex contra um falso positivo de cada classe antes de fechá-la.",
+      "signal": "gate_fail",
+      "scope": ".claude/hooks/",
+      "status": "candidate",
+      "features": [
+        "004-hooks-permissoes-rules"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".claude/hooks/check-forbidden-names.sh:17 (assets/figuras/quatro-casas.svg) (.claude/hooks/)"
+      ],
+      "created": "2026-09-08T13:12:38Z",
+      "last_seen": "2026-09-08T13:12:38Z"
+    },
+    {
+      "id": "L-030",
+      "key": "gate_fail::gate que so sabe dizer zero erros precisa de um mutante para provar que enxerga o validador de spec do metodo nao leu um criterio em nenhuma das 27 specs deste livro porque o cabecalho que o proprio template gera nao casa a regex teste todo gate herdado com uma entrada deliberadamente quebrada antes de cita lo como garantia",
+      "text": "Gate que só sabe dizer 'zero erros' precisa de um mutante para provar que enxerga: o validador de spec do método não leu um critério em nenhuma das 27 specs deste livro, porque o cabeçalho que o próprio template gera não casa a regex — teste todo gate herdado com uma entrada deliberadamente quebrada antes de citá-lo como garantia.",
+      "signal": "gate_fail",
+      "scope": ".specs/,tools/",
+      "status": "candidate",
+      "features": [
+        "009-do-plano-ao-verifier"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "assets/saidas/tlc-validador-mutante.txt (tlc-spec-driven 3.3.0 validate_spec.py) (.specs/,tools/)"
+      ],
+      "created": "2026-09-09T02:02:39Z",
+      "last_seen": "2026-09-09T02:02:39Z"
+    },
+    {
+      "id": "L-031",
+      "key": "gate_fail::edicao que aborta numa assercao nao grava nada confira a correcao no artefato o arquivo o pdf nunca no comando que voce acha que rodou reportei um bloqueante como corrigido depois de um script que morreu antes do write",
+      "text": "Edição que aborta numa asserção não grava nada: confira a correção no artefato (o arquivo, o PDF), nunca no comando que você acha que rodou — reportei um bloqueante como corrigido depois de um script que morreu antes do write.",
+      "signal": "gate_fail",
+      "scope": "book/,tools/",
+      "status": "candidate",
+      "features": [
+        "009-do-plano-ao-verifier"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/09-do-plano-ao-verifier.md:164 (rodada 4 → reverificação) (book/,tools/)"
+      ],
+      "created": "2026-09-09T02:36:14Z",
+      "last_seen": "2026-09-09T02:36:14Z"
+    },
+    {
+      "id": "L-032",
+      "key": "gate_fail::reformatar arquivo inteiro por script trata metadado como prosa o reenrolamento juntou o front matter yaml de dois capitulos e ele saiu impresso no pdf e no epub com make check e check forma em zero toda transformacao em massa precisa de um gate que conheca a estrutura do arquivo nao so o conteudo",
+      "text": "Reformatar arquivo inteiro por script trata metadado como prosa: o reenrolamento juntou o front matter YAML de dois capítulos e ele saiu impresso no PDF e no EPUB, com make check e check-forma em zero — toda transformação em massa precisa de um gate que conheça a estrutura do arquivo, não só o conteúdo.",
+      "signal": "gate_fail",
+      "scope": "book/,tools/",
+      "status": "candidate",
+      "features": [
+        "010-revisor-independente"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/09-do-plano-ao-verifier.md:1 e book/10-revisor-independente.md:1 (commit c20b1ca) (book/,tools/)"
+      ],
+      "created": "2026-09-09T11:16:56Z",
+      "last_seen": "2026-09-09T11:16:56Z"
+    },
+    {
+      "id": "L-033",
+      "key": "gate_fail::regex de limpeza com count 0 apaga tudo o que casa inclusive o que voce nao viu um sub que eu tinha deixado no script para tirar prefixos removeu a palavra nao de uma ressalva e inverteu o sentido da ficha toda edicao por script precisa de diff lido antes do commit e sub de limpeza precisa de count explicito",
+      "text": "Regex de limpeza com count=0 apaga tudo o que casa, inclusive o que você não viu: um sub() que eu tinha deixado no script para tirar prefixos removeu a palavra 'Não' de uma ressalva e inverteu o sentido da ficha — toda edição por script precisa de diff lido antes do commit, e sub() de limpeza precisa de count explícito.",
+      "signal": "gate_fail",
+      "scope": "docs/,tools/",
+      "status": "candidate",
+      "features": [
+        "011-ruido-para-sinal"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/referencias.md:53 (rodada 3 → reverificação) (docs/,tools/)"
+      ],
+      "created": "2026-09-09T12:44:12Z",
+      "last_seen": "2026-09-09T12:44:12Z"
+    },
+    {
+      "id": "L-034",
+      "key": "spec_precision_gap::contra verificar o achado nao basta o conteudo da correcao tambem precisa de fonte adotei de uma revisao externa a frase publica o evento de saida e o servico e pull only entao escrevi um fato falso ao consertar um problema real",
+      "text": "Contra-verificar o achado não basta: o conteúdo da correção também precisa de fonte — adotei de uma revisão externa a frase 'publica o evento de saída' e o serviço é pull-only, então escrevi um fato falso ao consertar um problema real.",
+      "signal": "spec_precision_gap",
+      "scope": "book/,.specs/plans/",
+      "status": "candidate",
+      "features": [
+        "012-busca-por-traceid"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/12-busca-por-traceid.md:105 (rodada 5) (book/,.specs/plans/)"
+      ],
+      "created": "2026-09-09T18:30:18Z",
+      "last_seen": "2026-09-09T18:30:18Z"
     }
   ]
 }

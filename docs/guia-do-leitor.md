@@ -2,10 +2,10 @@
 
 Este guia acompanha o livro capítulo a capítulo. Para cada um: **o conceito** em poucas frases (o mecanismo, não o
 argumento nem os casos — isso é o livro); **onde vive** neste repositório e no kit (`whitebeardit/agentic-engineering-kit`,
-tag `kit--v0.5.1`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
+tag `kit--v0.5.2`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
 capítulo pede; e **o que ler** no livro para o porquê.
 
-Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.5.1:<caminho>`, depois do clone do
+Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.5.2:<caminho>`, depois do clone do
 passo 2 de "Antes de começar");
 `aqui:` é um caminho neste repositório; `captura:` é um arquivo de `assets/saidas/` que o livro imprime — gerado por
 comando, nunca digitado. A spec de cada capítulo, em EARS, está em `.specs/features/NNN-*/spec.md` e é o exemplo mais
@@ -28,7 +28,7 @@ A lista de artefatos por capítulo é gerada no repositório de construção com
    e `claude plugin install kit@cercando-a-ia`. O kit tem um catálogo próprio (`whitebeard-kit`) com os mesmos nomes
    de plugin; os dois valem e o `@` diz de qual você instala — este fixa a versão do livro, o do kit acompanha a mais
    nova.
-2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.5.1
+2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.5.2
    https://github.com/whitebeardit/agentic-engineering-kit ../kit` e `bash ../kit/apply.sh .` (com `--node-ts` ou
    `--dotnet` para o perfil da sua stack). Nada é sobrescrito; a segunda execução só diz `= mantido`.
 3. **Use este repositório como gabarito**: cada mecanismo do livro tem aqui uma instância real, com o conteúdo do
@@ -106,9 +106,10 @@ stdin, `exit 2` na saída — com um caminho que a lista do hook casa (por exemp
 `protect-paths.sh`; o hook de nomes deste repositório só vigia `book/`, `assets/`, `.specs/`, `docs/`, `tools/` e
 `.claude/`); para o hook de comando, o JSON traz `command` no lugar de `file_path`. (4) Escreva o
 `deny` do que não deve nem ser perguntado (segredos, push forçado): a ordem é deny, ask, allow. (5) Confira a
-quarta catraca: proteção de branch (configurações do repositório no GitHub, item *Branches*), pre-commit (o
-`.githooks/pre-commit` deste repositório é um exemplo; ative com `git config core.hooksPath .githooks`) e CI
-bloqueando o merge (um workflow marcado como obrigatório na proteção da branch). Sem `.private/blocklist.txt`, o hook de nomes
+quarta catraca lendo as regras da branch principal na plataforma (configurações do repositório no GitHub, itens
+*Branches* e *Rules*): pull request obrigatório, o check da esteira marcado como obrigatório, push forçado bloqueado.
+O pre-commit (o `.githooks/pre-commit` deste repositório é um exemplo; ative com `git config core.hooksPath
+.githooks`) e o workflow de CI só viram catraca com essa regra ligada — sem ela, os dois apenas avisam. Sem `.private/blocklist.txt`, o hook de nomes
 deste repositório avisa que só as regras genéricas valem — crie a sua lista antes de confiar nele.
 **Leia.** Cap. 04, a tabela das camadas e as duas propriedades do `deny`.
 
@@ -258,6 +259,16 @@ calendário. Cada fase tem entrada, saída, sensor e a opção "não avançar" c
 avançar" na lista de resultados, com dono. (4) Prove que o sensor recebe antes de dar a fase por concluída. (5) Um
 gatilho para cada coisa que decidiu não escalar. (6) A data em que o seu contexto vai encolher.
 **Leia.** Cap. 15, a coluna das fases e os loops.
+
+## Fecho — O que fica quando os nomes passarem
+**Conceito.** Os nomes das práticas trocam como os das ferramentas; o que fica é engenharia anterior a eles. Uma
+tabela de dez linhas diz, por mecanismo, o fundamento mais velho que o termo, o que foi medido e que relação há
+entre os dois — direta, indireta, analogia ou hipótese nossa.
+**Onde vive.** A tabela do fecho; as fichas em `docs/referencias.md` (Apêndice H).
+**Reproduza.** Aponte na tabela o mecanismo que você já usa; leia o fundamento e a medição; escreva em uma frase o
+que manteria se a ferramenta trocasse de nome amanhã. Depois, o loop do cap. 15: a cada modelo novo, tire um
+componente e meça.
+**Leia.** O fecho inteiro — são três páginas.
 
 ## Apêndices
 

@@ -51,7 +51,7 @@
 - **Status**: active
 
 ### AD-007
-- **Decision**: Este repositório é também um marketplace do Claude Code: `kit` (github whitebeardit/agentic-engineering-kit, **ref pinada**; à época `kit--v0.5.0`; desde 03/09 `kit--v0.5.1`, sincronizada com `book.yaml › kit.ref`) e `tlc` (git-subdir do repositório Tech Leads Club, `main` — rastreia, nunca vendorizado).
+- **Decision**: Este repositório é também um marketplace do Claude Code: `kit` (github whitebeardit/agentic-engineering-kit, **ref pinada**; à época `kit--v0.5.0`; desde 03/09 `kit--v0.5.1`; desde 09/09 `kit--v0.5.2`, sincronizada com `book.yaml › kit.ref`) e `tlc` (git-subdir do repositório Tech Leads Club, `main` — rastreia, nunca vendorizado).
 - **Reason**: o leitor instala o plugin do livro com um comando; o tlc é sempre o original.
 - **Trade-off**: dependência de repositórios externos.
 - **Scope**: `.claude-plugin/marketplace.json`
@@ -369,14 +369,350 @@ referem-se ao repositório de construção, renomeado em 05/09. Antes de abrir o
 
 **Data.** 2026-09-05. **Status.** active.
 
+### AD-025 — Revisão externa contra-verificada (caps. 01–03): ficha envelhece para a frente; garantia da plataforma só lida na plataforma
+
+**Contexto.** Em 06/09 o fundador pediu uma leitura externa dos caps. 01–03 a um GPT (persona: leitor iniciante e
+criterioso; fontes válidas, citações verificáveis), numa cópia do repositório. Os três pareceres (45 achados e 21 itens
+de clareza) foram contra-verificados na fonte antes de qualquer edição: 15 corretos, 20 corretos com severidade menor ou
+já cobertos pelo texto, 10 errados ou já decididos (política de números, decisão de 31/08 sobre os casos 32/33,
+`npm install` do laboratório, `LESSONS.md` gerado por script, `/init` padrão, aviso do `docs/generated/` já na primeira
+menção). Verificado na fonte: a METR publicou em 24/02/2026 uma atualização do RCT (−18 % e −4 % de tempo, intervalos
+incluindo zero, viés de seleção declarado); Cui et al. saiu na *Management Science* em 27/02/2026 (Crossref); a página
+de memória do Claude Code documenta auto memory (ligada por padrão, local à máquina). O `evidence-checker` de 29–31/08
+confirmou as frases citadas e não viu o que as mesmas fontes publicaram depois. E o achado que o GPT não pegou: a `main`
+do serviço real não tem proteção de branch (API da plataforma, 06/09) — só a regra de organização contra apagar branch —,
+enquanto o cap. 1 §5 afirma desde 30/08 (correção da rodada 3, feita sem conferir a plataforma) que a plataforma bloqueia
+merge sem esteira verde.
+
+**Decisões.** (1) Contra-parecer e ordem de execução em `.specs/plans/2026-09-06-revisao-externa-gpt-caps-01-03.md`; os
+pareceres de entrada ficam ao lado, privados; regra do fundador: trabalhar sempre no repositório principal, nunca na cópia.
+(2) Fichas: `[METR, 2026]` nova; `[Cui et al., 2025]` → `[Cui et al., 2026]`; `[Claude Code docs, 2026]`,
+`[Cursor docs, 2026]` e `[GitHub Docs, 2026]` com frases reconferidas (superfícies do Copilot pela página de suporte);
+apêndice H em 49 referências (36/11/2), "conferidas entre 29 e 31 de agosto de 2026 — cinco delas reconferidas em 6 de
+setembro". (3) Cap. 1: METR 2026 na §1 (qualitativo) e na caixa técnica (números); síntese entre estudos rotulada como
+hipótese (a da própria METR); DORA como associação; Bainbridge/Parasuraman como argumento; evidência de proteção = página
+da plataforma + auditoria, não `git log`; cronologia do caso 1 corrigida (prontidão e treinamento no mesmo dia; PR
+validado no cutover); exercício em branch descartável com reversão. (4) Cap. 2: "não existe para o time"; casas como
+modelo do livro; ORG por quem pode remover; auto memory como contexto pessoal, com citação; "relato, não medição"; VAULT
+por MCP ou pasta; 150 = convenção do kit. (5) Cap. 3: "o que ele guarda não é do time" + caixa técnica (janela de
+contexto, instrução persistente, auto memory, fonte versionada); Liu como inferência; linha de título + sete seções (oito
+itens); superfícies do Cursor; "não localizamos"; teste de sessão limpa = comando certo + saída verde + sem mudança
+indevida. (6) Proteção de branch do serviço real: a primeira decisão do fundador (06/09, tarde) foi configurar; **revista à
+noite: o repositório do cliente não se toca** — o livro usa a cópia sanitizada e conta a lacuna. O cap. 1 §5, a legenda
+e a caixa `svc-02` passam a descrever o serviço como está (hook local contornável, esteira que avisa, proteção ausente na
+leitura de 06/09); a figura muda nos dois nós finais; a leitura da API fica registrada no vault do cliente, com a
+recomendação de configurar (decisão do cliente), e é citada como `fonte=`. (7) Processo: o `evidence-checker` passa a procurar o que a fonte publicou depois da
+data citada; `AGENTS.md` ganha dois gotchas (referência envelhece para a frente; garantia da plataforma só lida na
+plataforma). (8) Não acatados, com motivo no plano: 01-07, 02-05, 02-09, 02-11, 02-13, 02-14, 03-05, 03-10, 03-12; os
+itens de clareza ficam para a próxima leitura de teste.
+
+**Consequências.** Caps. 01, 02 e 03 em `status: in-review` até PASS do revisor independente (rodadas de 06/09 para 02,
+03 e H; a do 01 depende do item 6). `make check` 0 após as edições; `validate_spec` 0 nas três specs. Estimativas: 01
+13,5 pp, 02 16,6 pp, 03 16,9 pp (teto 18; o 03 passou de 16 e o desvio está em `tasks.md`). Achado lateral da rodada do
+cap. 03: `tools/sanitize-des.py` juntava duas linhas quando um nome mapeado atravessava a quebra de linha, e as cópias
+sanitizadas tinham uma linha a menos que o original — corrigido preservando a quebra; `CLAUDE.md` e `Agents.md` regerados
+(165/383, iguais ao original em `da5c1e3`). Lições registradas pelo
+script do tlc: **L-022** (garantia "da plataforma" só lida na plataforma, com data — o mesmo gap da rodada 3 do cap. 1,
+agora na casa ORG), **L-023** (fonte dinâmica conferida numa data é retrato, não garantia — procurar o que veio depois) e
+**L-024** (cópia sanitizada preserva a forma do original: número e comprimento das linhas).
+
+**Data.** 2026-09-06. **Status.** active.
+
+### AD-026 — Revisão externa do cap. 04: paridade entre ferramentas tem data; hook é catraca só se for fail-closed; catraca 4 não existe em repositório nosso
+
+**Contexto.** Segunda rodada da leitura externa (GPT, 07/09), contra-verificada na fonte antes de editar: 27 achados,
+9 corretos, 15 com severidade menor, 3 contrários à política. Os corretos doem: a doc do Cursor passou a listar
+`preToolUse` antes de qualquer ferramenta, inclusive Write, com `deny` e `failClosed` (a ficha de 30/08 dizia "não
+existe hook pré-escrita" e o kit `v0.5.1` fez o fallback "desfazer depois" em cima disso); a GitHub documenta hooks do
+Copilot (cloud agent e CLI, `.github/hooks/*.json`, `preToolUse` fail-closed) — a ficha concluía ausência "por
+ausência"; a doc do Claude Code diz que hook que estoura o tempo não bloqueia ("don't count on a stalled hook to act as
+a gate") e que exit ≠ 2 e JSON inválido deixam a ação prosseguir; o hook de nomes deste livro deixava passar, com exit 0,
+JSON inválido, `file_path` ausente, caminho relativo sem `./` e python3 ausente (a rodada 5 já tinha visto a fresta do
+caminho e a declarou inofensiva); e a "catraca 4" que a caixa Honestidade dizia estar em produção não existe em lugar
+nenhum: serviço real sem proteção (cap. 1), livro e harness privados no plano gratuito (a plataforma não oferece
+proteção), kit público sem regra (`rules/branches/main` = `[]`, 07/09).
+
+**Decisões.** (1) Fichas: `[Cursor hooks, 2026]` reconferida (alta), `[GitHub Docs hooks, 2026]` nova, `[Claude Code
+hooks, 2026]` com timeout/exit ≠ 2, `[GitHub Docs firewall, 2026]` corrigida; H em 50 referências (38/10/2). (2) O hook
+do livro vira fail-closed (entrada ilegível → exit 2; caminho relativo normalizado, mensagem sem caminho de máquina);
+captura regerada por `make saidas`; a caixa `livro-02` restringe a prova à captura e conta a mudança com data. (3) Cap. 04:
+Perry e Reason rotulados (hipótese, analogia); tabela de camadas com a catraca 4 = proteção da branch e pre-commit /
+esteira / revisor explicados fora dela, sem monotonia; caixa técnica "o que o hook não garante"; Honestidade com a
+catraca 4 ausente em todo lugar; "O PR" condicional; §7 nova "O que a sua ferramenta impede — com data" (Cursor, Copilot,
+tabela com falha do hook e fonte; painel de paridade do kit datado); §8/§9 renumeradas; exercício com clone descartável,
+testes de falha, prova do `deny`, leitura das regras da plataforma; frase-regra sem marca. (4) Spec 004: Goals, AC 6 e
+quatro Assumptions; rodada 7 do revisor. (5) Kit: **anotar agora, bump depois** — a próxima versão do kit troca o
+fallback do Cursor pelo `preToolUse` com `failClosed` (issue a abrir pelo fundador); o livro segue em `kit--v0.5.1` com
+o painel datado. (6) Não acatados: painéis parciais (AD-022 já cobre), artefato extra para casos do vault (política de
+evidência), persona (a da spec é a do livro).
+
+**Consequências.** `make saidas` regerou dez capturas: além do carimbo, o painel de gotchas do cap. 03 ganhou as duas
+linhas de 06/09 (16,9 pp, dentro do desvio aceito), o placar de rodadas do cap. 10 subiu (texto continua verdadeiro) e a
+contagem de repositórios com `AGENTS.md` do cap. 14 mudou (8 → 9; `.claude/` 2 → 3; `settings.json` 1 → 2) — a prosa
+do cap. 14 que cita esses números é ajustada nesta rodada. Cap. 04 em 16,3 pp (spec ≤ 16; teto 18) — desvio a registrar
+como nos caps. 02 e 03. Lição candidata: **paridade entre ferramentas tem data** — o que a ferramenta "não impede" é
+classe B e envelhece para a frente como qualquer doc de produto (L-023 aplicada).
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-027 — Passada do livro inteiro: toda fonte dinâmica reconferida "para a frente"; frase literal se prova por busca exata
+
+**Contexto.** Depois de AD-025/026, a regra L-023 foi aplicada às 20 fichas dinâmicas restantes (três verificadores em
+paralelo, `.specs/plans/2026-09-07-reconferencia-fichas/`) e a L-022 às frases de garantia dos caps. 05–15. Achados:
+o cap. 06 citava entre aspas uma mensagem de erro do middleware de contratos que **nunca existiu** no código nem na doc
+(a ficha de agosto a registrou de um resumo); o site do Gemini CLI avisa desde 18/06/2026 que a ferramenta foi
+substituída pelo Antigravity CLI para contas gratuitas e Google One (anterior à conferência de agosto, que não viu); o
+CHANGELOG do Claude Code registra que, até a 2.1.259, política gerenciada com arquivo malformado era ignorada em
+silêncio e que, até a 2.1.260, regra de caminho com parênteses era descartada; o modo `auto` é o inicial nos planos
+Pro/Max/Team; a OpenAPI 3.2 existe desde set/2025; a DORA não publicou o levantamento 2026 (há um companheiro de abril,
+visto só por fonte secundária); o oEmbed público do X passou a cobrar; o resto não mudou. Nas frases de garantia, uma só
+afirmava mais do que a fonte: cap. 15 §4, "hook versionado que ninguém pode desativar".
+
+**Decisões.** (1) Cap. 06: mensagens confirmadas no lugar da inventada; "só a partir da 3.1"; **L-027** (frase literal se
+confere por busca exata na fonte, não por resumo). (2) Cap. 03: linha do Gemini CLI qualificada com a data da
+substituição. (3) Cap. 04: modo `auto` com data; dependência de versão da regra `deny` (2.1.260); ressalva da política
+gerenciada (2.1.259, "política gerenciada também se testa"). (4) Cap. 15: hook versionado só equivale à política
+gerenciada se desativá-lo exigir revisão e proteção da branch. (5) Fichas anotadas com "reconferido 2026-09-07" e
+"posterior"; colunas "Caps." corrigidas (DORA, tlc, Pact). (6) Kit: `whitebeardit/agentic-engineering-kit#1` aberta
+(Cursor `preToolUse` + `failClosed`, v0.5.2; bump do livro em ciclo próprio). (7) Reverificação única do revisor
+independente sobre 03, 04, 06 e 15.
+
+**Consequências.** Todas as 50 fichas têm data de conferência ou reconferência em setembro; estimativas: 03 17,0 pp,
+04 16,8 pp (desvios aceitos), 06 11,1, 15 16,1. A verificação por oEmbed sai do procedimento (arquivamento no lugar).
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-028 — Revisão externa do cap. 05: promessa no tamanho da evidência; claim de pesquisa impresso exige ficha, mesmo injetado
+
+**Contexto.** Terceira rodada da leitura externa (GPT, 07/09), contra-verificada: 25 achados, 7 corretos, 14 com
+severidade menor, 4 contrários à política. Nenhum fato falso no texto autoral; o que pesa é alcance — "o teste é a
+prova", "com ID é grep", "catraca" para um teste que só bloqueia com esteira obrigatória, "o mesmo mecanismo" para a
+rastreabilidade parcial do serviço real — e processo: spec, contexto e design da feature ainda descreviam o exemplo
+.NET de antes do rebase de 30/08 (AD-014). O "bloqueante" de fonte se resolveu ao contrário do GPT: a frase da skill
+"TDD forçado no loop do agente não compensou: Thoughtworks, ago/2026" tem fonte — Böckeler, *Exploring Gen AI*,
+10/08/2026 (sem diferença discernível de qualidade; ≥ 3× tokens) —, mas o livro a imprimia sem ficha.
+
+**Decisões.** (1) Ficha `[Böckeler, 2026]` e uma frase no §7 ao lado do painel; H em 51 referências (39/10/2); issue
+`agentic-engineering-kit#2` para a skill citar. (2) Texto: evidência no lugar de prova; `verified` = evidência no escopo
+do teste; exceção quando recusa, resultado observável quando transforma; os quatro lugares como convenção; `grep` acha,
+não confere; teste de arquitetura = sensor + esteira obrigatória; serviço real = rastreabilidade parcial, adaptação
+didática; hipótese do caso 8 e leitura do caso 20 rotuladas; casos motivam, não medem; EARS expandido (cap. 05 e
+glossário); agregado e domain service definidos; ciclo de vida do ID; `grep` por ID exato. (3) Feature 005: Assumptions
+da spec atualizadas; `context.md` e `design.md` anotados como registro do intake original. (4) Não acatados: decompor
+EARS (cap. 08 o faz); o diagnóstico de "fonte inexistente".
+
+**Consequências.** Cap. 05 em 15,0 pp estimadas e **16 reais** (pp. 74–89 do PDF de 07/09; critério ≤ 16 no limite);
+rodada 4 PASS WITH FIXES → correções → reverificação → `approved`; livro em 272 pp; regra que fica: **conteúdo injetado que afirma
+resultado de pesquisa recebe ficha como se fosse texto autoral** (a política de evidência já dizia; o `check-citations`
+não vê chaves dentro de painéis — cobertura declarada, não gate).
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-029 — Nenhum documento Markdown inteiro sai cru: a sintaxe que é lição fica num painel curto; o corpo, renderizado
+
+**Contexto.** AD-013 (30/08) renderizou 90 painéis Markdown e deixou cinco crus pela regra "cru só quando a sintaxe é a
+lição": o esqueleto do `AGENTS.md` e o `CLAUDE.md` do kit (cap. 03), as rules `legacy.md` (cap. 04) e `contracts.md`
+(cap. 06) e o front matter do ADR-0003 (cap. 06). O fundador, lendo o PDF em 07/09, achou o bloco monoespaçado difícil
+de entender; a página 43 (esqueleto cru) confirmava: prosa quebrada em fonte de código, sem ganho — o leitor não copia
+dali, copia do kit. O painel renderizado já preserva front matter como bloco YAML, então `paths:` e `enforced-by`
+continuam visíveis renderizados.
+
+**Decisões.** (1) Os cinco painéis passam a `render: doc`; onde a sintaxe é a lição, ela fica num painel próprio e curto
+(a linha `@AGENTS.md` do `CLAUDE.md`) ou no bloco YAML que o painel renderizado já imprime. (2) No cap. 06 a rule de
+contratos imprime só o corpo (`# Contratos` em diante): o cabeçalho `paths:` já está no cap. 02 (L-019). (3) Guia de
+estilo e `AGENTS.md` refinados: "cru só o trecho em que a sintaxe é a lição; o corpo do mesmo documento vai
+renderizado". (4) Rodada curta do revisor (gates E e F) nos caps. 03, 04 e 06.
+
+**Consequências.** PDF em 273 pp (+1); páginas 43, 54 e 61 conferidas na imagem: título, YAML e listas legíveis.
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-030 — Garantia de ferramenta se prova rodando a ferramenta na versão em uso, não lendo quem a configurou
+
+**Contexto.** A revisão externa do cap. 06 (07/09) apontou que o capítulo prometia "campo a mais na resposta quebra em
+runtime". O contrato OpenAPI 3.0 do serviço real não tem nenhum `additionalProperties: false`; o middleware segue a
+semântica do JSON Schema e aceita campo a mais em objeto aberto. A frase tinha vindo da lista de armadilhas do contexto
+canônico do próprio cliente ("a new endpoint or field without a contract update fails at runtime") — o livro citou a
+afirmação como se fosse comportamento observado. Um experimento com a versão exata do lockfile (4.13.9) e com a do
+laboratório (5.6.2) fechou a questão em minutos: aberto → 200; fechado → 500; tipo errado → 500; rota fora → 404.
+
+**Decisões.** (1) O cap. 06 diz o que o runtime pega e o que não pega (tabela de quatro colunas) e conta que o livro
+repetiu a armadilha por uma rodada; a caixa `svc-06` passa a "o contrato que grita, e o que ele não vê". (2) "Catraca"
+para o diff de contrato só com check obrigatório (L-022 estendida); rule "lembra", não "protege"; `enforced-by` é
+ponteiro sem o gate. (3) A ordem "contrato → produtor → consumidor" é de quem introduz a mudança; a retirada é o
+inverso — no livro, uma frase; no kit, issue #4 (expand/contract, teste de 500 e evento contra AsyncAPI no laboratório).
+(4) O repositório do cliente não se toca e a rule do kit muda por bump: o livro conta a verdade do serviço como está.
+(5) Lição L-028. (6) A figura do cap. 01 (`amplificador`) foi redesenhada a pedido do fundador — mesmo conteúdo da
+prosa, forma de "constante → duas fundações → duas saídas", ainda mermaid P&B.
+
+**Consequências.** Experimento arquivado no plano da revisão; ficha do middleware reconferida com as versões; a
+Honestidade do cap. 06 lista dois testes que faltam no laboratório.
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-031 — Documento de testes é placa; o teste é o sensor: o livro injeta o teste real, não o exemplo do documento
+
+**Contexto.** A revisão externa do cap. 07 (07/09) apontou que a "anatomia" do teste de integração impressa pelo
+capítulo (`docs/testing.md` do serviço) envia três campos genéricos que o contrato não tem e espera 201. O capítulo
+tratava a divergência nome/asserção como "deslize do serviço". Lido o teste real no clone
+(`eventos.create.int.test.ts`), ele monta o evento de uma fixture válida, espera 202 e confere a mensagem na fila:
+o exemplo do documento envelheceu; o código está certo.
+
+**Decisões.** (1) O teste real entra no manifesto do `make des-sync` e é injetado sanitizado; o exemplo do documento
+fica impresso como o que é — placa desatualizada dentro do documento que ensina a nomear sensores. (2) As garantias do
+capítulo ganham o mesmo tratamento dos caps. 01, 04 e 06: piso de cobertura "só acusa se a queda cruzar o piso"; hook
+do baseline "onde há hook" (Claude Code e Cursor); Faker "na versão do lockfile"; ts-jest "perde a capacidade de checar
+tipos"; rampa do lint "orientação, não catraca", com o marcador `<pessoa>` e o marco relativo nomeados. (3) Feathers
+sobe a fonte primária (amostra oficial da editora); fichas do Faker, do Jest e do ts-jest; H em 54 referências.
+(4) A seção do provedor externo passa a injetar o documento sanitizado, para ser auditável. (5) A figura do cap. 01 §5
+é refeita a partir da proposta da revisão externa (repositório × plataforma), em mermaid; a do cap. 07 §2, que ainda
+falava em `.received/.verified.txt` e feature flag (laboratório .NET), é corrigida para o fluxo do snapshot.
+(6) Issue `agentic-engineering-kit#5` para o laboratório. Repositório do cliente não se toca.
+
+**Consequências.** O manifesto do `des` tem 1 arquivo a mais; `bibliografia.py` aceita contagem no singular.
+
+**Data.** 2026-09-07. **Status.** active.
+
+### AD-032 — O tlc-spec-driven não é fixado por commit: o livro registra a versão e o hash usados e recomenda acompanhar
+
+**Contexto.** A revisão externa do cap. 08 (08/09) apontou que a ficha `[tlc-spec-driven, 2026]` não pina versão nem
+commit e que o `marketplace.json` do livro traz o tlc em `ref: main` — fonte dinâmica. A skill instalada é a 3.3.0,
+igual à de `main` em 08/09.
+
+**Decisão do fundador.** Não fixar. O método evolui, com benchmarks, e para melhor; a recomendação aos leitores é
+acompanhar a atualização. O livro registra na ficha a versão e o hash lidos na data (3.3.0; `SKILL.md` em `main` no
+commit 691ed56, 2026-08-03) e diz que a fonte é dinâmica — mesma regra das fichas de produto (L-023).
+
+**Consequências.** Ficha atualizada na rodada do cap. 08; `marketplace.json` inalterado; a reconferência antes de cada
+edição continua sendo o mecanismo.
+
+**Data.** 2026-09-08. **Status.** active.
+
+### AD-033 — O porteiro não decide em silêncio: três estados, e o dono de cada campo do DoR
+
+**Contexto.** A revisão externa do cap. 08 (08/09) mostrou que "devolve, não preenche nada" é mais rígida do que o
+método que o próprio capítulo imprime (tabela de premissas com default e coluna "confirmado?"), e que o briefing do
+laboratório passa o card ENR-042 com "caminhos prováveis" ausente e inferido — contra a letra da skill. O DoR do kit
+não diz quem é dono de cada campo.
+
+**Decisões.** (1) A regra do porteiro passa a "não decide em silêncio", em três estados: lacuna de produto bloqueante
+volta para quem escreveu; premissa reversível entra registrada, com default e marcada como não confirmada; decisão
+de contrato, segurança ou dinheiro exige o dono. (2) Campo de código (caminhos prováveis) é do agente, que preenche
+e marca `inferido`; campo de produto é do PO. O capítulo conta o caso do laboratório como ele é; o kit corrige na
+v0.5.2 (issue #6). (3) DoR enquadrado: não está no Scrum Guide 2020; é acordo do time, revisto quando devolve
+demais. (4) Instrução não é fronteira contra injeção de prompt: o que segura é permissão e aprovação (cap. 04; OWASP
+LLM01:2025). (5) Plano geral aprovado pelo fundador em 08/09 (plano de sessão, local e não versionado; superado em 09/09 pelo plano v2, AD-037): revisões
+dos caps. 08–15 e apêndices com edições baratas na hora; **um bump só do kit** (v0.5.2: issues #1–#6 + CI mínimo +
+hooks fail-closed) depois das revisões; #3 entra; bump do livro por diff dos arquivos injetados.
+
+**Consequências.** Fichas `[Scrum Guide, 2020]` e `[OWASP LLM01, 2025]`; H em 56. Issue kit#6; comentário na #5.
+
+**Data.** 2026-09-08. **Status.** active.
+
+### AD-034 — Gate herdado se testa com mutante: o validador de spec do método passou 27 vezes sem ler um critério
+
+**Contexto.** A revisão externa do cap. 09 (08/09) duvidou da frase "um script confere antes a forma — critérios com a
+sintaxe certa". Rodamos o `validate_spec.py` do `tlc-spec-driven` 3.3.0 (a versão que o kit instala) contra a spec do
+laboratório e contra uma cópia com o critério 1 trocado por "O sistema deve fazer a coisa certa quando der.": as duas
+responderam "0 error(s), 0 warning(s)". A regex do cabeçalho (`^\*{0,2}Acceptance Criteria\*{0,2}\s*:?\s*$`) não casa
+o cabeçalho que o próprio template gera. Contado no repositório: **nenhuma das 27 specs deste livro** tem os critérios
+lidos. A checagem de fase do `validate_tasks.py` também é muda; a de dependência contra o diagrama funciona (mutante
+morto). Issue upstream `tech-leads-club/agent-skills#162`, aberta desde 08/08/2026.
+
+**Decisões.** (1) O cap. 09 conta o episódio com a captura real (`assets/saidas/tlc-validador-mutante.txt`, gerada por
+`make saidas` — bloco novo em `tools/capture-tree.sh`) e diz o que cada script confere e o que não confere. (2) Lição
+**L-030**: gate que só sabe dizer "zero erros" precisa de um mutante para provar que enxerga. (3) Issue kit **#7**:
+smoke test dos validadores contra spec e tasks quebrados, no CI da v0.5.2 — quando o upstream corrigir, o teste segue
+verde; se emudecer de novo, o kit percebe no dia. (4) A ficha do tlc registra o resultado do experimento e a issue
+(AD-032: não fixar, registrar). (5) A tabela "evidência ou zero" ficou no laboratório .NET; no atual a evidência por
+critério é rederivada pelo Verifier — o capítulo passa a dizer isso.
+
+**Consequências.** `make saidas` regerou dez capturas (o placar de rodadas estava defasado). H em 58.
+
+**Data.** 2026-09-08. **Status.** active.
+
+### AD-035 — Reformatação em massa é mudança estrutural: metadado colapsado saiu impresso, e virou gate
+
+**Contexto.** Ao reenrolar os parágrafos dos caps. 09 e 10 (linhas longas), o script tratou o front matter YAML como
+prosa e juntou as suas linhas. O `inject.py` só reconhece `---\n…\n---\n`; sem isso o bloco deixou de ser metadado e
+**saiu impresso** no PDF (pp. 132 e 147), no EPUB e no site. `make check`, `check-forma` e `epubcheck` deram 0 — nenhum
+gate olhava a estrutura do arquivo. O cap. 09 chegou a ser commitado assim (`c20b1ca`); o revisor independente do cap.
+10 pegou.
+
+**Decisões.** (1) Front matter dos dois capítulos restaurado do último commit bom. (2) `tools/check-front-matter.py`
+entra no `make check` como primeiro checador: bloco que abre e fecha com `---` sozinho na linha, uma chave por linha,
+nove campos obrigatórios, linha em branco depois — testado com um mutante colapsado (exit 1) e com os 25 capítulos
+(0 erros). (3) Lição **L-032**: transformação em massa precisa de um gate que conheça a estrutura, não só o conteúdo.
+(4) A L-031 (conferir no artefato, não no comando) reincidiu duas vezes nesta rodada — script que casa a linha antiga
+e não grava; o `git diff --numstat` é a conferência barata.
+
+**Consequências.** O `make check` tem 11 checadores. O cap. 09 precisa do PDF regerado no próximo build (feito).
+
+**Data.** 2026-09-09. **Status.** active.
+
+### AD-036 — Documento que passa na validação não vai para artefato de exibição, nem "sintético"
+
+**Contexto.** A revisão externa do cap. 12 (09/09) apontou que a fixture pública do `trace-finder`, no kit,
+demonstrava a guarda de LGPD com `52998224725`. Rodei o algoritmo: o número **passa** nos dígitos verificadores de
+CPF, e o repositório do kit é público desde 03/09. Chamar de sintético não prova que não é de alguém. A guarda dispara
+por **formato** (onze dígitos), então a demonstração não precisava de um número válido.
+
+**Decisões.** (1) Corrigido no kit fora do ciclo do bump, porque é exposição de dado em repositório público: commit
+`b0937d0` em `main` troca o valor por um que reprova na validação, documenta o `CPF_VALIDO` dos testes (a RN-ENR-001
+valida, o caminho feliz precisa) e reescreve a guarda do agente como arame de tropeço por formato, não definição de
+dado pessoal. Gate do laboratório verde. (2) O livro **não muda**: segue fixado em `kit--v0.5.1`, e o painel que ele
+injeta não é esse. (3) Issue kit **#9** para o que falta: o valor continua no histórico e na tag que o leitor clona
+(decisão do fundador: errata ou reinício da linha pública junto do AD-024), a regra escrita no README e no `AGENTS.md`
+do laboratório, um gate que varre artefatos de exibição procurando 11/14 dígitos válidos, e o mesmo para o
+`CNPJ_VALIDO`. (4) A regra do livro passa a valer para os dois repositórios: **nenhum artefato de exibição usa
+documento que passe na validação**; onde a validade é necessária, o valor fica no teste e não é reaproveitado.
+
+**Consequências.** Uma decisão do fundador no M7: histórico público do kit.
+
+**Decisão do fundador (09/09, noite).** (1) A renomeação do clone do serviço é definitiva: `.private/des.path` fica
+apontando para o clone novo (o nome real fica só no arquivo gitignorado) e o backup foi apagado. (2) Para o número
+no histórico do kit: **errata, não reescrita** — `ERRATA.md` criado no kit (commit `b951fe6`), com o que estava
+publicado nas tags `kit--v0.4.0`–`kit--v0.5.1`, o que passou a valer, a regra que fica e o que fazer com um clone
+antigo; o README aponta. Razões: o valor é o CPF de teste mais difundido do desenvolvimento brasileiro, reescrever 39
+commits e nove tags invalidaria todos os clones (inclusive o que o livro manda fazer) e o livro não imprime o número.
+A tag que o leitor clonará no lançamento nasce limpa no bump da v0.5.2 (issue kit#9, itens 2–4 seguem abertos).
+
+**Data.** 2026-09-09. **Status.** active.
+
+### AD-037 — Fundamentação teórica mora onde é lida (cap. 1 e Fecho), não em apêndice; plano v2 em ondas
+
+**Contexto.** O fundador pediu (09/09) uma revisão do livro à luz de um brief de pesquisa sobre "Harness Engineering"
+e "Loop Engineering" — com o objetivo de explicar os conceitos por trás das práticas sem deixar a leitura densa.
+Três pesquisas em fonte primária (termos e alegações industriais; autocorreção, verificação e variação por harness;
+METR, DORA e confiabilidade composta) e o levantamento do que o livro já cita mostraram: o livro **não contém** os
+três números industriais do brief (2–3×; Vercel 80 %; LangChain top 30 → 5) nem usa os termos como disciplinas;
+METR, DORA e Kamoi já estão com a ressalva certa; e há um degrau de evidência de nível A/B que o livro ainda não usa
+— variação por andaime (OpenAI 2024; Kapoor 2026), autocorreção intrínseca que piora (Huang 2024), subespecificação
+em conversa longa (Laban 2025), confiabilidade composta com a ressalva de independência (NIST; METR horizonte).
+
+**Decisões.** (1) A teoria entra **onde muda o que o leitor acredita ou faz**: as medições no cap. 1 §3, que já se
+chama "O que já foi medido" (duas subseções e uma caixa), um parágrafo-ponteiro no fim do cap. 0 §4, e meia frase
+junto do mecanismo nos caps. 2, 4 e 8. O cap. 0 continua ensaio; o cap. 9 não muda (no limite). (2) O livro ganha um
+**Fecho** — conclusão de ≈ 2 pp que hoje não existe — com a tabela prática → fundamento anterior → o que foi medido e
+a resposta à regra final do brief: sem os nomes, o argumento fica de pé. Não é o "cap. 16 second brain" vetado em
+31/08. (3) Nada de teoria em apêndice: apêndice é pulado. (4) "Loop engineering" não entra (sem fonte primária); os
+números industriais não entram (sem métrica, n = 5, snapshot autorreportado). (5) A ordem de fechamento do livro
+passa a ser **texto → kit → diagramação por último**; o plano de 08/09 é substituído por
+`.specs/plans/2026-09-09-plano-v2-ondas.md` (Ondas 0–7).
+
+**Consequências.** Sete fichas novas (59 → 66); cap. 1 ≈ +1,3 pp; capítulo novo com feature própria; a lombada e a
+passada tipográfica ficam para a Onda 6, com o texto congelado.
+
+**Data.** 2026-09-09. **Status.** active.
+
 ## Handoff
 
-- **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 263 pp no impresso, epubcheck 0/0/0,
+- **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
   dez checadores em zero, `check-forma` só com avisos (M6b).
 - **Phase / Task**: M5 concluído. Falta só o registro externo do marco (vault, Paperclip) e o snapshot público.
 - **Completed**: caps. 00–15 e 80; apêndices **A** (árvore, 3,9 pp, rodada 7), **B** (modelos, 5,5 pp, rodada 6),
   **C** (checklists, 8,5 pp), **D** (plugin, 3,5 pp, rodada 8), **E** (perfil Node/TS, 8,9 pp, rodada 3), **F** (perfil .NET,
-  5,9 pp, rodada 6), **G** (glossário, 8,1 pp, 47 verbetes, rodada 11 em 092) e **H** (fontes, 7,6 pp, rodada 5). Cap. 12 rodada 4 (05/09). Cap. 04
+  5,9 pp, rodada 6), **G** (glossário, 8,1 pp, 47 verbetes, rodada 11 em 092) e **H** (fontes, 7,2 pp, rodada 6). Cap. 12 rodada 4 (05/09). Cap. 04
   reconfirmado (rodada 5) depois da regressão da demonstração; cap. 12 rodada 3 pela linha a mais do painel.
 - **Reprodutibilidade (05/09, AD-022)** ✅: caps. 04 e 13 com ponte e remissões; captura do `settings.json` inteira;
   `check-capturas` cobre a forma inline (14/23 blocos); `overflow-wrap` no `pre`; caps. 04 (rodada 6) e 13 (rodada 5)
@@ -387,10 +723,247 @@ referem-se ao repositório de construção, renomeado em 05/09. Antes de abrir o
   identidade de e-mail e licença do harness.
 - **Harness para o leitor (05/09, AD-024)** ✅: README e guia do leitor; D.1 com os comandos reais; `settings.json` e
   capturas apontando `cercando-a-ia-harness`; `.specs/` sem os registros que citam a prosa; LICENSE MIT; errata e
-  issues; `harness-check`; hook que avisa sem blocklist; snapshot verificado na situação do leitor.
-- **In-progress**: nada em revisão.
-- **Next step**: nada em curso. M5 (WHI-77) e a reforma do E (WHI-82, commit `94c1922`, snapshot `c1dfaeb`, CI verde)
-  estão registrados; o que resta é decisão do fundador (abaixo).
+  issues; `harness-check`; hook que avisa sem blocklist; snapshot verificado na situação do leitor. Nomes trocados no GitHub
+  (`cercando-a-ia-livro` privado; `cercando-a-ia-publico-arquivado` privado, com o texto no histórico — apagar é do
+  fundador; `cercando-a-ia-harness` privado até o lançamento). **Linha `publico` reiniciada**: um só commit,
+  `9505163`, 128 arquivos, identidade noreply, todas as verificações em zero, em `cercando-a-ia-harness/main`.
+  Verificação de ponta a ponta num clone: 27 `spec.md` e nada mais em `.specs/features`, 0 caminhos de máquina,
+  `make harness-check` 0 com o AVISO da blocklist, `make check` para com a frase, a demonstração do README bloqueia,
+  o apêndice A reproduz os doze arquivos. Rodadas: A 7, D 8 (+ 2 releituras, 4/5), H 5, 12 4, E 3, G em 092 —
+  todas PASS na reverificação; leitura sem o livro do README e do guia: entendi 5/5, reproduzi 4/5.
+  **No lançamento**: `gh repo edit whitebeardit/cercando-a-ia-harness --visibility public` (decisão do fundador no
+  dia), depois a proteção do `main` (o plano gratuito só a permite em repositório público) e a instalação testada
+  de um perfil sem credenciais.
+- **06/09 — duas decisões do autor no texto**: (1) a caixa Honestidade do apêndice H saiu (prestava contas da
+  bibliografia e da história do LICENSE do kit — bastidor, pelo critério do guia de 31/08); a frase da errata foi para
+  a prosa do H.5 e o livro termina na lista de referências; (2) o nome do projeto de 2001 não aparece mais no livro
+  (cap. 80, contracapa, sumário, AUTOR-01) — fica "a integração entre serviços e setores públicos" em Aracaju; o nome
+  não entra na blocklist (o hook não tem fronteira de palavra e o termo casaria dentro de outras palavras). 264 pp;
+  `make all validate` 0; a antiga última página saiu da fila do M6b. Rodadas: H 6, 80 5.
+- **In-progress (06/09, AD-025)**: **revisão externa contra-verificada dos caps. 01–03** — plano em
+  `.specs/plans/2026-09-06-revisao-externa-gpt-caps-01-03.md`. Fichas atualizadas (`[METR, 2026]`, `[Cui et al., 2026]`,
+  auto memory e superfícies do Cursor; H em 49 refs), caps. 01, 02 e 03 editados e em `status: in-review`; `make check` 0.
+  Rodadas do revisor independente de 06/09: 02 (rodada 5), 03 (rodada 4) e H (rodada 7) — PASS WITH FIXES, correções
+  aplicadas (inclusive um nome de cliente que a rodada 2 do cap. 02 tinha deixado no registro, e `sanitize-des.py`, que
+  juntava duas linhas quando um nome atravessava a quebra — `assets/des/CLAUDE.md` e `Agents.md` regerados com 165/383
+  linhas); reverificações feitas: **02 `approved`** (um token de fornecedor mascarado no registro), **H fechado** (cinco
+  fichas reconferidas), **03 `in-review`** só pelas páginas — 16,7 pp estimadas contra ≤ 16 da spec (teto 18), critério
+  marcado como não atendido em `tasks.md` T3, decisão do fundador (aceitar como no cap. 02 ou cortar a captura do
+  `AGENTS.md` deste livro). `make all validate` 0 (epubcheck 0/0/0, 264 pp). Cap. 01 §5, legenda da figura e caixa `svc-02`
+  reescritos à noite como "placa sem catraca" (decisão revista do fundador: **o repositório do cliente não se toca**);
+  leitura da API registrada no vault do cliente e citada como `fonte=`; figura regerada; **rodada 6 + reverificação →
+  `approved`**; cap. 00 ganhou uma frase sobre a METR 2026 (reverificada, PASS). `make all validate` 0, epubcheck
+  0/0/0, **265 pp** (era 264: a lombada da capa precisa ser recalculada no fechamento, com a passada do M6b).
+- **Fechamento (06/09, noite)**: fundador aceitou o desvio de páginas do cap. 03 (`approved`, spec e tasks emendados)
+  e assumiu o ruleset do repositório do cliente (a regra chegou a ser criada; a remoção é dele). Rodada commitada em
+  `origin/main` (`5dec09f`).
+- **In-progress (07/09, AD-026)**: **cap. 04 revisado** a partir da leitura externa contra-verificada — fichas de hooks
+  (Cursor `preToolUse`, Copilot hooks, Claude Code timeout), hook do livro fail-closed, catraca 4 ausente em todo
+  repositório nosso, §7 nova com data, figura ⑦ regerada; rodada 7 do revisor PASS WITH FIXES → correções aplicadas,
+  reverificação PASS; **16,4 pp** (spec ≤ 16, teto 18) — desvio aceito pelo fundador; **`status: approved`**.
+  `tools/capture-tree.sh` conta repositórios por remoto (a cópia do GPT tinha inflado o cap. 14) e carimba a captura do
+  hook por `sha_de`. Commits em `origin/main`: `ea359f2` (texto, hook, fichas, specs, registros) e `637d583` (capturas
+  regeradas: cap. 14 volta a 8/2/1, carimbo do hook `ea359f2`). `make all validate` 0, epubcheck 0/0/0, **271 pp**.
+- **In-progress (07/09, tarde — AD-027)**: issue `agentic-engineering-kit#1` aberta; passada do livro inteiro feita
+  (20 fichas reconferidas, garantias dos caps. 05–15 auditadas); caps. 03, 04, 06 e 15 corrigidos e reverificados
+  (06 e 15 PASS; 03 e 04 PASS WITH FIXES → corrigidos); `make check` 0. Commit `c7f8a3b` em `origin/main`.
+- **In-progress (07/09, noite — AD-028)**: **cap. 05 revisado** a partir da leitura externa contra-verificada (ficha
+  `[Böckeler, 2026]`, alcance calibrado, spec/context/design anotados, figura regerada); rodada 4 + reverificação →
+  `approved`; H em 51 refs (39/10/2); issue `agentic-engineering-kit#2` (skill sem fonte; `inferred` definido de dois
+  jeitos); `make all validate` 0, 272 pp; cap. 05 com 16 pp reais. Commit `3415ad6` em `origin/main`; PDF entregue ao
+  fundador.
+- **Kit (07/09, noite)**: issue `agentic-engineering-kit#3` aberta a pedido do fundador — a casa GERADO tem hook,
+  `.cursorignore` e leitor (`impact-analyzer`), mas nenhum gerador; proposta: `deps.md`/`endpoints.md`/`eventos.md`
+  gerados no laboratório (dependency-cruiser, OpenAPI, AsyncAPI) com `git diff --exit-code` no CI; no bump do livro, a
+  caixa Honestidade do cap. 02 §7 sai e o cap. 14 lê um arquivo que existe.
+- **In-progress (07/09, noite — AD-029)**: **painéis Markdown renderizados** a pedido do fundador (o bloco
+  monoespaçado do esqueleto era difícil de ler): cinco painéis passaram a `render: doc` (caps. 03, 04 e 06); a linha
+  `@AGENTS.md` é o único painel `lang: markdown` cru que sobrou em `book/`; guia de estilo e `AGENTS.md` refinados;
+  B.1 corrigido. Rodada curta do revisor (E/F, fidelidade 6/6 contra `git show kit--v0.5.1`): 03 PASS WITH FIXES →
+  corrigido, 04 e 06 PASS. `make all validate` 0, epubcheck 0/0/0, **273 pp** — o +1 sai inteiro do cap. 03, que foi
+  a **18 páginas impressas, no teto do guia** (17,2 pp estimadas). Fila do `check-forma` de 6 + 17 (`HEAD`
+  reconstruído pelo revisor) para 8 + 17 (pp. 62, 99 e 46, mesma classe). Decisões do fundador para o M6b: cap. 03
+  no teto; os dois painéis do `CLAUDE.md` na p. 54 com título em estilos diferentes (CSS das classes `.codigo` e
+  `.documento`) — **fundador (07/09): fica como está, tratado na passada tipográfica do M6b**; o cap. 03 no teto segue
+  em aberto. Registro do apêndice G (096) virou ponteiro para as rodadas no 092 (`validate_state.py` em zero).
+  Commit `82656b8` em `origin/main`; PDF de 273 pp entregue ao fundador.
+- **In-progress (07/09, noite — AD-030)**: **cap. 06 revisado** a partir da leitura externa contra-verificada (parecer e
+  experimento em `.specs/plans/2026-09-07-revisao-externa-gpt-cap-06*`): o bloqueante era nosso — o capítulo prometia
+  que campo a mais na resposta falha em runtime, e o contrato do serviço não fecha nenhum objeto (experimento na 4.13.9 e
+  na 5.6.2). §2 "três pontos de controle", §3 com o limite e a tabela *mecanismo · o que compara · o que pega · o que não
+  pega*, caixa `svc-06` "e o que ele não vê", catraca só com check obrigatório, ordem produtor → consumidor nos dois
+  sentidos, Pact sem contradizer o dono, Honestidade com os dois testes que faltam no laboratório, `fonte=` do caso 26
+  com o nome real do arquivo do vault. Fichas do middleware e do oasdiff reconferidas (frase literal por busca exata,
+  L-027). Rodada 4 do revisor PASS WITH FIXES → 11 de 12 corrigidos (P-6 lateral) → reverificação **PASS**; cap. 06
+  com **14 páginas impressas** (91–104; teto 16). **Figura do cap. 01 (`amplificador`) redesenhada** a pedido do
+  fundador (constante → duas fundações ✓/✕ → acerto em preto / caos tracejado; rótulos = prosa do §2, "esteira" e não
+  "CI", sobrancelhas a 20 px) — gate E do revisor PASS. Issue `agentic-engineering-kit#4` (expand/contract na rule e no
+  agente; teste de "campo a mais na resposta → 500"; evento emitido contra o AsyncAPI). Lição **L-028**. `make all
+  validate` 0, epubcheck 0/0/0, **274 pp**; fila do `check-forma` 4 + 20. Fila de estilo do M6b: nove frases do cap. 06
+  com 45+ palavras (a maior 59, `:84-87`). Commit `c973b86` em `origin/main` (21 arquivos); PDF de 274 pp entregue.
+- **In-progress (07/09, madrugada — AD-031)**: **cap. 07 revisado** a partir da leitura externa contra-verificada
+  (parecer em `.specs/plans/2026-09-07-revisao-externa-gpt-cap-07*`): o bloqueante era real e mais interessante — a
+  "anatomia" do `docs/testing.md` é exemplo desatualizado (três campos genéricos, 201); o teste real, agora no manifesto
+  do `des` e injetado sanitizado, espera 202 e confere a fila. Garantias calibradas (piso de cobertura, hook "onde há
+  hook", Faker na versão do lockfile, ts-jest "perde a checagem de tipos", rampa do lint "orientação, não catraca");
+  seção do provedor injetada; Feathers a fonte primária; fichas `[Faker, 2026]`, `[Jest, 2026]`, `[ts-jest, 2026]`
+  (H em **54**: 43/10/1; `bibliografia.py` aceita singular). Rodada 4 PASS WITH FIXES → 9 itens corrigidos →
+  reverificação **PASS** (ressalva baixa corrigida depois). `tools/inject.py` › `titulo()` escapa `_` fora de code span
+  (o pandoc comia `src/__tests__/` nos títulos dos caps. 05 e 07 — 26 ocorrências no PDF). Mapa privado com a chave
+  do caminho das fixtures → `fixtures/<provedor>/`. **Figuras**: `fundacao-tres-gates` (cap. 01 §5) refeita em duas
+  faixas — repositório × plataforma, "AUSENTE" — a partir da proposta da revisão externa; `sensores-legado` (cap. 07)
+  corrigida (falava em `.received/.verified.txt` e feature flag) e refeita em duas faixas — gate E PASS nas duas.
+  Issue `agentic-engineering-kit#5`. `make all validate` 0, epubcheck 0/0/0, **277 pp**; cap. 07 = pp. 105–120 = **16
+  impressas, no limite da spec** (era 14). Fila do `check-forma` 6 + 20. Commit `a29c7f7` em `origin/main` (27 arquivos); PDF de 277 pp entregue.
+- **In-progress (08/09, manhã)**: **figura do cap. 02 §2 (`quatro-casas`) refeita** a partir da proposta da revisão
+  externa: a pergunta ("quem quebra se ele mudar?") como eixo, em preto, e as quatro casas empilhadas com guarda e regra
+  de manutenção — mesmo conteúdo da versão de 29/08, viewBox 964 px (~8 pt na página, contra ~6,5); gate E do revisor
+  PASS. No caminho, o **hook de nomes** deu dois falsos positivos de "conta AWS" (coordenada de SVG gerado e código de
+  catálogo de editora): a regex ganhou fronteira que exclui ponto e letra, a mensagem continua byte a byte a da captura
+  `livro-hook-bloqueio.txt`, conta/ARN/e-mail/host reais seguem bloqueando (conferência do revisor PASS WITH FIXES →
+  corrigido sem regerar a captura); lição **L-029**. Espelho Codex do `evidence-checker` regerado (`sync-codex.py`;
+  estava defasado desde a L-023 de 06/09) — `make harness-check` 0. Um `sys` de 24 MB (PostScript do ImageMagick,
+  não rastreado, gerado por um comando de conferência) apagado da raiz. `make all validate` 0, 277 pp. Commit `3e4529a` em `origin/main`.
+- **Plano geral aprovado (08/09)** — plano de sessão local, não versionado (superado em 09/09 por
+  `.specs/plans/2026-09-09-plano-v2-ondas.md`): Fase 1 cap. 08 (em rodada); Fase 2
+  caps. 09–15 e apêndices, um por vez, mesmo ciclo; Fase 3 kit v0.5.2 (issues #1–#6, CI mínimo, hooks fail-closed,
+  `.cursorignore` sem `docs/generated`, testes de 500 e AsyncAPI, geradores, rampa com dono real, DoR com dono por
+  campo; ordem #2 → #6 → js-yaml/default → #3 → #4 → #5 → #1 → CI → release com tag anotada); Fase 4 bump do livro
+  por diff dos arquivos injetados (lista no plano; `README.md` e `guia-do-leitor.md` entram no grep do gotcha;
+  `make saidas` regera `livro-rodadas.txt`, já defasado); Fase 5 = M6b/M7 com o fundador. Decisões: um bump só; #3
+  entra; tlc não é fixado (AD-032).
+- **In-progress (08/09 — AD-033)**: **cap. 08 em rodada**: regra do porteiro em três estados, DoR enquadrado, OWASP,
+  EARS "forma por script", caso do laboratório contado como é (caminhos inferidos; N como premissa reversível),
+  caso 21 "naquela peça", Honestidade com medidas observáveis, §7 com o ramo que parou (bio), §8 com três cards;
+  fichas Scrum Guide e OWASP, tlc 3.3.0 + `691ed56`; H em 56 (45/10/1); notas de rebase nos quatro registros;
+  issue kit#6; `make check` 0. Rodada 4 do revisor PASS WITH FIXES (6 médias: ponte no §2, três estados numerados,
+  figura `porteiro` regerada e estreitada, permissão × placa, duas na ficha do tlc) → corrigidas → reverificação
+  **PASS**; baixas fechadas depois (frase literal do tlc, sem promessa de versão, `npm run *`). Cap. 08 = pp.
+  121–132 = **12 impressas**; `make all validate` 0, **278 pp**. Commit `a1a9d96` em `origin/main` (16 arquivos); PDF entregue. **Paperclip**: `POST /comments` da
+  WHI-63 devolve 500 desde ~13h de 08/09 — causa achada: o Postgres embutido (pid de 23/08, porta 54329) roda de um
+  binário em `~/.npm/_npx/…` apagado na limpeza de cache; `pg_trgm.so` não carrega mais; dados intactos em
+  `~/.paperclip/instances/default/db`. Correção (do fundador): `systemctl --user restart paperclip.service` — o
+  `npx` reinstala. O fundador reiniciou o serviço às ~19h; o comentário da WHI-63 entrou em seguida (201).
+- **In-progress (08/09, noite — AD-034)**: **cap. 09 em rodada** (Fase 2 do plano): gate determinístico testado com
+  mutante e contado (27 specs, nenhuma lida), painel T4 sem a tabela "evidência ou zero" (ficou no laboratório .NET) e
+  números certos, L-001 como candidata, `eslint .` no gate, mutation score `[Jia e Harman, 2011]`, contexto limpo ≠
+  independência `[Kamoi et al., 2024]`, `git worktree` isola arquivos, caso 23 sem "publicada", caixa como "Caso de
+  laboratório". Captura nova `tlc-validador-mutante.txt`; lição **L-030**; issue kit **#7**; H em 58 (47/10/1); notas
+  de rebase nos quatro registros. `make all validate` 0, **280 pp**; cap. 09 = pp. 133–147 (15 impressas, 15,9
+  estimadas). Rodada 4 do revisor PASS WITH FIXES → 2 bloqueantes (frase quebrada na caixa `lab-02`; quatro números
+  do cap. 14 desatualizados pela captura regerada — o censo passou a 9/3/2, com os nove em remotos distintos) e 2
+  altos corrigidos → reverificação **PASS WITH FIXES** (eu tinha reportado o primeiro bloqueante como aplicado, e o
+  script de edição havia abortado antes de gravar: **L-031**) → segunda reverificação **PASS**. `make all validate` 0,
+  epubcheck 0/0/0, **280 pp**. Commit `c20b1ca` em `origin/main` (29 arquivos); PDF entregue.
+- **In-progress (09/09 — AD-035)**: **cap. 10 revisado** (Fase 2): "sem ferramenta de escrita" era falso (os dois
+  revisores do kit declaram `Bash`; issue kit **#8**), "qualquer número derruba o build" era falso
+  (`check-evidence.py` pega dinheiro, percentual e milhar), e a frase-regra contradizia a classe A ("sem suporte
+  verificável"); revisor-agente **prioriza** em vez de delimitar, com `[Cihan et al., 2025]` (H em 59); as quatro
+  fontes antigas limitadas ao que medem; caso 4 reconferido no vault; figura regerada. Rodada 4 **reprovada** por três
+  bloqueantes novos (front matter colapsado — AD-035; a frase da permissão contra o cap. 04; a data falsa da caixa
+  `livro-01`) → corrigidos → reverificação PASS WITH FIXES → cinco baixas → **PASS**. Lição **L-032**; gate
+  `check-front-matter`. `make all validate` 0, **281 pp**; cap. 10 = pp. 148–158 (11 impressas). Commit `ce6c128` em `origin/main`; PDF entregue.
+- **In-progress (09/09, noite)**: **cap. 11 revisado** (Fase 2, instrução do fundador: adotar só o que faz sentido —
+  seis achados adotados, sete recusados com motivo no parecer). Três contradições **internas**: "poucas vezes por
+  semana" contra a própria caixa (154 consultas em 7 dias), "nenhuma das linhas é sobre economizar" contra o documento
+  injetado ("pure ingestion cost"), "cada linha tem consumidor" contra a tabela impressa (colunas: métrica, atributos,
+  significado). Fontes relidas: Grafana cobra por **duas** grandezas (séries ativas e DPM, percentil 95; URL de 30/08
+  agora 301 → `platform/pricing-and-usage/metrics/`) e o `TraceIdRatioBased` está **depreciado** (comportamento até
+  pelo menos 01/01/2027 — ficha registra). `Bash` nos dois auditores (issue kit#8, como no cap. 10). Registro:
+  `numeros.md` ganhou a linha do "99 %+" (mesma medição de 30/08; **pendente de confirmação do fundador**). `svc-08`
+  saiu de `cases`. Rodada 3 PASS WITH FIXES → duas altas nascidas do próprio conserto → reverificação PASS WITH FIXES
+  (regressão minha: `re.sub` com `count=0` comeu o "Não" de uma ressalva da ficha — **L-033**) → **PASS**.
+  `make all validate` 0, **283 pp**; cap. 11 = pp. 159–173 (15 impressas). Commit `8a37c8a` em `origin/main` (15 arquivos); PDF entregue.
+- **In-progress (09/09 — AD-036)**: **parecer do cap. 12 escrito** (`.specs/plans/2026-09-09-revisao-externa-gpt-cap-12.md`,
+  50 achados; três adotados, o resto recusado com motivo). O mais grave já foi corrigido **no kit**, fora do ciclo do
+  bump, por ser exposição de dado em repositório público (commit `b0937d0`, issue kit#9). Os outros dois entram na
+  edição do capítulo: o replay em produção reprocessa o evento de verdade (trocar o `eventId` desliga a idempotência) e
+  os "sempre/nunca" que só valem neste serviço (dois identificadores, `trace_flags: "00"`, guarda de 11/14 dígitos,
+  `Bash` no `trace-finder` — issue kit#8 passa a citar os três agentes). Edição do cap. 12 **ainda não feita**.
+- **In-progress (09/09, noite — cap. 12)**: dos 50 achados da leitura externa, **três adotados**. O mais grave (AD-036)
+  já estava corrigido no kit. Os outros dois entraram: o replay em produção **reprocessa o evento** (aplica o merge e
+  grava com versão nova) e os "sempre/nunca" que só valem no caminho instrumentado deste serviço; mais a guarda de
+  11/14 dígitos como arame de tropeço, o `Bash` no `trace-finder` e o comando da captura do laboratório, que agora é o
+  executado. **Rodada 5 reprovada duas vezes, as duas por defeito meu**: (a) adotei do parecer externo "publica o
+  evento de saída" **sem conferir na fonte** — o serviço é pull-only (**L-034**: a contra-verificação vale para o
+  remédio, não só para o diagnóstico); (b) o reenrolamento colapsou as cercas da caixa `.tech` e a sintaxe crua saiu
+  impressa em duas páginas, com todos os gates em zero. → **PASS** na segunda reverificação.
+  **Três gates novos hoje**: `check-front-matter` (metadado), `check-cercas` (cerca de caixa colada, no `check`, não no
+  `pdf`) e `check-citations` cobrindo citação partida entre linhas — este último achou uma citação partida **já
+  commitada** no cap. 11 que a contagem nem via (86 → 87). **AD-036 no repositório do livro**: `lab-contrato-400.cjs`
+  com documento válido (trocado) e `sanitize-des.py` passou a mascarar CPF/CNPJ válidos em `assets/des/` (25 arquivos
+  regerados, nenhum painel impresso mudou). **Lateral do ambiente**: `.private/des.path` apontava para um diretório que
+  não existe mais (clone renomeado) — apontado para o que tem o `da5c1e3` do `book.yaml`, backup em
+  `.private/des.path.bak-09-09`, **o fundador confirma**. `make all validate` 0, **285 pp**; cap. 12 = pp. 174–188
+  (15 impressas). Commit `5140a2e` em `origin/main` (52 arquivos); PDF entregue.
+- **Onda 2 fechada (09/09, commit `84bbdea`, 14 arquivos)**: sete fichas conferidas na fonte (o checker corrigiu um par de
+  números errado da pesquisa — L-034 em ação); cap. 0 ponteiro; cap. 1 caixa da confiabilidade + §3.4 "O andaime
+  decide" + §3.5 "Sem sinal externo, corrigir-se piora" + DORA 2025 + Honestidade; cap. 2 nome; caps. 4 e 8 Laban;
+  glossário "andaime"; H com 66/54. Rodada 7 por diff: PASS WITH FIXES (bloqueante meu: advertência atribuída ao NIST e
+  invertida — em série, correlação faz P(todos acertam) ≥ produto) → reverificação → fechada. 288 pp; cap. 1 = 15.
+- **Onda 3 — Fecho ✅ (09/09, commit `cc06602`)**: `book/16-o-que-fica-quando-os-nomes-passarem.md`
+  (parte "Fecho", 3 páginas impressas, pp. 228–230; 291 pp no total), feature 016 pelo processo inteiro — intake,
+  spec (FECHO-01..10), tasks, leitor-teste (7 achados, aplicados), rodada 1 do `book-reviewer` PASS WITH FIXES (um
+  bloqueante: "com teste" onde Huang usa oráculo) → reverificação **PASS**. Fora do capítulo: sumário (linha 16),
+  guia do leitor (`## Fecho`), caps. 00 e 15 remetem ao fecho, contagens de capítulos em 90/92/96/97 contadas no
+  arquivo, 14 fichas com `16` em "Caps.". Sete rodadas de corte para caber em 3 páginas (a lista "Você consegue"
+  virou parágrafo). `make all validate` 0, epubcheck 0/0/0.
+- **Onda 4 — kit v0.5.2 ✅ (09/09, tag anotada `kit--v0.5.2`, 12 commits desde a v0.5.1)**: #1 hooks fail-closed nos
+  dois harnesses + Cursor `preToolUse` com `failClosed` (doc lida em 09/09) + `tools/test-hooks.sh` (28 casos); #2
+  Böckeler na skill + `docs/referencias.md` do kit; #3 casa GERADO produzida (`npm run generate`, `--check` no gate,
+  mutante provado); #4 expand/contract + testes "campo a mais → 500" e evento contra o AsyncAPI (mutante provado);
+  #5 rampa com dono e marco, cortes do legado com oráculo explícito; #6 DoR com dono por campo; #7 smoke test dos
+  validadores do tlc contra o estado documentado; #8 agentes "só leem pela permissão"; #9 `check-documentos.py` +
+  regra escrita; CI mínimo (`.github/workflows/ci.yml`). Gate do laboratório: 51 testes. 26 arquivos injetados pelo
+  livro mudaram entre as tags (lista no handoff da Onda 5).
+- **Onda 5 — bump do livro para `kit--v0.5.2` ✅ (09/09, sete commits até `31f054e`)**: ponteiros (book.yaml, marketplace,
+  README, guia, `kit_ref` ×26); texto que a versão nova libera nos caps. 2, 3, 4, 5, 6, 7, 8, 10, 12 e 14; `make
+  saidas` na tag — 16 capturas regeradas e três novas (`lab-generated`, `lab-contrato-500` com os dois casos nomeados,
+  `lab-hooks-matriz` com os dezoito casos); `make stats`: 12 capítulos mudaram, 14 idênticos (os que mudaram são
+  exatamente os que injetam arquivos que mudaram entre as tags). Rodada do revisor por diff PASS WITH FIXES → PASS:
+  quatro bloqueantes (62 linhas, 51 testes, quem/quando no cap. 8, linha órfã da paridade — corrigida também no kit,
+  `985c85c` fora da tag). **Desvios de páginas aceitos para a Onda 6**: cap. 3 = 18, cap. 4 = 18 (era 17; a matriz
+  + a tabela), cap. 7 = 17 (era 16). 294 pp.
+- **Onda 1 — cap. 13 ✅ (10/09, commits `464bfb1` + `0eefd83`; parecer em
+  `.specs/plans/2026-09-10-revisao-externa-gpt-cap-13.md`)**: leitura externa do GPT contra-verificada na doc relida em
+  10/09 (CLI 2.1.267) e em quatro experimentos no kit na tag `kit--v0.5.2`. O achado grave é **do kit**: o `apply.sh`
+  segue `.claude` simbólico (7 arquivos escritos fora do alvo), faz `chmod +x` em `.sh` alheio (0644 → 0755), deixa
+  instalação parcial com link quebrado (4 arquivos, exit 1), diz `= mantido` sobre arquivo de 0 bytes e nunca substitui
+  (sem caminho de atualização) — o capítulo descrevia a intenção, não o comportamento. No texto: §2 as duas rotas viraram
+  critério e os escopos (usuário, projeto, local, gerenciado) estão nomeados; §3 catálogo de terceiros não atualiza
+  sozinho; §4 "diferente" ≠ "atrasada", cache diário, "quieto" só na comparação de versão; §5 parágrafo "o que essa linha
+  **não** faz" (cinco comportamentos); §6 `disable` vs `uninstall --keep-data`; §8 e Honestidade datados. Kit: issues
+  #10 (apply.sh), #11 (tlc-version.sh), #12 (rota Cursor sem pin) para a v0.5.3 — nada entra na tag que o livro fixa.
+  Rodada 6 do revisor PASS WITH FIXES → reverificação **PASS** (`status: approved`, 14,7 pp est.); 297 pp. L-034
+  reincidiu uma vez ("com os testes que os reproduzem": a issue tem passos, não testes) e L-031 outra (script de edição
+  abortou e o commit saiu sem três linhas — agora o commit é condicionado ao exit da edição). Snapshot `publico`
+  republicado em 10/09 (pina `kit--v0.5.2`; o fundador publica com `git push publico publico:main`) — o STATE não pode
+  citar o caminho local dos planos de sessão do Claude Code (pasta na home), a verificação do snapshot barra.
+- **Onda 1 — cap. 14 ✅ (10/09, commit `941119c`; parecer em `.specs/plans/2026-09-10-revisao-externa-gpt-cap-14.md`)**:
+  45 achados do GPT contra-verificados. **Dois eram nossos, do bump v0.5.2**: as diretivas abertas de
+  `docs/tlc-adaptacao.md` e `README.md` passaram a injetar as seções novas do kit (validadores; CPF/CNPJ) nos painéis
+  do cap. 14 — a revisão por diff da Onda 5 não olhou o painel renderizado (gotcha novo no `AGENTS.md`). Confirmado nas
+  fontes relidas em 10/09: Confluent (20/08/2026) — a ordem depende da compatibilidade, a do capítulo é a de
+  acrescentar, retirar inverte, regra "sobe primeiro quem pode mudar sem quebrar quem ainda não mudou" (a primeira
+  formulação, "quem tolera vai primeiro", estava errada para acrescentar — pega pelo revisor); Claude Code — o
+  `@AGENTS.md` do pai é import externo, pede aprovação na primeira sessão, recusa desliga em silêncio, `/context`
+  confere, irmãos exigem `--add-dir`; Codex — descoberta só da raiz do projeto para baixo. Kit: `impact-analyzer`
+  promete MCP com `tools: Read, Grep, Glob` e `.mcp.json` sem vault → issue #13; texto do template → #14 (v0.5.3).
+  Casos 37/38 com âncoras relidas (notas mudaram em 08–09/09); 37 diz "proposta"; **números do 37 aprovados pelo
+  fundador** (`numeros.md`, 10/09). Gerador da captura corrigido (worktree; URL normalizada): 9 → 10. Fichas
+  `[Confluent, 2026]` e `[Codex docs, 2026]` (68 refs, 56 altas). Rodada 3 PASS WITH FIXES (3 altas, 6 médias, 9
+  baixas) → reverificação **PASS**; 13 pp (teto 16); 298 pp. Recusado: ordem universal como bloqueio, figura nova,
+  tag nova do kit antes de reinjetar, máquina de estados, *change ID*, ampliar o gate de números (a política diz
+  "o revisor pega o resto"). **Deriva registrada**: `make saidas` mostrou duas capturas fora do carimbo que mudariam
+  (`livro-agents-md-gotchas.txt`, `livro-rodadas.txt`) — revertidas para não arrastar caps. 3 e 10 nesta rodada;
+  regenerar e revisar os painéis no congelamento do texto (Onda 6). Lições candidatas: **L-035** a frase-síntese que
+  unifica duas regras certas pode estar errada em metade dos casos — testar contra cada caso antes de escrever;
+  **L-036** diretiva `snip` sem `end` é sensor que cresce com a tag — o bump exige olhar o renderizado.
+- **Next step (plano v2, AD-037)**: lombada para **298 pp** (contagem de 10/09); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
+  **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13 e 14 ✅ 10/09; faltam cap. 15 e apêndices A–H) conforme as revisões do GPT chegarem — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
+  13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues
+  #1–#9 + CI) depois do último parecer; Onda 5 (bump); Onda 6 (M6b: passada tipográfica, lombada para a contagem
+  final, coluna "Caps." das fichas, `leitor-teste` da feature 010) só com o texto congelado; Onda 7 = fundador.
 - **Reforma do apêndice E** ✅ 03/09 (AD-021): spec 094 v2, leitor-teste v2 (perguntas em 1–2 min; 4/5), evidence-checker,
   revisor rodada 2 **PASS** com reverificação; 10 pp reais; `status: approved`. Lateral registrada para a passada
   tipográfica (M6b): no cap. 4, a linha 14 do `protect-paths.sh` (141 colunas) sai cortada fora da moldura na p. 59 —
@@ -398,21 +971,23 @@ referem-se ao repositório de construção, renomeado em 05/09. Antes de abrir o
 - **Registro do verificador**: `validate_state.py` → validate_state: 0 error(s) across [000-o-codigo-ficou-barato, 001-fundacao-antes-do-agente, 002-onde-cada-coisa-vive, 00. O gate do tlc junta
   todas as linhas `**Result**:` de um `validation.md` e qualquer PASS vence — um reprovado numa rodada posterior não
   derruba o veredito lido; a rodada mais recente de cada arquivo é a que vale, e está escrita por extenso.
-- **Bloqueiam a publicação (decisões do fundador)**: **M6b** a passada tipográfica (7 páginas com mais de 44 % da
-  mancha vazia e 14 entre 56 % e 72 %, todas por caixa ou painel que não pode quebrar — a lateral da p. 59 fechou
+- **Bloqueiam a publicação (decisões do fundador)**: **M6b** a passada tipográfica (6 páginas com mais de 44 % da
+  mancha vazia e 20 entre 56 % e 72 % em 07/09, 277 pp, todas por caixa ou painel que não pode quebrar — a lateral da p. 59 fechou
   em 05/09 com `overflow-wrap` — deixar esses blocos
   partirem é decisão editorial, e o `print.css` já desenha as bordas de bloco partido); **M6** anexar os registros
   de autorização (não bloqueia a abertura do harness: o material do cliente não vai); **M7** ISBN e conta KDP, o
   reinício da linha `publico` com a identidade nova (repositório novo) e a visibilidade do harness no dia — a URL do
   catálogo, a licença e o guia estão feitos (AD-024); lombada
-  recalculada para 263 pp antes da capa impressa. Capa, contracapa e
+  recalculada para 277 pp (07/09) antes da capa impressa. Capa, contracapa e
   o snapshot limpo (`publico`, `tools/snapshot-publico.sh`) estão feitos; o repositório de publicação é
-  `cercando-a-ia-publico` (privado até o lançamento).
+  `cercando-a-ia-harness` (o snapshot público; privado até o lançamento — AD-024).
 - **Gates novos desta sessão**: carimbo obrigatório no `inject.py`; `tools/bibliografia.py` (bibliografia gerada e
   contagens do H conferidas no `make inject`); isenção única e nominal no hook de nomes; `check-commit.sh` vê `-n`.
-- **Lições**: L-011 a L-019. Candidata L-020 (05/09): gate que declara não cobrir uma forma é onde a lição reincide.
+- **Lições**: L-011 a L-032 (L-030 gate sem mutante; L-031 conferir no artefato; L-032 reformatação em massa quebra metadado; L-033 regex de limpeza com count=0; L-034 contra-verificar também o remédio) (L-028, 07/09: garantia de ferramenta se prova rodando a ferramenta na versão em uso; L-029, 08/09: regex de identificador precisa de fronteira que exclua decimal e letra). Registradas em 05/09 pelo script do tlc: L-020 (gate que declara não cobrir uma forma é onde
+  a lição reincide — o cut escondido nos blocos inline) e L-021 (sensor que mede o próprio processo mente em silêncio — o
+  placar de rodadas do cap. 10; nenhum gate lê captura velha). Candidatas até reincidirem numa segunda feature.
 - **CI**: verde em 03/09 (run 33754289531, 2 min) — a primeira vez em pelo menos 30 runs. Quatro dívidas do workflow
   fechadas no mesmo dia: token do kit (público, dispensa), `mkdir` de `tools/bin` e `.private`, `cd` do npm vazando
   para as linhas seguintes, e `poppler-utils` + `imagemagick` + `pillow` ausentes. A tag do kit vem do `book.yaml`.
-- **Branch**: main (livro); main (kit, tag `kit--v0.5.1`, público)
+- **Branch**: main (livro); main (kit, tag `kit--v0.5.2`, público)
 - **Roadmap**: `docs/roadmap.md` (M5 ✅ 03/09; M6/M6b dependem do fundador)

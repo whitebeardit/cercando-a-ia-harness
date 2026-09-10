@@ -1,10 +1,10 @@
-$ git grep -c '^## ' kit--v0.5.1 -- docs/fases-checklist.md   # quantas fases o roteiro tem
-kit--v0.5.1:docs/fases-checklist.md:7
+$ git grep -c '^## ' kit--v0.5.2 -- docs/fases-checklist.md   # quantas fases o roteiro tem
+kit--v0.5.2:docs/fases-checklist.md:7
 
-$ git grep -n -i -E 'evaluator|docs-gc|QUALITY_SCORE' kit--v0.5.1   # o avaliador da fase 5
-kit--v0.5.1:docs/fases-checklist.md:33:- [ ] Plugin já existe (`kit@whitebeard-kit`): foco em managed settings (`allowManagedHooksOnly`, `autoUpdate`); Writer/Reviewer em worktrees; evaluator com browser; GC semanal
+$ git grep -n -i -E 'evaluator|docs-gc|QUALITY_SCORE' kit--v0.5.2   # o avaliador da fase 5
+kit--v0.5.2:docs/fases-checklist.md:33:- [ ] Plugin já existe (`kit@whitebeard-kit`): foco em managed settings (`allowManagedHooksOnly`, `autoUpdate`); Writer/Reviewer em worktrees; evaluator com browser; GC semanal
 
-$ git ls-tree --name-only kit--v0.5.1 agents/   # os sub-agentes que existem
+$ git ls-tree --name-only kit--v0.5.2 agents/   # os sub-agentes que existem
 agents/alert-auditor.md
 agents/code-reviewer.md
 agents/contract-reviewer.md

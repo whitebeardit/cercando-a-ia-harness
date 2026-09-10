@@ -20,6 +20,8 @@ harness-check:                      # o que roda sem o texto: capturas, sintaxe,
 	python3 tools/sync-codex.py --check
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)") && echo "hook de nomes: 0 erro(s)"   # mesmas exclusões do alvo check
 check: inject                       # gates determinísticos
+	python3 tools/check-front-matter.py book/*.md   # metadado colapsado vira texto impresso (09/09/2026)
+	python3 tools/check-cercas.py                   # cerca de caixa colada = div que não nasce (09/09/2026)
 	python3 tools/check-evidence.py book/*.md
 	python3 tools/check-forbidden-words.py book/*.md
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files --cached --others --exclude-standard | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)")

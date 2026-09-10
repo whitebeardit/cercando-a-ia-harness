@@ -40,6 +40,8 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | Tamanho | "curto o bastante para caber inteiro no começo do contexto" — sem número mágico no corpo; o kit usa < 150 linhas como alvo próprio | não há fonte para um limite; `[Liu et al., 2024]` só sustenta "o importante no começo" | y |
 | Serviço real com dois arquivos | `CLAUDE.md` (165 linhas, canônico de fato) e `Agents.md` (383, padrões + stubs) | mostrar como caso: o canônico é o curto; o longo é a casa dos padrões | y |
 | Caso 13 | narrar só o que a nota do vault registra (revisão de consistência independente; alinhamento) | estrito à fonte | y |
+| Memória do agente | "o que ele guarda não é do time": contexto novo por sessão, instrução persistente, auto memory local (Claude Code) e fonte versionada, distinguidos numa caixa técnica | doc oficial do Claude Code (auto memory, conferida em 06/09/2026): "não guarda nada" ficou falso; a tese fica mais forte — memória local não é do time | y |
+| Teste de sessão limpa | critério = comando certo + saída verde + repositório sem mudança indevida, em branch descartável; silêncio não é aprovação | revisão externa de 06/09/2026 | y |
 
 **Open questions:** none - all resolved or logged above (required before the spec is confirmed).
 
@@ -63,7 +65,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em inject, evidência, palavras proibidas, nomes, largura, links, figuras e citações com exit 0  <!-- event-driven -->
 
-**Independent Test**: o leitor escreve o `AGENTS.md` do próprio repositório com a checklist do capítulo, abre uma sessão limpa de agente e pede "builde e rode os testes desta feature": o agente faz sem perguntar comando, filtro ou pasta.
+**Independent Test**: o leitor escreve o `AGENTS.md` do próprio repositório com a checklist do capítulo, abre uma sessão limpa de agente e pede "builde e rode os testes desta feature": o agente roda o comando certo, com a saída verde, sem perguntar comando, filtro ou pasta e sem mudar o que não devia.
 
 ---
 
@@ -100,5 +102,5 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 
 How we know the feature is successful:
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
-- [ ] `make chapter N=03` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas em `make stats`.
+- [ ] `make chapter N=03` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas em `make stats` — **desvio aceito pelo fundador em 06/09/2026** (16,7 pp estimadas, abaixo do teto de 18 do guia; mesmo precedente do cap. 02); ver `tasks.md` T3.
 - [ ] Zero identificadores; toda afirmação sobre ferramenta com citação verificada.
