@@ -9,6 +9,24 @@ primeira do singular só na abertura e no "Sobre o autor".
 tensão (o que dói) → mecanismo (por que dói) → artefato (o arquivo real) → caso real → "você consegue" (o que fazer hoje)
 → honestidade (o que ainda não sabemos). Uma frase-regra citável por capítulo.
 
+## Apêndice (12/09/2026, AD-042)
+Apêndice é consulta, não leitura: quem chega tem uma pergunta e o terminal aberto. Por isso ele **não** segue a
+estrutura de capítulo — sem tensão, sem mecanismo, sem caso real; o único fecho é "Como começar amanhã", quando há
+o que fazer. Regras, medidas por `tools/check-apendice.py` na prosa (tabelas, painéis e blocos de código ficam de
+fora; caixas contam):
+- **Voz**: imperativo, segunda pessoa, presente. Cada seção abre com o que o leitor faz ou recebe — nunca com o que
+  um capítulo disse.
+- **Remissão**: no máximo uma a capítulo ou apêndice por parágrafo, sempre para onde se aprende mais; ≤ 6 por mil
+  palavras no arquivo. Proibido "nenhum capítulo cita", "o capítulo X não imprime", "em lugar nenhum": é
+  escrituração da produção, e vai para `docs/`.
+- **Frase**: média ≤ 20 palavras; nenhuma acima de 40; no máximo um par de travessões por frase.
+- **Prova**: a afirmação fica na prosa; o comando que a mediu entra uma vez, numa tabela "O que medimos" no fim do
+  apêndice ou no título do painel. A regra de prova do autor não muda: frase literal só depois de `grep -c`.
+- **Honestidade**: só se passar no critério da caixa (muda o que o leitor faz na segunda-feira?); senão, uma linha
+  "Limite:" no fim da seção.
+Leitor-teste de apêndice responde a duas perguntas: consulta ("acho o que vim buscar?") e leitura corrida ("leio
+de ponta a ponta sem tropeçar?").
+
 ## Caixas (fenced divs)
 `.caso-real` (com atributos da política de evidência) · `.tech` "Para quem é técnico" · `.analogia` · `.honesto` "Honestidade".
 O rótulo é inserido pelo filtro como texto — não depende de CSS.

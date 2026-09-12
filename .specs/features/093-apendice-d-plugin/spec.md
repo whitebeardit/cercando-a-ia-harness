@@ -21,27 +21,37 @@ decide, sem reler o capítulo 13.
 ## Requirements (EARS)
 
 - **PLG-01** — O apêndice DEVE trazer os dois comandos de instalação e a captura real de uma entrada de catálogo.
-- **PLG-02** — O inventário do plugin DEVE ser **contado no artefato**, nunca estimado: sub-agentes, skills, hooks,
-  perfis e laboratórios.
-- **PLG-03** — O apêndice DEVE dizer quantos sub-agentes podem escrever, conferido no cabeçalho de cada um, e ligar
-  isso à tese do livro.
+- **PLG-02** — O inventário do plugin DEVE ser **contado no artefato**, nunca estimado: sub-agentes, skills, servidores MCP, hooks,
+  perfis e laboratórios — e, por linha, por onde cada coisa chega (plugin, instalador, repositório).
+- **PLG-03** — O apêndice DEVE dizer quantos sub-agentes têm ferramenta de edição — e quantos têm `Bash`, que também
+  escreve —, conferido no cabeçalho de cada um, e não chamar de catraca o que é instrução (a ligação com a tese do
+  livro vive no cap. 13 §2 desde a AD-042).
 - **PLG-04** — O apêndice DEVE declarar a dependência externa e a consequência prática dela.
 - **PLG-05** — O apêndice DEVE listar o que o plugin **não** resolve.
-- **PLG-06** — A caixa `.honesto` DEVE aplicar ao próprio kit a regra do capítulo 4: leia o que você instala.
+- **PLG-06** — Se houver caixa `.honesto`, ela DEVE passar no critério do guia (muda o que o leitor faz na
+  segunda-feira) — aqui, aplicar ao próprio kit a regra do capítulo 4: leia o que você instala.
 - **PLG-07** — Zero nome de pessoa, e-mail, host ou cifra — atenção: o manifesto do plugin contém um e-mail, e
   **não pode ser injetado inteiro**; `make check` exit 0; ≤ 6 pp.
+- **PLG-08** — Comportamento de ferramenta afirmado (escopo, MCP, dependência, `ref`/`sha`, verificação) DEVE ter chave
+  `[Fonte, ano]` e não prometer mais que a fonte; a confirmação de sucesso DEVE ser positiva (`plugin list`/`details`),
+  nunca o silêncio de um hook.
+- **PLG-09** — O apêndice DEVE ser referência, não argumento (guia de estilo › Apêndice, AD-042): responder qual dos
+  dois catálogos usar; imprimir o comando que mediu cada contagem uma vez, numa tabela "O que medimos"; e passar em
+  `tools/check-apendice.py`. A argumentação ("oito sem edição é a tese do livro em miniatura") vive no cap. 13 §2.
 
 ## Acceptance Criteria
 
 | ID | Critério | Como se verifica |
 |---|---|---|
 | PLG-01 | dois comandos + painel do catálogo | `inject.py --check` |
-| PLG-02 | cada número da tabela conferido no kit | `git ls-tree` por categoria |
-| PLG-03 | "oito de nove não escrevem" conferido | `grep '^tools:'` nos nove agentes |
+| PLG-02 | cada número e cada "chega por" conferidos no kit | `git ls-tree` por categoria; `hooks.json`, `apply.sh` |
+| PLG-03 | "oito sem ferramenta de edição; sete com `Bash`" conferido | `grep '^tools:'` nos nove agentes; o comando impresso em D.5 |
 | PLG-04 | dependência e o hook de aviso de versão | leitura contra `hooks/tlc-version.sh` |
 | PLG-05 | tabela do que não resolve | leitura |
 | PLG-06 | a regra volta contra nós | leitura |
 | PLG-07 | nenhum e-mail; gates verdes | `check-forbidden-names`, `make check` |
+| PLG-08 | chaves nas afirmações de produto; verificação positiva | `check-citations`; leitura |
+| PLG-09 | qual catálogo usar está escrito; tabela D.5 com o comando de cada contagem; voz de referência | leitura; `python3 tools/check-apendice.py book/93-plugin.md` exit 0 |
 
 ## Out of Scope
 
@@ -51,7 +61,7 @@ decide, sem reler o capítulo 13.
 
 ## Assumptions & Open Questions
 
-- **Assumido**: as contagens valem para a ref pinada; qualquer bump do kit exige recontar as cinco linhas da
+- **Assumido**: as contagens valem para a ref pinada; qualquer bump do kit exige recontar as seis linhas da
   tabela D.2 e a divisão de permissões da D.2.
 
 Open questions:
@@ -65,8 +75,10 @@ Open questions:
 |---|---|---|
 | PLG-01 | instalar | § D.1 |
 | PLG-02 | inventário contado | § D.2 |
-| PLG-03 | oito de nove | § D.2 |
+| PLG-03 | oito sem edição, sete com Bash | § D.2 |
 | PLG-04 | dependência | § D.3 |
 | PLG-05 | o que não resolve | § D.4 |
 | PLG-06 | a regra contra nós | caixa `.honesto` |
 | PLG-07 | sanitização e gates | `make check` |
+| PLG-08 | chaves e verificação positiva | §§ D.1, D.3 |
+| PLG-09 | referência, não argumento | §§ D.1 (catálogos), D.5 (o que medimos); `check-apendice` |

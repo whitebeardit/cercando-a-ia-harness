@@ -24,26 +24,31 @@ vêm.
 
 - **MOD-01** — O apêndice DEVE declarar, na abertura, que é índice e não reimpressão, e por quê.
 - **MOD-02** — A tabela DEVE listar os oito modelos com o número de linhas e o capítulo onde cada um foi impresso,
-  medidos, não estimados.
+  medidos, não estimados — na ref pinada, e remedidos a cada bump do kit (a revisão por diff dos painéis não vê
+  contagem que vive em prosa; a 0.5.2 passou com três números da 0.5.1).
 - **MOD-03** — O apêndice DEVE imprimir **inteiro** o que nenhum capítulo imprimiu, por diretiva `snip` — e o
   que ele imprime tem de ser lido no painel, não descrito de memória (três rodadas caíram nisso).
-- **MOD-04** — Cada trecho novo DEVE vir com a leitura que o torna útil, não com paráfrase do conteúdo.
+- **MOD-04** — Cada trecho novo DEVE vir com a leitura que o torna útil, não com paráfrase do conteúdo; comportamento
+  de ferramenta ou de padrão afirmado nessa leitura DEVE ter chave `[Fonte, ano]` e não prometer mais que a fonte.
 - **MOD-05** — O apêndice DEVE dizer o que se preenche e o que fica como está, com a razão.
 - **MOD-06** — O apêndice DEVE declarar o modelo que o kit **não** tem e que o livro defende (regra de negócio com
   identificador).
 - **MOD-07** — Zero nome de cliente, pessoa, host ou cifra; `make check` exit 0; ≤ 8 pp.
+- **MOD-08** — Voz de referência (guia de estilo › Apêndice, AD-042): `tools/check-apendice.py` exit 0; B.6 não repete a
+  tabela A.2; sem escrituração da produção na prosa.
 
 ## Acceptance Criteria
 
 | ID | Critério | Como se verifica |
 |---|---|---|
 | MOD-01 | a razão do formato está na abertura | leitura |
-| MOD-02 | oito linhas, contagens conferidas contra o kit | `git show \| wc -l` por arquivo |
+| MOD-02 | oito linhas, contagens conferidas contra o kit na ref pinada, a cada bump | `git show kit--<ref>:<arquivo> \| wc -l` por arquivo |
 | MOD-03 | quatro painéis resolvidos, com conteúdo | `inject.py --check`; medir altura |
-| MOD-04 | cada painel seguido de leitura, não de resumo | revisor |
-| MOD-05 | tabela de preenchimento com razão por linha | leitura |
-| MOD-06 | a lacuna do kit está na caixa `.honesto` | leitura |
+| MOD-04 | cada painel seguido de leitura, não de resumo; garantias com chave e dentro da fonte | revisor; `check-citations` |
+| MOD-05 | remissão à tabela A.2 mais as duas razões que ela não traz (regras carregam sozinhas; ADR nunca se edita) | leitura |
+| MOD-06 | a lacuna do kit está escrita — em caixa `.honesto` só se passar no critério do guia (AD-042) | leitura |
 | MOD-07 | gates verdes, ≤ 8 pp | `make check`, `make stats` |
+| MOD-08 | voz de referência | `python3 tools/check-apendice.py book/91-modelos.md` exit 0; leitura |
 
 ## Out of Scope
 
@@ -72,3 +77,4 @@ Open questions:
 | MOD-05 | preencher × deixar | § B.6 |
 | MOD-06 | lacuna do kit | caixa `.honesto` |
 | MOD-07 | gates | `make check`, `make stats` |
+| MOD-08 | voz de referência | § B.6; `check-apendice` |

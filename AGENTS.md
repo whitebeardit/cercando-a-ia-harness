@@ -34,7 +34,7 @@ o livro ensina: cada capítulo é uma feature em `.specs/`, tem Definition of Re
   título escrito à mão vira mentira de procedência no próximo bump (aconteceu: 16 arquivos diziam `kit--v0.4.0`
   enquanto injetavam de v0.5.0). A função `titulo()` põe a tag em code span para o `--` não virar travessão na
   impressão — sem isso, quem copia o título pede ao git uma tag que não existe.
-- **Fechar um bump do kit** = `book.yaml`, front matter `kit_ref:` dos capítulos, `marketplace.json`, `make saidas`, e um
+- **Fechar um bump do kit** = `book.yaml`, front matter `kit_ref:` dos capítulos, `marketplace.json` (`ref` **e** `sha` da entrada `kit`), `make saidas`, e um
   `grep -rn 'kit--v0\.' .specs/STATE.md docs/inventario-casos.md docs/sumario.md` atrás de qualquer linha que chame a tag
   velha de "atual"/"hoje" — a rodada 4 do cap. 13 achou três, envelhecidas exatamente como o capítulo avisa. **E
   republicar o snapshot** (`tools/snapshot-publico.sh`, árvore limpa): o harness público pina a tag no
@@ -67,6 +67,7 @@ Dimensionamento tlc: capítulo novo = Large (Design com o mapa de casos); revis�
 |---|---|---|---|---|
 | Evidência (caixas `.caso-real`) | script | classe, fonte, sanitização; número só com `aprovado=` | `book/*.md` | `python3 tools/check-evidence.py` |
 | Voz e forma | script | zero palavras proibidas; sem ```mermaid no texto | `book/*.md` | `python3 tools/check-forbidden-words.py` |
+| Voz de apêndice | script | remissões ≤ 6/mil e ≤ 1 por parágrafo; frase ≤ 40 palavras, média ≤ 20; ≤ 1 par de travessões; sem escrituração da produção (guia › Apêndice) | `book/9*.md` (A–D; E–H na Onda 1) | `python3 tools/check-apendice.py` |
 | Identificadores | script + hook | zero nomes da blocklist, contas AWS, ARNs, hosts, e-mails | `book/`, `assets/des/` | `bash .claude/hooks/check-forbidden-names.sh --files …` |
 | Código injetado | script | toda diretiva resolvida; ≤ 88 colunas | `build/md/` | `python3 tools/inject.py --check`, `tools/check-code-width.py` |
 | Links | script | links relativos existem | `build/md/` | `node tools/link-check.mjs` |

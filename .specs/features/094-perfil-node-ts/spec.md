@@ -55,7 +55,7 @@ que fecha a lacuna.**
   do serviço; nenhuma seção só de painel.
 - **NODE-09** — The appendix SHALL avisar o idioma dos painéis, NOT usar a notação `kit:` na prosa, e dar `npm i` e versão
   de toda dependência instalável que citar.
-- **NODE-10** — The caixa `.honesto` SHALL declarar o limite de evidência: quais dos cinco mecanismos são catraca no
+- **NODE-10** — O apêndice SHALL declarar o limite de evidência (em caixa `.honesto` só se passar no critério do guia, AD-042): quais dos cinco mecanismos são catraca no
   serviço real e quais só existem no laboratório; e que `oasdiff` é prescrito e não roda em nenhum dos dois.
 - **NODE-11** — Zero nome de cliente, pessoa, host, conta ou cifra; `make check` e `make all validate` exit 0; ≤ 10 pp
   reais no PDF (o teto que vale) e ≤ 9,0 pp em `make stats` (a régua superestima painéis com tabela: 9,0 estimadas

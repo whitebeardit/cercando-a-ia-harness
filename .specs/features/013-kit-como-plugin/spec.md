@@ -85,6 +85,7 @@ revisado em PR, que **bloqueia**).
 7. WHEN o capítulo narra o caso 18 THEN the chapter SHALL parafrasear a versão da instância, sem citar a string exata  <!-- event-driven -->
 8. The chapter SHALL declarar numa caixa Honestidade as quatro lacunas verificáveis (canal de mão única até este capítulo; o script não avisa template novo; o drift encontrado na própria ref; a paridade do Cursor)  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 16 páginas, e sem repetir trecho já publicado dos caps. 02 e 04  <!-- event-driven -->
+10. The chapter SHALL trazer, na seção 3, o momento de instalar (AD-042, 12/09/2026): os dois comandos, a prova positiva por `plugin list`/`plugin details`, a escolha entre os dois catálogos e as duas linhas de segurança (MCPs sobem com o plugin; ler os cinco hooks antes) — e, na seção 2, a divisão de permissões dos nove sub-agentes; a repetição dos dois comandos com o apêndice D.1 é deliberada (o apêndice é referência; o capítulo, o momento).
 
 **Independent Test**: o leitor pega dois repositórios seus, escreve a rota de cada artefato do setup, publica um
 marketplace com ref explícita, roda o script duas vezes (a segunda só com `= mantido`) e prova a instalação tentando
@@ -113,9 +114,10 @@ uma escrita que deve ser bloqueada.
 | PLUG-07 | P1: caso 18 parafraseado | Verified | Verified |
 | PLUG-08 | P1: as quatro lacunas honestas | Verified | Verified |
 | PLUG-09 | P1: gates verdes, forma e não-repetição | Verified | Verified |
+| PLUG-10 | P1: o momento de instalar na seção 3 e as permissões dos agentes na seção 2 (AD-042) | Verified | Verified |
 
 **ID format:** `[CATEGORY]-[NUMBER]` · **Status values:** Pending → In Design → In Tasks → Implementing → Verified
-**Coverage:** 9 total, 9 mapped to tasks, 0 unmapped
+**Coverage:** 10 total, 10 mapped to tasks, 0 unmapped
 
 ---
 

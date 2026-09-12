@@ -43,21 +43,40 @@ echo "livro-hook-bloqueio.txt: $(wc -l < assets/saidas/livro-hook-bloqueio.txt) 
 
 # a árvore de referência de um repositório cercado — apêndice A
 # (clona o kit na tag fixada e roda o apply.sh DE VERDADE num diretório vazio; nada é digitado à mão)
-# O comando impresso é o executado. O único que muda é a ORIGEM do clone: o leitor clona do GitHub; aqui o clone
-# vem do repositório local do kit, na mesma tag (o gate check-capturas confere os estágios do pipeline, não a URL).
+# O comando impresso é o executado — programa, argumentos e ORIGEM: o clone vem da URL pública do kit (book.yaml ›
+# kit.repo), a mesma que o leitor digita. Até 10/09/2026 o painel imprimia a URL e o script clonava do caminho local,
+# e o gate não via (comparava o programa de cada estágio; hoje compara argumentos — revisão externa do apêndice A).
+# Nada aqui engole falha: clone, instalador e listagem têm de sair 0, a listagem tem de bater com o que o instalador
+# disse ter criado, e a captura só substitui a anterior depois disso. O terceiro comando imprime o commit para o qual
+# a tag resolveu: tag é apelido, e apelido se move (cap. 13) — o commit é o que fixa bytes.
 {
-  K="$(python3 tools/kitpath.py)"
+  URL="$(python3 -c "import re,pathlib;print(re.search(r'repo:\\s*\"([^\"]+)\"',pathlib.Path('book.yaml').read_text()).group(1))")"
   R="$(python3 -c "import re,pathlib;print(re.search(r'ref:\\s*\"([^\"]+)\"',pathlib.Path('book.yaml').read_text()).group(1))")"
-  ARV="$(mktemp -d)"; mkdir -p "$ARV/alvo"
-  echo "\$ git clone -q --branch $R https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa"
-  ( cd "$ARV/alvo"; git clone -q --branch "$R" "$K" ../kit ) || true
-  echo "\$ bash ../kit/apply.sh .   # num diretório vazio, perfil padrão · kit @ $R"
-  ( cd "$ARV/alvo"; bash ../kit/apply.sh . 2>&1 ) || true
+  ARV="$TMP/arvore"; mkdir -p "$ARV"
+  echo "\$ mkdir alvo && cd alvo   # um diretório vazio; o clone vai para ../kit, ao lado, e o git recusa se ../kit já tiver conteúdo"
+  ( cd "$ARV"; mkdir alvo && cd alvo )
+  echo "\$ git clone -q --branch $R $URL ../kit   # a tag que o livro fixa"
+  ( cd "$ARV/alvo"; git clone -q --branch "$R" "$URL" ../kit 2>"$TMP/clone.err" ) || { echo "capture-tree: o clone do kit falhou:" >&2; cat "$TMP/clone.err" >&2; exit 1; }
+  echo "\$ git -C ../kit rev-parse --short HEAD   # o commit para o qual a tag resolveu em $(date +%d/%m/%Y)"
+  ( cd "$ARV/alvo"; git -C ../kit rev-parse --short HEAD )
+  echo "\$ bash ../kit/apply.sh .   # perfil padrão (Claude Code) · kit @ $R"
+  ( cd "$ARV/alvo"; bash ../kit/apply.sh . 2>&1 ) || { echo "capture-tree: o instalador do kit falhou — veja a saída parcial em $TMP/arvore.txt" >&2; cat "$TMP/arvore.txt" >&2; exit 1; }
   echo
   echo "\$ find . -type f | LC_ALL=C sort"
-  ( cd "$ARV/alvo"; find . -type f | LC_ALL=C sort ) || true
-  rm -rf "$ARV"   # variável própria: reatribuir $TMP aqui apagava o diretório que o laboratório usa abaixo
-} > assets/saidas/livro-arvore-referencia.txt
+  ( cd "$ARV/alvo"; find . -type f | LC_ALL=C sort ) || { echo "capture-tree: a listagem da árvore falhou" >&2; exit 1; }
+} > "$TMP/arvore.txt"
+# asserções (revisão externa do apêndice A, 10/09/2026): o que o instalador disse "criado" é o que o find listou, e
+# são doze — o apêndice escreve "doze" e tem uma linha por arquivo; um 13º arquivo numa tag futura tem de reprovar aqui.
+CRIADOS=$(sed -n 's/^  + criado    //p' "$TMP/arvore.txt" | LC_ALL=C sort)
+LISTADOS=$(sed -n '/^\$ find /,$p' "$TMP/arvore.txt" | tail -n +2)
+if [ -z "$LISTADOS" ] || [ "$CRIADOS" != "$LISTADOS" ]; then
+  echo "capture-tree: a listagem da árvore não bate com o que o instalador criou:" >&2
+  diff <(printf '%s\n' "$CRIADOS") <(printf '%s\n' "$LISTADOS") >&2 || true
+  exit 1
+fi
+N=$(printf '%s\n' "$LISTADOS" | wc -l)
+[ "$N" -eq 12 ] || { echo "capture-tree: $N arquivos na árvore — o apêndice A diz doze; atualize o texto antes de recapturar" >&2; exit 1; }
+mv "$TMP/arvore.txt" assets/saidas/livro-arvore-referencia.txt
 echo "livro-arvore-referencia.txt: $(wc -l < assets/saidas/livro-arvore-referencia.txt) linhas"
 
 # a fase 5 do roteiro: o que o kit entrega e o que ele só promete — cap. 15
@@ -114,11 +133,11 @@ echo "livro-fase-5.txt: $(wc -l < assets/saidas/livro-fase-5.txt) linhas"
 echo "livro-agents-root.txt: $(wc -l < assets/saidas/livro-agents-root.txt) linhas"
 
 # a entrada pinada do catálogo deste livro — cap. 13
-{ echo "\$ sed -n '11,20p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ $(sha_de .claude-plugin/marketplace.json)"; sed -n '11,20p' .claude-plugin/marketplace.json; } > assets/saidas/livro-marketplace-kit.txt
+{ echo "\$ sed -n '11,21p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ $(sha_de .claude-plugin/marketplace.json)"; sed -n '11,21p' .claude-plugin/marketplace.json; } > assets/saidas/livro-marketplace-kit.txt
 echo "livro-marketplace-kit.txt: $(wc -l < assets/saidas/livro-marketplace-kit.txt) linhas"
 
 # a entrada que rastreia um branch, com a decisão escrita na descrição — cap. 13
-{ echo "\$ sed -n '21,34p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ $(sha_de .claude-plugin/marketplace.json)"; sed -n '21,34p' .claude-plugin/marketplace.json; } > assets/saidas/livro-marketplace-tlc.txt
+{ echo "\$ sed -n '22,35p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ $(sha_de .claude-plugin/marketplace.json)"; sed -n '22,35p' .claude-plugin/marketplace.json; } > assets/saidas/livro-marketplace-tlc.txt
 echo "livro-marketplace-tlc.txt: $(wc -l < assets/saidas/livro-marketplace-tlc.txt) linhas"
 
 # as duas linhas do settings.json que declaram marketplace e plugins esperados — cap. 13

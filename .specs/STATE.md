@@ -705,15 +705,201 @@ passada tipográfica ficam para a Onda 6, com o texto congelado.
 
 **Data.** 2026-09-09. **Status.** active.
 
+### AD-038 — Apêndice A: a prova clona da origem que imprime, falha à vista e carimba o commit; o gate compara argumentos e prova que enxerga
+
+**Contexto.** A revisão externa do apêndice A (10/09) achou o que a validação já declarava como "melhoria": o painel
+imprimia a URL pública do kit e o gerador clonava do caminho local, na mesma tag; as três operações terminavam em
+`|| true`; e o `check-capturas.py` comparava só o programa de cada estágio, de modo que `git clone URL` e `git clone
+$K` passavam como iguais. A captura era real e reproduzível (refeita hoje: `kit--v0.5.2` → `db6605c`, doze arquivos),
+mas o mecanismo não provava o que o texto afirmava — e a lição L-012 é exatamente "o comando impresso é o executado".
+O GPT chamou tudo de bloqueante; nada era afirmação falsa. Os outros achados que ficaram eram contradições internas:
+"cerco inteiro" contra as catracas 3 e 4 do cap. 4; "quatro precisam de você" contra o B.6 (e contra o próprio
+parágrafo seguinte); "o kit vira plugin e some daqui" contra as duas rotas do cap. 13; "`dotnet-format.sh` em lugar
+nenhum" contra o apêndice F, que o nomeia.
+
+**Decisões.** (1) O bloco do apêndice A em `capture-tree.sh` clona da URL do `book.yaml › kit.repo` — a mesma
+impressa —, imprime e executa `mkdir alvo`, imprime o commit para o qual a tag resolveu (`rev-parse`), não engole
+falha (clone, instalador e listagem abortam com mensagem) e só substitui a captura depois de conferir que o `find`
+listou o que o instalador disse "criado" e que são doze. Recusada a variável de ambiente para clonar do caminho
+local: imprimiria um caminho de máquina no painel, que a AD-024 tirou; `make saidas` já exigia rede para o `npm ci`.
+(2) `check-capturas.py` compara argumentos (aspas fora, redirecionamentos fora, variáveis como texto — os dois lados
+têm de usar a MESMA variável; a cadeia `&&` inteira, não só o primeiro comando) e roda dois mutantes embutidos (URL
+impressa × `$K` executado; cadeia `&&` × primeiro comando) antes de conferir qualquer bloco; a versão anterior do
+script reprova na linha 52 (L-030). (3) O texto: "esqueleto do cerco", com as catracas 3
+e 4, testes e esteira nomeados como o que falta; A.2 vira tabela dos doze com ação e momento, e o `settings.json`
+se lê no primeiro dia — o B.6 passa a dizer o mesmo; a linha do segundo repositório segue a regra das duas rotas; os
+três repositórios são nomeados na Honestidade; HEAD destacado, `../kit` existente e "leia o `apply.sh`" ditos em
+prosa; perfil declarado (Claude Code) com o cap. 4 §7 para o Cursor. Recusados: descrever o alcance da catraca no
+apêndice (o cap. 4 o faz), "dezessete" como erro (00–16), o hook de build como problema (a caixa já diz "de
+propósito"), comparar argumentos expandindo variáveis (frágil; o gerador usa a mesma variável dos dois lados).
+(4) Spec 090: ARV-01 e ARV-02 endurecidos, ARV-09 novo (ação e momento por arquivo; o que falta do cerco); rodada 8
+do `book-reviewer` na `kit--v0.5.2`, porque entre as tags cinco dos doze arquivos mudaram de conteúdo (DoR, dois
+hooks, `contracts.md`, `AGENTS.md` do kit) e a rodada 7 reproduziu de fora só a 0.5.1.
+
+**Consequências.** A captura mostra o commit e vem da mesma origem que o leitor usa; um 13º arquivo numa tag futura
+reprova a captura em vez de envelhecer o texto; o gate tem mutante. Issue do kit **#17** (10/09) para a v0.5.3: `apply.sh:85` emite
+os três "próximos passos" numa linha de 208 colunas e diz "revertido (Cursor)" onde a própria `cursor-paridade.md`
+diz "negado antes" (`preToolUse` + `failClosed`). Apêndice A: 3,9 → 6,8 pp estimadas (teto 8). Lição L-035 (gate por
+token + `|| true` no gerador de evidência).
+
+### AD-039 — Apêndice B: número em prosa se remede a cada bump; garantia de ferramenta ou de padrão sai com chave e dentro do que a fonte promete
+
+**Contexto.** A revisão externa do apêndice B (11/09) achou três contagens da 0.5.1 na tabela B.1 (`AGENTS.md` 55, não 54;
+`contracts.md` 19, não 17; DoR 21, não 19): a revisão por diff da Onda 5 releu os capítulos cujos **painéis** mudaram, e a
+tabela é prosa — os três arquivos que mudaram não são injetados no B. Achou também "um cabeçalho … força a exportação de
+ponta a ponta" (B.5), que é a frase do modelo do kit (`templates/debug-prod.md:26`) e contradiz o cap. 12, que cita o W3C
+como recomendação ("may have recorded"; "SHOULD respect"); o matcher `Edit|Write|MultiEdit` apresentado como "toda escrita
+em arquivo" (a referência de hooks de 11/09 não contém `MultiEdit`, cita `NotebookEdit` como ferramenta de edição, e o que o agente
+escreve pelo shell passa pelo hook do `Bash`); "os sintomas valem em qualquer stack" (os cinco são os do serviço real —
+também no A, escrito na véspera); B.6 com seis de oito modelos; e as duas regras chegando com `paths` preenchidos, o que
+faz a regra carregar sozinha no primeiro caminho que casar. Recusados: caixa de classe D para o **título** de uma seção do
+modelo público do kit ("estas vieram de um serviço real"); "uma madrugada" como número; voltar a `draft`; tag nova do kit
+antes do bump (AD-037); teste da cadeia de tracing como critério do apêndice.
+
+**Decisões.** (1) B.1 remedida na tag; spec MOD-02 passa a exigir "remedidos a cada bump" — lição **L-036**: número medido
+do kit que vive em prosa escapa da revisão por diff dos painéis. (2) B.5 diz "pede a exportação… e obtém numa cadeia que
+respeita a flag", com a ressalva sobre o "força" do modelo e a chave `[W3C Trace Context, 2021]`; issue do kit **#18**.
+(3) B.3 diz o que o matcher cobre e o que não cobre, com `[Claude Code hooks, 2026]`; o `settings.json` **deste livro** e o
+cap. 4 (`:129`) passam a `Edit|Write|NotebookEdit` (commit `c87c9bc`, captura `livro-settings.txt` regerada); issue do kit
+**#19**. `$CLAUDE_PROJECT_DIR` = raiz do projeto onde a sessão começou (worktree fica; `cwd` acompanha). (4) B.6 com oito
+linhas na ordem de B.1; regras: "revisar os `paths` antes da primeira sessão" no B e na A.2; DoR: "confirmar quem preenche
+cada campo"; "o formato sintoma → primeiro movimento vale em qualquer stack; os cinco sintomas do modelo pressupõem rastro
+distribuído, fila morta, breaker e fornecedor pago — troque os que a sua stack não tem" no B e no A (a primeira
+versão dizia "são os do serviço real", atribuição que o modelo não faz — pega na rodada 7). (5) B.2: o agente encontra o ADR pelo contexto canônico e a decisão é cobrada pelo teste que `enforced-by`
+nomeia; sigla ADR uma vez; Honestidade "só ficam completos", "cada laboratório (apêndices E e F)". (6) Duas fichas
+reconferidas em 11/09 com frases literais (`curl | grep`), coluna Caps. com B; spec MOD-04 exige chave para comportamento
+de ferramenta ou padrão.
+
+**Consequências.** B: 5,6 → 6,6 pp estimadas, **pp. 251–257 (7 impressas)**; livro em **303 pp**. Rodada 7 do
+`book-reviewer` na `kit--v0.5.2`, com reverificação lateral do A e do cap. 4. Numeração das lições: o store deu L-035
+(apêndice A) e L-036 (este); as duas candidatas do cap. 14 chamadas de L-035/L-036 no handoff daquele capítulo seguem
+sem registro e receberão L-037/L-038.
+
+### AD-040 — Apêndice D: o catálogo do livro pina tag e commit; instrução não é catraca; sucesso se confirma com inventário, não com silêncio
+
+**Contexto.** A revisão externa do apêndice D (11/09) achou: "`ref` pinado numa tag … só muda de versão quando alguém
+edita esta linha" — contradiz o cap. 13 e a doc ("Git-based plugin sources support both `ref` and `sha`"; "When both
+… the `sha` is the effective pin"), e a entrada `kit` do catálogo só tinha `ref`; "o único que escreve é o
+`test-designer`, e escreve teste" — o agente tem `Write` e um prompt que promete "o hook bloqueia o resto", mas o
+plugin registra um hook só (`SessionStart`) e o `protect-paths.sh` do instalador não nega escrita fora de `tests/`;
+"deu certo quando o hook de sessão está no lugar" — o `tlc-version.sh` fica calado sem rede, sem `curl` e com
+cache, então silêncio não prova nada; escopo padrão `user` não dito ("installs to user scope unless you pass
+`--scope`"); os dois servidores MCP (Atlassian, ClickUp) tratados como inventário, quando "start automatically when
+the plugin is enabled"; "atrasada" onde o cap. 13 diz "diferente"; mensagens do hook fixando `@whitebeard-kit`;
+"`AGENTS.md`: ninguém pode escrever por você" (o `apply.sh` copia um esqueleto); D.2 misturando o que o plugin carrega
+com o que fica no repositório; zero chaves de fonte; spec e validação na 0.5.1. Recusados: harness "público" como
+bloqueio (é o gate M7 — medido em 11/09: PRIVATE, anônimo 404; o teste de aceite entrou no checklist da WHI-63),
+`draft`, tag nova do kit antes do bump, leitor-teste com outra persona, semver no hook.
+
+**Decisões.** (1) A entrada `kit` do catálogo do livro passa a trazer `ref` **e** `sha`
+(`db6605cf63e32dd698bcd502798be3bbf646c31c`, o commit da tag; commit `218acf7`); as capturas do catálogo mudam de
+faixa (`11,21p` / `22,35p`) e o cap. 13 diz "pinada numa tag — e, desde esta edição, também no commit"; o gotcha do
+bump no `AGENTS.md` inclui o `sha`; o harness recebe isso na próxima republicação (ato do fundador). (2) D.1 diz o
+escopo padrão e o `--scope project` para time; diz que os MCPs sobem com o plugin e pedem autorização; e troca o
+silêncio do hook por verificação positiva (`claude plugin list` + `claude plugin details`, inventário 3/9/1/2), com
+chave. (3) D.2 ganha a coluna "Chega por" (plugin · `apply.sh` · repositório); `test-designer` "instruído a escrever
+só em `tests/` — instrução, não catraca"; produção "quando o ambiente já dá acesso só de leitura"; `hooks.json` é
+configuração de hooks, o manifesto é `plugin.json`. (4) D.3 diz que a dependência rastreia `main` sem restrição
+(AD-032), a versão testada (3.3.0), "diferente da de origem", "aviso proativo", e que as mensagens citam
+`@whitebeard-kit`. (5) D.4 e Honestidade reescritas (esqueleto do `AGENTS.md`; "dois barram, dois formatam, um
+avisa; leia o manifesto, os agentes e o `.mcp.json`"). (6) Kit: issues **#20** (prompt do `test-designer`) e **#21**
+(mensagens do `tlc-version.sh`). (7) Spec 093: PLG-02 com MCP e "chega por", PLG-03 sem "podem escrever", PLG-08
+novo; rodada 9 do `book-reviewer` na `kit--v0.5.2`; ficha `[Claude Code plugins, 2026]` reconferida em 11/09 com
+frases literais, Caps. + D.
+
+**Consequências.** O catálogo do livro aplica a si mesmo o que o cap. 13 ensina. D: 3,5 → 4,8 pp estimadas (teto 6) = pp. 266–270, 5 impressas; livro em 304 pp.
+
+### AD-041 — Apêndice C: a tabela "demonstrado × prometido" se remede a cada bump; garantia de ferramenta na prosa só com chave e dentro da fonte; o checklist marca o projeto, não o kit
+
+**Contexto.** A revisão externa do apêndice C (11/09) achou a linha do gerador em C.7 ("prometido — não há gerador na
+ref pinada") um bump atrasada: na 0.5.2 o kit marca `[x]` a fase 2 (gerador no laboratório) e o cap. 2 já imprime a
+saída real — a Onda 5 releu o cap. 2 e não o C (L-036, a mesma espécie da B.1). Com ela caem "seis × seis" e "três
+dependem de trabalho que ninguém fez". Achou também: C.0 com quatro métricas da DORA citando o levantamento de 2024,
+quando o cap. 15 e `[DORA metrics, 2026]` dizem cinco (a quinta, taxa de retrabalho de deploy, desde 2024) e o
+"+ rework" do kit é medida local (issue #15); "OTel de chamadas de ferramenta torna a sessão reconstruível" sem dizer
+que, por padrão, a telemetria oculta prompt, argumentos e conteúdo (doc de 11/09: "Spans redact user prompt text,
+tool input details, and tool content by default"); "irrecuperável" e "sai da prosa" desalinhados com o próprio cap.
+15 ("não se refaz depois — o histórico reconstrói uma parte"; "mais o ponteiro de uma linha"); `[x]` pré-marcado num
+modelo de adoção; `CODEOWNERS` "declara quem revisa" (GitHub: pede revisão; obrigar é proteção de branch); `/context
+< 10 %` sem dizer o que se mede nem que o teto é do kit; hook "não deixa"; N/A sem decisor nem releitura; spec e
+design na 0.5.0, tasks em andamento e **leitor-teste nunca feito** para o C. Recusados: caixas de classe D para
+ponteiros a capítulos que carregam a evidência (cap. 1 `:205-206`, cap. 4 `:199-200`, cap. 15 `:195-197`); tag nova
+do kit antes do bump; `draft`; fórmulas de métrica e protocolo de reconstrução dentro do apêndice.
+
+**Decisões.** (1) C.7: linha do gerador vira "demonstrado no laboratório — cap. 2; no serviço real a casa GERADO
+ainda é convenção", tabela 7 × 5, prosa recontada; spec CHK-04 exige a régua e a remedição a cada bump. (2) C.0 nomeia
+as cinco da DORA com `[DORA metrics, 2026]`, chama o "+ rework" de medida local, e diz onde cada número sai (histórico
++ registros de deploy da esteira; "mede a variação — desde que meça o fenômeno"; proteção de branch se confere na
+plataforma). (3) Duas fichas novas — `[Claude Code monitoring, 2026]` (os `OTEL_LOG_*` e o "redact … by default") e
+`[GitHub Docs code owners, 2026]` (pede revisão; obrigar é proteção de branch) — e a página de comandos entra em
+`[Claude Code docs, 2026]` (linha do `/context`); apêndice H em **72** referências (60 altas). (4) Frase depois do
+painel da fase 2: o `[x]` é do laboratório do kit, não do projeto; comentário na issue **#15** do kit (terceiro defeito
+no mesmo arquivo). (5) Meia frase em cada limite: hook "nega a tentativa que ele cobre"; N/A "com o gatilho, quem
+decidiu e quando olha de novo — a função continua, muda quem a exerce"; "≤ 400 linhas" é orçamento do kit; "primeiro
+merge" no lugar de "primeira semana"; "gabarito escrito antes de rodar"; "horizonte indicativo"; C.6 com o ponteiro
+de uma linha; C.0/C.7 com "não se refaz depois" e os campos da linha de base. (6) Feature 092: spec (0.5.2, CHK-04,
+CHK-08), design, tasks; **leitor-teste rodado pela primeira vez** e rodada 12 do `book-reviewer` na `kit--v0.5.2`.
+
+**Consequências.** C: 8,6 → 10,0 pp estimadas (teto 12) = pp. 258–266, 9 impressas; H 9,8 pp; livro em 306 pp. Regra que fica: **o checklist marca o projeto que
+instala; o que o kit provou no laboratório vai no CHANGELOG ou entre parênteses, nunca na caixa.**
+
+### AD-042 — Apêndices com voz de referência; o momento de instalar volta ao capítulo 13 e o endereço do harness ao capítulo 0
+
+**Contexto.** Leitura do fundador (12/09): "a prosa dos apêndices é difícil de ler, pouco fluida; o apêndice do plugin
+não devia ser capítulo?". Medido na prosa (sem tabelas, painéis e caixas de código): remissões a capítulo/apêndice/seção
+por mil palavras — capítulos 1,4–7,6; apêndices A–F 10,3–16,1; frase média do D 22,8 palavras com 12 % acima de 45 (o
+maior do livro; capítulos ≤ 8 %). Travessões não diferenciam (~20 por mil em ambos). Causa: os apêndices herdaram a
+estrutura de capítulo do guia (tensão → … → honestidade) — cada spec **exigia** a caixa `.honesto` (ARV-07, MOD-06,
+PLG-06, NODE-10, DOT-06), o E tem caso real, E.8/F.6 são o "você consegue" — e as rodadas de revisão externa
+acrescentaram orações de ressalva em vez de reescrever frases. Achados do leitor-teste ainda no texto: "tese do livro
+em miniatura" no D.2 ("argumento, não referência"), preâmbulo de 400 palavras no C, tabela repetida A.2 × B.6, três
+linhas de escrituração na Honestidade do A. O gate de leitura não pegou porque avaliou consulta (leveza 4/5); o
+fundador leu corrido. Estrutural: **nenhum capítulo manda instalar nada** — fora do 13, `plugin install`,
+`marketplace add` e `apply.sh` não aparecem em capítulo; o 13 §3 manda ao D.1; o cap. 0 §7 promete "um laboratório
+público que você executa na sua máquina" sem dizer onde; os caps. 7–12 usam agentes e skills do kit antes do 13.
+Plano em `.specs/plans/2026-09-12-apendices-voz-de-referencia.md`.
+
+**Decisões (do fundador, 12/09).** (1) O D **não** vira capítulo: o momento de instalar entra no 13 §3 (os dois
+comandos, a prova positiva por `plugin list`/`details`, a escolha de catálogo e as duas linhas de segurança — MCPs
+sobem com o plugin; leia os cinco hooks antes), o endereço do harness entra no cap. 0 §7, o cap. 12 aponta o cap. 0
+em vez do D, e o D encolhe para referência (≤ 3 pp; "qual catálogo é o seu" respondido; a "tese em miniatura" migra
+para o 13 §2). (2) Prova: a afirmação fica na prosa e o comando que a mediu entra uma vez, numa tabela "O que
+medimos" no fim do apêndice — vale para os seis `grep` do E (na Onda 1) e para o D. L-034 não muda. (3) Guia de
+estilo ganha a seção **Apêndice** (voz, ≤ 1 remissão por parágrafo e ≤ 6 por mil, frase ≤ 40 e média ≤ 20, ≤ 1 par de
+travessões, prova em tabela, Honestidade só pelo critério da caixa) e o gate `tools/check-apendice.py` em `make
+check` — A–D agora; E–H quando a Onda 1 os revisar. (4) Specs 090–095: `.honesto` deixa de ser obrigação. (5) Cortes
+nomeados: A (abertura em um parágrafo; "três linhas da tabela… a razão é literal" fora; Honestidade sem os hooks
+deste livro), B (B.6 vira remissão à A.2 com as razões que A.2 não traz), C (preâmbulo em quatro linhas; DORA +
+rework em tabela), D (reescrito). (6) Leitor-teste de apêndice com duas perguntas: consulta e leitura corrida.
+
+**Consequências (12/09, fechadas).** Guia › Apêndice + `tools/check-apendice.py` no `make check` (A–D; E–H na Onda 1);
+specs 090–095 com Honestidade condicional, ARV-10/MOD-08/CHK-09/PLG-09 e PLUG-10 (cap. 13). Leitor-teste com as duas
+perguntas: A leveza 4/replicabilidade 3→4; B 4→5/3→4; C 3→4/3→4; D 4/3 (duas regressões do corte — README do harness e
+carimbo do painel — reabertas e fechadas). Revisor: A rodada 9, B 8, C 13, D 10, cap. 13 rodada 10 — todos PASS WITH
+FIXES → reverificação PASS; caps. 00 (rodada 3) e 12 (rodada 6) PASS por diff. Achados que valem lição: "hook
+declarado no manifesto" (é `hooks/hooks.json`); `jscpd` "gratuito" sem ficha; "duas partes"/"tabela" no lugar de
+"para o seu efeito prático"/"formato" no A; e um `\g<1>` literal de regex que apagou uma linha em três specs
+(090/091/092) — os revisores acharam. Métricas finais na prosa: remissões/mil A 3,9 · B 3,0 · C 5,2 · D 4,4 (eram
+9–13); frase média do D 22,8 → 17,1. Páginas: estimativa −3 pp; **impresso inalterado, 306 pp** (cap. 13 pp. 193–207 =
+15; A 244–250 = 7; B 251–257 = 7; C 258–266 = 9; D 267–271 = 5) — a AD-042 pedia D ≤ 3 pp e ficou em 3,8 est.; a spec
+(≤ 6) vale. `make all validate` 0, epubcheck 0/0/0. L-037 registrada. **Fica**: republicar o snapshot do harness a
+partir de commit ≥ `218acf7` (a cópia publicada pina só `ref`; o 13 §3 e o D.1 dizem "tag e commit") — ato do
+fundador antes do lançamento (WHI-63); E–H na Onda 1 com a mesma régua. Regra que fica: **apêndice é consulta; o que
+é argumento vai para o capítulo, e o que é escrituração da produção vai para `docs/`.**
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
   dez checadores em zero, `check-forma` só com avisos (M6b).
 - **Phase / Task**: M5 concluído. Falta só o registro externo do marco (vault, Paperclip) e o snapshot público.
-- **Completed**: caps. 00–15 e 80; apêndices **A** (árvore, 3,9 pp, rodada 7), **B** (modelos, 5,5 pp, rodada 6),
-  **C** (checklists, 8,5 pp), **D** (plugin, 3,5 pp, rodada 8), **E** (perfil Node/TS, 8,9 pp, rodada 3), **F** (perfil .NET,
+- **Completed**: caps. 00–15 e 80; apêndices **A** (árvore, 6,1 pp est., rodada 9), **B** (modelos, 5,9 pp est., rodada 8),
+  **C** (checklists, 9,0 pp est., rodada 13), **D** (plugin, 3,8 pp est., rodada 10 — AD-042, 12/09), **E** (perfil Node/TS, 8,9 pp, rodada 3), **F** (perfil .NET,
   5,9 pp, rodada 6), **G** (glossário, 8,1 pp, 47 verbetes, rodada 11 em 092) e **H** (fontes, 7,2 pp, rodada 6). Cap. 12 rodada 4 (05/09). Cap. 04
   reconfirmado (rodada 5) depois da regressão da demonstração; cap. 12 rodada 3 pela linha a mais do painel.
+- **Apêndices com voz de referência (12/09, AD-042)** ✅: guia › Apêndice, gate `check-apendice.py`, o momento de
+  instalar no cap. 13 §3, o endereço do harness no cap. 0 §7, D reescrito como referência, cortes em A–C; sete
+  arquivos revisados (leitor-teste + revisor + reverificação PASS); 306 pp; plano em
+  `.specs/plans/2026-09-12-apendices-voz-de-referencia.md`. **Fica**: snapshot do harness com `sha` (fundador); E–H na Onda 1.
 - **Reprodutibilidade (05/09, AD-022)** ✅: caps. 04 e 13 com ponte e remissões; captura do `settings.json` inteira;
   `check-capturas` cobre a forma inline (14/23 blocos); `overflow-wrap` no `pre`; caps. 04 (rodada 6) e 13 (rodada 5)
   com reverificação PASS; leitor-teste do cap. 04 em 4/5. Dívida: o filtro de linhas dos nove blocos do laboratório. Push em `origin/main`
@@ -729,7 +915,7 @@ passada tipográfica ficam para a Onda 6, com o texto congelado.
   `9505163`, 128 arquivos, identidade noreply, todas as verificações em zero, em `cercando-a-ia-harness/main`.
   Verificação de ponta a ponta num clone: 27 `spec.md` e nada mais em `.specs/features`, 0 caminhos de máquina,
   `make harness-check` 0 com o AVISO da blocklist, `make check` para com a frase, a demonstração do README bloqueia,
-  o apêndice A reproduz os doze arquivos. Rodadas: A 7, D 8 (+ 2 releituras, 4/5), H 5, 12 4, E 3, G em 092 —
+  o apêndice A reproduz os doze arquivos. Rodadas: A 8, D 8 (+ 2 releituras, 4/5), H 5, 12 4, E 3, G em 092 —
   todas PASS na reverificação; leitura sem o livro do README e do guia: entendi 5/5, reproduzi 4/5.
   **No lançamento**: `gh repo edit whitebeardit/cercando-a-ia-harness --visibility public` (decisão do fundador no
   dia), depois a proteção do `main` (o plano gratuito só a permite em repositório público) e a instalação testada
@@ -937,7 +1123,8 @@ passada tipográfica ficam para a Onda 6, com o texto congelado.
   Rodada 6 do revisor PASS WITH FIXES → reverificação **PASS** (`status: approved`, 14,7 pp est.); 297 pp. L-034
   reincidiu uma vez ("com os testes que os reproduzem": a issue tem passos, não testes) e L-031 outra (script de edição
   abortou e o commit saiu sem três linhas — agora o commit é condicionado ao exit da edição). Snapshot `publico`
-  republicado em 10/09 (pina `kit--v0.5.2`; o fundador publica com `git push publico publico:main`) — o STATE não pode
+  republicado em 10/09 (pina `kit--v0.5.2`) e **publicado pelo fundador em 10/09** (`git push publico publico:main`,
+  `9505163..c340860`, árvore de `5507b9b`) — P-28 da rodada 6 do cap. 13 fechado — o STATE não pode
   citar o caminho local dos planos de sessão do Claude Code (pasta na home), a verificação do snapshot barra.
 - **Onda 1 — cap. 14 ✅ (10/09, commit `941119c`; parecer em `.specs/plans/2026-09-10-revisao-externa-gpt-cap-14.md`)**:
   45 achados do GPT contra-verificados. **Dois eram nossos, do bump v0.5.2**: as diretivas abertas de
@@ -959,8 +1146,118 @@ passada tipográfica ficam para a Onda 6, com o texto congelado.
   regenerar e revisar os painéis no congelamento do texto (Onda 6). Lições candidatas: **L-035** a frase-síntese que
   unifica duas regras certas pode estar errada em metade dos casos — testar contra cada caso antes de escrever;
   **L-036** diretiva `snip` sem `end` é sensor que cresce com a tag — o bump exige olhar o renderizado.
-- **Next step (plano v2, AD-037)**: lombada para **298 pp** (contagem de 10/09); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
-  **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13 e 14 ✅ 10/09; faltam cap. 15 e apêndices A–H) conforme as revisões do GPT chegarem — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
+- **Onda 1 — cap. 15 ✅ (10/09, commit `fe89e9c`; parecer em
+  `.specs/plans/2026-09-10-revisao-externa-gpt-cap-15.md`)**: 58 achados do GPT contra-verificados — 30 entram como meia
+  frase, 28 recusados com motivo (máquina de estados, quatro saídas de portão, esquema por critério, rubrica, conjunto
+  cego, contrato de exceção, tag nova antes de reinjetar). **Quatro eram nossos**: pela régua da §2 a casa está na
+  **fase 0** (linha de base não medida; proteção de branch ausente pelo cap. 4) e o texto não dizia; "um evento, nunca
+  uma data" contradizia a própria §5 (gatilho = evento **com** data de releitura); a definição de política gerenciada
+  envelheceu (doc de 10/09: quatro mecanismos, servidor primeiro na precedência, "client-side control, not a security
+  boundary", sessão abre com a política do cache ou sem a do servidor se a busca falha, salvo
+  `forceRemoteSettingsRefresh`); a auditoria que leu "sem permissão" como zero tinha fonte no vault (mesma nota do caso
+  41, 01/08) → **caso 44** com caixa e inventário. Doc de memória: regra sem `paths` carrega em toda sessão — a lição da
+  §7 não é por caminho. Refutados rodando a ferramenta: a glosa dos sete documentos nomeia sete; o `grep` do avaliador
+  com sinônimos devolve a mesma linha; a linha de base pelo nome de cada métrica dá zero. Fichas `[DORA metrics, 2026]`
+  (cinco métricas, a quinta desde 2024; nível aplicação/serviço; três armadilhas) e `[DORA tensions, 2026]` novas;
+  `[Claude Code managed, 2026]` e `[Claude Code docs, 2026]` reconferidas (H em **70**, 58 altas). Kit: issues **#15**
+  (fase 4 sem critério de saída; "DORA 5 + rework" duplica a quinta métrica) e **#16** (lições como regra sem `paths`)
+  → v0.5.3. Decisões do fundador (10/09): números do caso 27 sem registro (forma do artefato; precedente do 37), caso 44
+  como caixa, issue #16 aberta, `end` opcional no injetor adiado (o gotcha de `AGENTS.md:43` cobre), duas fichas entram.
+  Rodada 4 PASS WITH FIXES (2 altas: `fonte=` do caso 40 sem a linha da reconciliação; "abre sem a política" só vale na
+  máquina sem cache) → reverificação **PASS** (`status: approved`). Cap. 15 = pp. 221–236 = **16 impressas** (spec ≤ 16;
+  `make stats` 17,9 — o estimador corre ~1,9 pp alto neste capítulo: medir no PDF); **300 pp**; `make all validate` 0,
+  epubcheck 0/0/0. Para o parecer dos apêndices: C.0 "DORA 5 + rework" e C "a única irrecuperável"; R-8 (cabeçalho da
+  tabela partida entre pp. 222–223, `print.css`) segue na Onda 6.
+- **Onda 1 — apêndice A ✅ (10/09; parecer em `.specs/plans/2026-09-10-revisao-externa-gpt-apendice-a.md`; AD-038)**:
+  23 achados + 12 de clareza do GPT contra-verificados — nenhum dos cinco "bloqueantes" era afirmação falsa (a
+  captura foi refeita: `kit--v0.5.2` → `db6605c`, doze arquivos), mas o mecanismo de prova tinha os três furos que a
+  validação já declarava: URL impressa × caminho local clonado, `|| true` nas três operações, gate por primeiro token.
+  Gerador: clona da URL do `book.yaml`, imprime `mkdir alvo && cd alvo` e o commit da tag, aborta com mensagem, só
+  grava depois de conferir criados = listados = 12. Gate: compara argumentos (aspas e redirecionamentos fora,
+  variáveis como texto), dois mutantes embutidos (URL × `$K`; cadeia `&&` × primeiro comando) reprovados antes de
+  conferir; a versão antiga do script reprova na linha 52. Texto: "esqueleto do cerco" com catracas 3 e 4, testes e
+  esteira nomeados como o que falta; A.2 vira tabela dos doze (ação · quando); `settings.json` lido no dia 1 (`deny`,
+  `allow` com dezessete regras, três hooks) — B.6 idem; segundo repositório pela regra das duas rotas; três
+  repositórios nomeados; HEAD destacado, `../kit` com conteúdo e "leia o `apply.sh`" (85 linhas) em prosa; perfil
+  Claude Code declarado, `--cursor` = treze arquivos, "revertido (Cursor)" reconciliado com o cap. 4 §7. Recusados:
+  alcance da catraca no apêndice, "dezessete" como erro, hook de build, gate por expansão de variável. Spec 090:
+  ARV-01/02 endurecidos, ARV-09 novo. **Rodada 8 PASS WITH FIXES** — três altas eram nossas, do remédio: o gate
+  cortava o `&&` dos dois lados (virou o mutante 2), "falha se `../kit` já existir" só vale com conteúdo (medido:
+  vazio sai 0), "`--cursor` gera a árvore equivalente" (treze arquivos, sem `CLAUDE.md`/`settings.json`); cinco
+  médias (coluna "Onde" na A.3, `allow` não vazio, push `--force` só, "revertido (Cursor)", sumário/STATE em 3,9 pp)
+  e seis baixas — todas aplicadas; R8-13 pelo lado do apêndice ("todo trecho do kit"; o título do painel `sh:` do
+  cap. 4 sem tag fica para a Onda 6). Reverificação **PASS** (10/09; dois cosméticos do revisor fechados em seguida: docstring do gate com "um
+  mutante", reflow de três linhas). 6,8 pp estimadas (teto 8) = **pp. 244–250, 7 impressas** no PDF de 10/09 (`make pdf`,
+  `check-forma` 0; **302 pp**, eram 300). Lateral para a passada tipográfica (Onda 6): no impresso, a primeira
+  coluna das tabelas A.1 e A.2 quebra nomes de arquivo no meio (`dotn|et-format.sh`, `settings.j|son`, pp. 247–248)
+  — já acontecia na A.1 antes desta rodada; é largura de coluna no `print.css`, não texto. Kit: issue **#17** aberta (10/09) para a v0.5.3 (`apply.sh:85`: linha de 208 colunas e "revertido (Cursor)"). Lição **L-035** registrada pelo `lessons.py`
+  (gate por token + `|| true` no gerador) — atenção: a entrada do cap. 14 acima chama de L-035/L-036 duas candidatas
+  que nunca entraram no store (`lessons.json` parava em L-034); quem as registrar receberá L-036/L-037.
+- **Onda 1 — apêndice B ✅ (11/09, commits `c87c9bc` + `562a3aa`; parecer em `.specs/plans/2026-09-11-revisao-externa-gpt-apendice-b.md`; AD-039)**:
+  16 achados + 8 de clareza do GPT contra-verificados. **Três eram nossos**: três contagens da 0.5.1 na B.1 (55/19/21 —
+  a revisão por diff da Onda 5 só releu painéis; L-036), "força a exportação de ponta a ponta" contra o cap. 12 e o
+  W3C ("may have recorded"; "SHOULD respect" — a frase é do modelo, `debug-prod.md:26` → issue do kit **#18**), e "os
+  sintomas valem em qualquer stack" (os cinco pressupõem rastro, DLQ, breaker e fornecedor pago — também no A, da
+  véspera). Desatualizações de produto: `MultiEdit` não consta na referência de hooks de 11/09 (exemplos `Write|Edit`
+  ×4, `Edit|Write` ×1, `Write` ×2; `NotebookEdit` é ferramenta e ficava fora) → B.3 diz o que o matcher cobre; o
+  `settings.json` **deste livro** e o cap. 4 (`:129`) passaram a `Edit|Write|NotebookEdit` (`c87c9bc`, captura
+  regerada); issue do kit **#19**; `$CLAUDE_PROJECT_DIR` = raiz onde a sessão começou (worktree fica; `cwd` acompanha).
+  B.6 com oito linhas na ordem de B.1; regras "revisar os `paths` antes da primeira sessão" (chegam preenchidos) no B e
+  na A.2; DoR "confirmar quem preenche"; ADR encontrado pelo contexto canônico e cobrado pelo teste que `enforced-by`
+  nomeia; redrive "naquele serviço"; Honestidade "só ficam completos", "cada laboratório (E e F)". Recusados: classe D
+  para o título do modelo, "uma madrugada" como número, `draft`, tag nova antes do bump, teste da cadeia como critério.
+  Fichas `[Claude Code hooks, 2026]` e `[W3C Trace Context, 2021]` reconferidas com frases literais (`curl | grep`),
+  Caps. + B. **Rodada 7 PASS WITH FIXES → reverificação PASS**: duas altas eram do remédio — a ficha citava "each match
+  those two tools" (literal: "either tool exactly") e um "exemplo `Edit|Write|NotebookEdit`" que não existe (0
+  ocorrências; **L-034 reincidiu**: frase literal se prova por busca exata, nunca por linha cortada), e "os cinco
+  sintomas são os do serviço real" era atribuição que o modelo não faz (só as verdades operacionais têm esse título)
+  → "pressupõem rastro, DLQ, breaker e fornecedor pago — troque os que a sua stack não tem", no B e no A. Laterais
+  conferidas: A.2 (regras e sintomas) e cap. 4 (matcher, captura `@ c87c9bc`, painel). B = 6,6 pp est. =
+  **pp. 251–257, 7 impressas**; A 7,0 pp est. (pp. 244–250); **303 pp**; `check-forma` 0. Faltam na Onda 1:
+  apêndices C–H.
+- **Onda 1 — apêndice D ✅ (11/09, commits `218acf7` + `4e0d59d`; parecer em `.specs/plans/2026-09-11-revisao-externa-gpt-apendice-d.md`; AD-040)**:
+  18 achados + 9 de clareza do GPT contra-verificados. **Nossos**: a promessa da tag ("só muda de versão quando alguém
+  edita esta linha" — tag é apelido; só o `sha` fixa; a entrada `kit` só tinha `ref`) → catálogo do livro pinado em
+  tag **e** `sha` (`218acf7`; cap. 13 e gotcha do bump acompanham; harness na próxima republicação); "o único que
+  escreve é o `test-designer`, e escreve teste" (instrução, não catraca — o plugin registra um hook só; o prompt do
+  agente promete um hook que não existe → kit **#20**); "deu certo quando o hook de sessão está no lugar" (silêncio ≠
+  sucesso → `claude plugin list` habilitado + `claude plugin details` com versão e inventário 3/9/1/2); escopo padrão
+  `user` não dito; MCPs (Atlassian, ClickUp) como inventário, quando sobem com o plugin; "atrasada" (cap. 13 diz
+  "diferente"); mensagens do hook fixando `@whitebeard-kit` → kit **#21**; "`AGENTS.md`: ninguém pode escrever por
+  você" (o `apply.sh` copia esqueleto); D.2 misturando plugin e repositório → coluna "Chega por"; zero chaves → cinco
+  `[Claude Code plugins, 2026]`; spec e validação na 0.5.1 → PLG-02/03 refeitos, PLG-08 novo, rodada 9. Recusados:
+  harness "público" como bloqueio (gate M7; medido 11/09: PRIVATE, anônimo 404 — teste de aceite no checklist da
+  WHI-63), `draft`, tag nova antes do bump, leitor-teste com outra persona, semver no hook. **Rodada 9 PASS WITH
+  FIXES → reverificação PASS**: três altas eram do remédio, todas da família L-034 — "a primeira chamada pede
+  autorização" (sem fonte), "quem clonar recebe o mesmo" (a doc diz que fonte externa exige instalar) e "`claude
+  plugin list` mostra o mesmo" (o `list` não compara com a origem e mostra a versão do registro, não do manifesto —
+  medido: 0.2.0 × 0.5.2 no mesmo plugin) — reescritas dentro do que a doc e a ferramenta dizem. Lateral do cap. 13
+  (sha) PASS. D = 4,8 pp est. = **pp. 266–270, 5 impressas** (teto 6); **304 pp**; `check-forma` 0. Faltam na Onda 1:
+  apêndices C e E–H.
+- **Onda 1 — apêndice C ✅ (11/09, commit `f0f3ece`; parecer em `.specs/plans/2026-09-11-revisao-externa-gpt-apendice-c.md`; AD-041)**:
+  18 achados + 10 de clareza do GPT contra-verificados. **Nosso, do bump**: a linha do gerador em C.7 ("prometido — não
+  há gerador na ref pinada") — a 0.5.2 marcou `[x]` a fase 2 e o cap. 2 já imprime a saída; a tabela vai a 7 × 5 e a
+  prosa é recontada (L-036, como a B.1). Desalinhados com o cap. 15 e corrigidos: DORA (cinco métricas, a quinta desde
+  2024, `[DORA metrics, 2026]`; o "+ rework" do kit é medida local, issue #15), "irrecuperável" → "não se refaz depois",
+  "sai da prosa" → "com o ponteiro de uma linha". Garantias sem fonte que ganharam ficha: OTel ("por padrão a telemetria
+  registra o evento e oculta prompt, argumentos e conteúdo" → `[Claude Code monitoring, 2026]`), `CODEOWNERS` ("faz a
+  plataforma pedir a revisão … obrigar a aprovação é proteção de branch" → `[GitHub Docs code owners, 2026]`), `/context`
+  (página de comandos em `[Claude Code docs, 2026]`; dez por cento é orçamento do kit). H em **72** referências (60
+  altas). `[x]` do modelo é do laboratório, não do projeto → frase + comentário na #15. Meia frase em cada limite (hook
+  "nega a tentativa que ele cobre"; N/A com decisor, releitura e onde escrever; "≤ 400" como orçamento; "primeiro
+  merge"; "gabarito antes de rodar"; "horizonte indicativo"; linha de base de quem trabalha sozinho). Recusados: classe
+  D para ponteiros com evidência (caps. 1, 4, 15), tag nova antes do bump, `draft`. **Leitor-teste rodado pela primeira
+  vez** (T3 estava desmarcado desde 01/09): achou a tabela de C.7 **partida no build** por duas linhas em branco que o
+  meu script de edição deixou (o pandoc soltou as cinco linhas "prometido" como texto) e cinco tropeços — todos
+  tratados; o mesmo script tinha fundido os quatro itens da lista numerada num parágrafo (**L-032 reincidiu**: reflow
+  por prefixo pega o bloco da lista inteira). **Rodada 12 PASS WITH FIXES → reverificação PASS WITH FIXES restrito a um
+  caractere fora do C** (uma alta: a decomposição do H dizia 48 + vinte e duas = 70 → 24 e janela até 11/09; e um `\1`
+  literal deixado por `re.sub` com lambda — corrigido e conferido no `build/md`, no HTML e no PDF). **Gate que falta**:
+  nada mede estrutura no build (contagem de `<ol>`/`<li>`/`<table>`/`<tr>` fonte × render) nem `\1` solto — candidatos
+  para a Onda 6. C = 10,0 pp est. = **pp. 258–266, 9 impressas** (teto 12); H 9,8; **306 pp**; `check-forma` 0.
+  Feature 092: spec (0.5.2; CHK-04 com régua; CHK-08 novo), design, tasks Done. Faltam na Onda 1: apêndices E–H.
+- **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
+  **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues
   #1–#9 + CI) depois do último parecer; Onda 5 (bump); Onda 6 (M6b: passada tipográfica, lombada para a contagem
   final, coluna "Caps." das fichas, `leitor-teste` da feature 010) só com o texto congelado; Onda 7 = fundador.

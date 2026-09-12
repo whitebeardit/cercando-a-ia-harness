@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 35,
+  "next_id": 38,
   "lessons": [
     {
       "id": "L-001",
@@ -616,6 +616,60 @@
       ],
       "created": "2026-09-09T18:30:18Z",
       "last_seen": "2026-09-09T18:30:18Z"
+    },
+    {
+      "id": "L-035",
+      "key": "gate_fail::gate que compara so o programa de cada estagio aprova a divergencia que mais importa url impressa caminho local executado compare os argumentos e prove com um mutante embutido antes de julgar e um gerador de evidencia com true engole exatamente a falha que a evidencia existe para mostrar",
+      "text": "Gate que compara só o programa de cada estágio aprova a divergência que mais importa (URL impressa, caminho local executado): compare os argumentos e prove com um mutante embutido antes de julgar — e um gerador de evidência com '|| true' engole exatamente a falha que a evidência existe para mostrar.",
+      "signal": "gate_fail",
+      "scope": "tools/",
+      "status": "candidate",
+      "features": [
+        "090-apendice-a-arvore"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/capture-tree.sh:52 (HEAD d51df2f) + tools/check-capturas.py:64-75 (tools/)"
+      ],
+      "created": "2026-09-10T21:05:45Z",
+      "last_seen": "2026-09-10T21:05:45Z"
+    },
+    {
+      "id": "L-036",
+      "key": "spec_precision_gap::numero medido do kit que vive em prosa contagem de linhas na tabela b 1 escapa da revisao por diff do bump que so rele capitulos cujos paineis mudaram a 0 5 2 passou com tres contagens da 0 5 1 a cada bump remedir todo numero em prosa que aponta a tag nao so os paineis",
+      "text": "Número medido do kit que vive em prosa (contagem de linhas na tabela B.1) escapa da revisão por diff do bump, que só relê capítulos cujos painéis mudaram: a 0.5.2 passou com três contagens da 0.5.1 — a cada bump, remedir todo número em prosa que aponta a tag, não só os painéis.",
+      "signal": "spec_precision_gap",
+      "scope": "book/,.specs/",
+      "status": "candidate",
+      "features": [
+        "091-apendice-b-modelos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/91-modelos.md:28,31,33 (HEAD 2be2481) + .specs/STATE.md 'Onda 5' (revisão por diff dos painéis) (book/,.specs/)"
+      ],
+      "created": "2026-09-11T11:48:00Z",
+      "last_seen": "2026-09-11T11:48:00Z"
+    },
+    {
+      "id": "L-037",
+      "key": "spec_precision_gap::spec de apendice que herda a estrutura de capitulo caixa honestidade obrigatoria caso real voce consegue produz referencia em voz de argumento com 2 3x mais remissoes o leitor teste avaliou consulta e nao leitura corrida e o fundador leu corrido cada tipo de texto precisa de regra propria no guia e de gate proprio check apendice py e o leitor teste de apendice responde as duas perguntas",
+      "text": "Spec de apêndice que herda a estrutura de capítulo (caixa Honestidade obrigatória, caso real, 'você consegue') produz referência em voz de argumento com 2-3x mais remissões; o leitor-teste avaliou consulta e não leitura corrida, e o fundador leu corrido — cada tipo de texto precisa de regra própria no guia e de gate próprio (check-apendice.py), e o leitor-teste de apêndice responde às duas perguntas.",
+      "signal": "spec_precision_gap",
+      "scope": "book/9*.md,docs/guia-de-estilo.md",
+      "status": "candidate",
+      "features": [
+        "093-apendice-d-plugin"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/guia-de-estilo.md (sem seção Apêndice até 12/09) + specs 090-095 (caixa .honesto obrigatória) + AD-042 (book/9*.md,docs/guia-de-estilo.md)"
+      ],
+      "created": "2026-09-12T14:45:14Z",
+      "last_seen": "2026-09-12T14:45:14Z"
     }
   ]
 }

@@ -218,6 +218,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: book/12-busca-por-traceid.md:105 (rodada 5) (book/,.specs/plans/)
 - last seen: 2026-09-09T18:30:18Z
 
+### L-035 - Gate que compara só o programa de cada estágio aprova a divergência que mais importa (URL impressa, caminho local executado): compare os argumentos e prove com um mutante embutido antes de julgar — e um gerador de evidência com '|| true' engole exatamente a falha que a evidência existe para mostrar.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools/` · harmful: 0
+- features: 090-apendice-a-arvore
+- evidence: tools/capture-tree.sh:52 (HEAD d51df2f) + tools/check-capturas.py:64-75 (tools/)
+- last seen: 2026-09-10T21:05:45Z
+
+### L-036 - Número medido do kit que vive em prosa (contagem de linhas na tabela B.1) escapa da revisão por diff do bump, que só relê capítulos cujos painéis mudaram: a 0.5.2 passou com três contagens da 0.5.1 — a cada bump, remedir todo número em prosa que aponta a tag, não só os painéis.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/,.specs/` · harmful: 0
+- features: 091-apendice-b-modelos
+- evidence: book/91-modelos.md:28,31,33 (HEAD 2be2481) + .specs/STATE.md 'Onda 5' (revisão por diff dos painéis) (book/,.specs/)
+- last seen: 2026-09-11T11:48:00Z
+
+### L-037 - Spec de apêndice que herda a estrutura de capítulo (caixa Honestidade obrigatória, caso real, 'você consegue') produz referência em voz de argumento com 2-3x mais remissões; o leitor-teste avaliou consulta e não leitura corrida, e o fundador leu corrido — cada tipo de texto precisa de regra própria no guia e de gate próprio (check-apendice.py), e o leitor-teste de apêndice responde às duas perguntas.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/9*.md,docs/guia-de-estilo.md` · harmful: 0
+- features: 093-apendice-d-plugin
+- evidence: docs/guia-de-estilo.md (sem seção Apêndice até 12/09) + specs 090-095 (caixa .honesto obrigatória) + AD-042 (book/9*.md,docs/guia-de-estilo.md)
+- last seen: 2026-09-12T14:45:14Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

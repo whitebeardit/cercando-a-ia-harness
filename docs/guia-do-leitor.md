@@ -230,7 +230,7 @@ avisa; o repositório impõe o conteúdo e bloqueia. Os dois só valem numa ref 
 rastrear — e escreveu por quê.
 **Onde vive.** `kit: .claude-plugin/plugin.json` (a dependência declarada), `kit: hooks/hooks.json` e
 `kit: hooks/tlc-version.sh` (o hook que avisa e nunca instala), `kit: apply.sh` (implanta sem sobrescrever),
-`kit: templates/.claude/settings.json`. Aqui: `.claude-plugin/marketplace.json` (o catálogo: `kit` pinado em tag,
+`kit: templates/.claude/settings.json`. Aqui: `.claude-plugin/marketplace.json` (o catálogo: `kit` pinado em tag e commit,
 `tlc` rastreando `main`), `.claude/settings.json` (`extraKnownMarketplaces` e `enabledPlugins`);
 `captura: livro-marketplace-kit.txt`, `livro-marketplace-tlc.txt`, `livro-plugins.txt`.
 **Reproduza.** (1) Inventarie o que existe igual em dois repositórios e dê a cada arquivo uma rota: pessoa ou

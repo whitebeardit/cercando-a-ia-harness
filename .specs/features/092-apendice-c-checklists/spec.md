@@ -17,13 +17,15 @@ fases 1, 2, 3 e 4 nunca apareceram no livro, e são justamente as que o leitor v
 - **CHK-02** — O apêndice DEVE dizer, em uma frase por fase, **o que aquela fase compra** — não repetir a checklist
   em prosa.
 - **CHK-03** — Cada painel DEVE caber em ≤ 25 linhas impressas e ser injetado por diretiva `snip` com `render: doc`.
-- **CHK-04** — O apêndice DEVE marcar quais linhas o livro **demonstrou** (com o capítulo) e quais são promessa não
-  demonstrada, para o leitor não confundir roteiro com relato.
+- **CHK-04** — O apêndice DEVE marcar quais linhas o livro **demonstrou** (com o capítulo, e onde: caso, capítulo ou laboratório) e quais são promessa não demonstrada, para o leitor não confundir roteiro com relato; as contagens da tabela e da prosa DEVEM sair da mesma régua (uma linha por item do roteiro, contadas por `grep`).
 - **CHK-05** — O apêndice DEVE declarar a relação com o capítulo 15: lá está a régua e o critério de entrada; aqui
   está a lista executável.
 - **CHK-06** — Onde a checklist do kit e a tabela do vault divergirem, o apêndice DEVE registrar a divergência (a
   fase 4 do kit termina em entregável, sem linha de critério).
 - **CHK-07** — Zero nome de cliente, pessoa, host ou cifra; `make check` e `make all validate` exit 0; ≤ 12 pp.
+- **CHK-08** — Comportamento de ferramenta ou de plataforma afirmado na prosa (`/context`, telemetria, `CODEOWNERS`, as métricas da DORA) DEVE ter chave `[Fonte, ano]` e não prometer mais que a fonte.
+- **CHK-09** — Voz de referência (guia de estilo › Apêndice, AD-042): `tools/check-apendice.py` exit 0; preâmbulo em quatro
+  itens curtos; DORA + rework e os nomes da fase 4 em tabela, não em frase; sem escrituração da produção na prosa.
 
 ## Acceptance Criteria
 
@@ -36,6 +38,8 @@ fases 1, 2, 3 e 4 nunca apareceram no livro, e são justamente as que o leitor v
 | CHK-05 | remissão explícita ao cap. 15 e o inverso | `grep` nos dois arquivos |
 | CHK-06 | a divergência da fase 4 está escrita | leitura |
 | CHK-07 | gates verdes, ≤ 12 pp | `make check`, `make stats` |
+| CHK-08 | chaves nas afirmações de produto, dentro da fonte | `check-citations`; revisor |
+| CHK-09 | voz de referência | `python3 tools/check-apendice.py book/92-checklists.md` exit 0; leitura |
 
 ## User Stories
 
@@ -58,8 +62,7 @@ arquivo que está no meu repositório.
 
 ## Assumptions & Open Questions
 
-- **Assumido**: a ref pinada continua `kit--v0.5.0`; se o kit ganhar a linha de critério da fase 4 (dívida
-  registrada no AD-019), este apêndice muda junto e a nota de divergência sai.
+- **Assumido**: a ref pinada é `kit--v0.5.2` (bump de 09/09); a fase 4 segue sem linha de critério (kit #15) e a nota de divergência fica até o kit ganhá-la. **Toda linha de C.7 que descreve o estado da tag é remedida a cada bump**: a 0.5.2 marcou o gerador como feito no laboratório e a linha ficou para trás até a revisão externa de 11/09 (L-036).
 - **Assumido**: o leitor chegou aqui do capítulo 15, mas pode ter caído direto — a abertura precisa se sustentar.
 - **Aberta**: se o apêndice C deve numerar as fases como C.0…C.6 (espelhando o artefato) ou C.1…C.7. Decisão do
   autor na escrita: espelhar o artefato, porque o leitor vai comparar lado a lado.
@@ -75,3 +78,5 @@ arquivo que está no meu repositório.
 | CHK-05 | remissão ao cap. 15 | abertura do apêndice e `book/15:45` |
 | CHK-06 | divergência da fase 4 | nota na seção C.4 |
 | CHK-07 | gates e tamanho | `make check`, `make all validate`, `make stats` |
+| CHK-08 | chaves e limite da fonte | §§ C.0, C.1, C.3, C.4 |
+| CHK-09 | voz de referência | preâmbulo; tabelas de C.0 e C.4; `check-apendice` |

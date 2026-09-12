@@ -42,7 +42,7 @@ exemplo e não serve para mim.
 | DOT-03 | tabela seu × nosso com uma linha por peça | leitura |
 | DOT-04 | cinco passos com razão; `--no-build` citado | conferir contra `.specs/LESSONS.md` do exemplo |
 | DOT-05 | a divergência 5 × 7 está explicada | contar as linhas da tabela injetada |
-| DOT-06 | caixa `.honesto` com o limite | leitura |
+| DOT-06 | o limite está escrito — em caixa `.honesto` só se passar no critério do guia (AD-042) | leitura |
 | DOT-07 | gates verdes, ≤ 10 pp | `make check`, `make stats` |
 
 ## Out of Scope

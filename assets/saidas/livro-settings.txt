@@ -1,4 +1,4 @@
-$ cat .claude/settings.json   # cercando-a-ia-livro @ b8827ec
+$ cat .claude/settings.json   # cercando-a-ia-livro @ c87c9bc
 {
   "permissions": {
     "allow": ["Read", "Bash(make *)", "Bash(python3 tools/*)", "Bash(node tools/*)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"],
@@ -6,11 +6,11 @@ $ cat .claude/settings.json   # cercando-a-ia-livro @ b8827ec
   },
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-forbidden-names.sh" }] },
+      { "matcher": "Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-forbidden-names.sh" }] },
       { "matcher": "Bash", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-commit.sh" }] }
     ],
     "PostToolUse": [
-      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/build-chapter.sh", "timeout": 60 }] }
+      { "matcher": "Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/build-chapter.sh", "timeout": 60 }] }
     ]
   },
   "extraKnownMarketplaces": { "cercando-a-ia": { "source": { "source": "github", "repo": "whitebeardit/cercando-a-ia-harness" } } },

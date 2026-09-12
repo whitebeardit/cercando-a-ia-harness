@@ -6,6 +6,10 @@
 
 **[DORA, 2025]** — DORA. *State of AI-assisted Software Development 2025*. Google Cloud, set. 2025. https://dora.dev/dora-report-2025/ *(alta)*
 
+**[DORA metrics, 2026]** — Harvey, N. "DORA's software delivery performance metrics" — DORA Guides. https://dora.dev/guides/dora-metrics/ (atualizado 2026-01-05; acesso 2026-09-10) · DORA. "History of DORA metrics". https://dora.dev/insights/dora-metrics-history/ (acesso 2026-09-10) *(alta)*
+
+**[DORA tensions, 2026]** — Baolin, J.; Harvey, N. "Balancing AI tensions: Moving from AI adoption to effective SDLC use" — DORA, 10 mar. 2026. https://dora.dev/insights/balancing-ai-tensions/ (acesso 2026-09-10) *(alta)*
+
 **[METR, 2025]** — METR. "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity". jul. 2025. arXiv:2507.09089 *(alta)*
 
 **[METR, 2026]** — METR. "We are Changing our Developer Productivity Experiment Design". Blog, 24 fev. 2026. https://metr.org/blog/2026-02-24-uplift-update/ (acesso 2026-09-06) *(alta)*
@@ -48,7 +52,7 @@
 
 **[AGENTS.md, 2026]** — agents.md — página oficial do formato. https://agents.md/ (acesso 2026-08-29; reconferido 2026-09-07, sem mudança); Linux Foundation, "Formation of the Agentic AI Foundation (AAIF)", 09/12/2025 *(alta)*
 
-**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29; reconferido 2026-09-06 e 2026-09-10) *(alta)*
+**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29; reconferido 2026-09-06 e 2026-09-10); "Commands" — https://code.claude.com/docs/en/commands e "Explore the context window" — https://code.claude.com/docs/en/context-window (acesso 2026-09-11) *(alta)*
 
 **[Codex docs, 2026]** — OpenAI. "Custom instructions with AGENTS.md" — documentação do Codex. https://learn.chatgpt.com/docs/agent-configuration/agents-md (acesso 2026-09-10; a URL developers.openai.com/codex/guides/agents-md redireciona para esta) *(alta)*
 
@@ -58,11 +62,13 @@
 
 **[Gemini CLI docs, 2026]** — Google. "Provide context with GEMINI.md files" — Gemini CLI docs. https://geminicli.com/docs/cli/gemini-md/ (acesso 2026-08-29; reconferido 2026-09-07) *(alta)*
 
-**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
+**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-11) *(alta)*
+
+**[Claude Code monitoring, 2026]** — Anthropic. "Monitoring" — Claude Code Docs. https://code.claude.com/docs/en/monitoring-usage (acesso 2026-09-11; `.md` lido por `curl \ *(alta)*
 
 **[Claude Code permissions, 2026]** — Anthropic. "Configure permissions" e "Choose a permission mode" — Claude Code Docs. https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/permission-modes · Agent SDK "Permissions" https://code.claude.com/docs/en/agent-sdk/permissions (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.260 (acesso 2026-09-07) *(alta)*
 
-**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.259 — https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (acesso 2026-09-07) *(alta)*
+**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-10) · "Configure server-managed settings" https://code.claude.com/docs/en/server-managed-settings (acesso 2026-09-10) · CHANGELOG do Claude Code, entrada 2.1.259 — https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (acesso 2026-09-07) *(alta)*
 
 **[Claude Code sandbox, 2026]** — Anthropic. "Configure the sandboxed Bash tool" — Claude Code Docs. https://code.claude.com/docs/en/sandboxing (acesso 2026-08-30; reconferido 2026-09-07 — frases mantidas; CHANGELOG 2.1.257 corrigiu domínio terminado em ponto que escapava de `deniedDomains`) *(alta)*
 
@@ -71,6 +77,8 @@
 **[GitHub Docs firewall, 2026]** — GitHub. "Customizing or disabling the firewall for GitHub Copilot" — GitHub Docs. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
 
 **[GitHub Docs hooks, 2026]** — GitHub. "Hooks reference" e "About hooks" — GitHub Docs. https://docs.github.com/en/copilot/reference/hooks-reference · https://docs.github.com/en/copilot/concepts/agents/hooks (acesso 2026-09-07) *(alta)*
+
+**[GitHub Docs code owners, 2026]** — GitHub. "About code owners" — GitHub Docs. https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners (acesso 2026-09-11) *(alta)*
 
 **[Express OpenAPI Validator, 2026]** — cdimascio. *express-openapi-validator* — documentação (opções; "validate responses") e código-fonte `src/middlewares/openapi.response.validator.ts`. https://cdimascio.github.io/express-openapi-validator-documentation/ · https://github.com/cdimascio/express-openapi-validator (acesso 2026-08-30) *(alta)*
 
@@ -88,7 +96,7 @@
 
 **[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) *(alta)*
 
-**[W3C Trace Context, 2021]** — W3C. "Trace Context" — W3C Recommendation, 23 nov. 2021. https://www.w3.org/TR/2021/REC-trace-context-1-20211123/ (o link "latest", https://www.w3.org/TR/trace-context/, ainda aponta para este REC — `specStatus: REC` conferido no HTML, acesso 2026-08-30) · Trace Context Level 2 continua em rascunho: Candidate Recommendation Draft de 28 mar. 2024, https://www.w3.org/TR/trace-context-2/ (`specStatus: CRD` conferido no HTML, acesso 2026-08-30) — ainda não é Recommendation *(alta)*
+**[W3C Trace Context, 2021]** — W3C. "Trace Context" — W3C Recommendation, 23 nov. 2021. https://www.w3.org/TR/2021/REC-trace-context-1-20211123/ (o link "latest", https://www.w3.org/TR/trace-context/, ainda aponta para este REC — `specStatus: REC` conferido no HTML, acesso 2026-08-30) · Trace Context Level 2 continua em rascunho: Candidate Recommendation Draft de 28 mar. 2024, https://www.w3.org/TR/trace-context-2/ (`specStatus: CRD` conferido no HTML, acesso 2026-08-30; frases do bit `sampled` reconferidas em 2026-09-11 por `curl \ *(alta)*
 
 **[OpenTelemetry, 2026]** — OpenTelemetry. "Sampling" (Concepts). https://opentelemetry.io/docs/concepts/sampling/ · "Sampling" (JavaScript). https://opentelemetry.io/docs/languages/js/sampling/ · OpenTelemetry Specification, "Trace SDK — Sampling". https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/sdk.md (acesso 2026-08-30; relida 2026-09-09) *(alta)*
 
@@ -102,7 +110,7 @@
 
 **[Martin, 2026]** — Martin, R. C. ("Uncle Bob"). Post (reply) no X, @unclebobmartin, 23/07/2026 11h44 UTC. https://x.com/unclebobmartin/status/2080257779395154409 (acesso 2026-08-30) *(alta)*
 
-**[Claude Code plugins, 2026]** — Anthropic. "Create plugins" · "Create and distribute a plugin marketplace" · "Plugins reference" · "Constrain plugin dependency versions" · "Settings reference" — Claude Code Docs. https://code.claude.com/docs/en/plugins · /plugin-marketplaces · /plugins-reference · /plugin-dependencies · /settings-reference (acesso 2026-08-31; reconferido 2026-09-07: frases mantidas — a de merge de hooks vive na página de hooks, ficha `[Claude Code hooks, 2026]`; a linha de `extraKnownMarketplaces` foi reformulada na settings-reference, mesmo sentido) *(alta)*
+**[Claude Code plugins, 2026]** — Anthropic. "Create plugins" · "Create and distribute a plugin marketplace" · "Plugins reference" · "Constrain plugin dependency versions" · "Settings reference" — Claude Code Docs. https://code.claude.com/docs/en/plugins · /plugin-marketplaces · /plugins-reference · /plugin-dependencies · /settings-reference (acesso 2026-08-31; reconferido 2026-09-07 e 2026-09-11: frases mantidas — a de merge de hooks vive na página de hooks, ficha `[Claude Code hooks, 2026]`; a linha de `extraKnownMarketplaces` foi reformulada na settings-reference, mesmo sentido) *(alta)*
 
 **[Böckeler, 2026]** — Böckeler, B. "TDD inside the agent loop — theater or actual value?". Série *Exploring Gen AI* (martinfowler.com), 10 ago. 2026. https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html (acesso 2026-09-07) *(alta)*
 

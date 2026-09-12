@@ -7,12 +7,25 @@ comando do livro recebe uma saída diferente da que o painel mostra — e a evid
 o que afirma. Este gate compara, bloco a bloco, o que o `echo` imprime com o que o subshell roda.
 
 Duas formas conferidas:
-  1. `echo "\\$ CMD"` em linha própria, seguido de `( cd …; CMD ) || true` — a forma dos blocos do kit;
+  1. `echo "\\$ CMD"` em linha própria, seguido de `( cd …; CMD )`, com ou sem `|| tratamento` —
+     a forma dos blocos do kit;
   2. `{ echo "\\$ CMD   # carimbo"; CMD; } > arquivo` na mesma linha — a forma das capturas deste
      repositório. A primeira versão do gate só via a forma 1 e listava a 2 como "não conferida":
      16 de 24 blocos. Foi por aí que um `| cut -c1-140` escondido cortou o `settings.json` do
      cap. 4 no meio de três strings, e outras três capturas junto, sem que nenhum gate acendesse —
      a lição L-012 reincidiu exatamente no lugar que o gate declarava não cobrir.
+
+Duas comparações por bloco: os ESTÁGIOS do pipeline (o programa de cada um) e os ARGUMENTOS do
+comando inteiro. A segunda existe desde 10/09/2026: a revisão externa do apêndice A mostrou que o
+painel imprimia `git clone … https://github.com/…` e o script executava `git clone … "$K"` (o
+clone local do kit), e o gate aprovava porque `git` = `git`. Aspas saem dos dois lados;
+redirecionamentos (`2>&1`, `2>/dev/null`, `>arquivo`) são ignorados, porque não mudam a saída que
+o painel mostra — o que o leitor vê a mais no terminal é o texto que tem de dizer; variáveis não
+são expandidas: `$R` bate com `$R`, e uma literal de um lado contra uma variável do outro é erro,
+que é exatamente o caso do clone. E o gate prova que enxerga antes de julgar: roda contra dois mutantes
+— a URL impressa contra o caminho executado, e a cadeia `&&` impressa com só o primeiro comando
+executado — e só segue se reprovar cada um (L-030: gate que só sabe dizer "zero erros" precisa de um
+mutante).
 
 Fora da cobertura (contados e listados como NÃO CONFERIDOS): bloco com laço, com várias linhas ou
 cujo comando impresso já contém `;`. Ausência de erro ali não é prova de que os blocos batem.
@@ -74,6 +87,24 @@ def estagios(cmd):
             fora.append(toks[0])
     return fora
 
+REDIRECIONAMENTO = re.compile(r"^\d*[<>]{1,2}")   # 2>&1 · 2>/dev/null · >arquivo · <arquivo · &>x
+
+def argumentos(cmd):
+    """Os tokens do comando inteiro — programa E argumentos de cada estágio — sem aspas e sem
+    redirecionamentos. É o que pega uma URL impressa contra um caminho executado. Variáveis ficam
+    como texto: o gate não expande nada; exige que os dois lados usem a MESMA variável. Corta só
+    em `||` (tratamento de erro do bloco): uma cadeia `a && b` impressa é o que o leitor digita
+    inteira, então `b` também é comparado — a rodada 8 do apêndice A mostrou que, cortando em
+    `&&`, `mkdir alvo && cd /outro && rm -rf tudo` impresso passava com `mkdir alvo` executado."""
+    cmd = ate_operador(cmd, "||")
+    fora = []
+    for parte in divide_fora(cmd, "|"):
+        for tok in parte.split():
+            tok = tok.strip("\"'")
+            if tok and not REDIRECIONAMENTO.match(tok):
+                fora.append(tok)
+    return fora
+
 def desescapa(s):
     """O que o `echo "…"` imprime: dentro de aspas duplas o bash resolve `\\"`, `\\\\`, `\\$` e `` \\` ``."""
     return re.sub(r'\\([\\"$`])', r"\1", s)
@@ -92,10 +123,13 @@ def compara(impresso, executado, linha):
                 f"(`{extra}`) — quem copiar o comando do livro verá outra saída")
     if ei != ee:
         return f"linha {linha}: impresso `{' | '.join(ei)}` ≠ executado `{' | '.join(ee)}`"
+    ai, ae = argumentos(impresso), argumentos(executado)
+    if ai != ae:
+        return (f"linha {linha}: os argumentos diferem — impresso `{' '.join(ai)}` ≠ executado "
+                f"`{' '.join(ae)}` (aspas e redirecionamentos ignorados)")
     return None
 
-def confere(path):
-    linhas = pathlib.Path(path).read_text(encoding="utf-8").split("\n")
+def confere_texto(linhas):
     erros, conferidos, pulados = [], 0, []
     i = 0
     while i < len(linhas):
@@ -128,7 +162,7 @@ def confere(path):
                     pulados.append((i + 1, "[inline] " + imp[:48]))
             i += 1
             continue
-        impresso = sem_comentario(m.group(1))
+        impresso = sem_comentario(desescapa(m.group(1)))
         # o subshell já faz o `cd`; o comando impresso pode trazê-lo à vista do leitor
         impresso = re.sub(r"^cd\s+\S+\s*&&\s*", "", impresso)
         if impresso.startswith("#"):          # linha de comentário dentro do painel
@@ -139,7 +173,7 @@ def confere(path):
         while j < len(linhas) and not linhas[j].strip():
             j += 1
         alvo = linhas[j] if j < len(linhas) else ""
-        e = re.match(r'^\s*\(\s*cd\s+\S+;\s*(.+?)\s*\)\s*(\|\|\s*true)?\s*$', alvo)
+        e = re.match(r'^\s*\(\s*cd\s+\S+;\s*(.+?)\s*\)\s*(\|\|.*)?$', alvo)
         if not e:
             pulados.append((i + 1, impresso[:58]))
             i = j
@@ -150,7 +184,32 @@ def confere(path):
         i = j
     return erros, conferidos, pulados
 
+def confere(path):
+    return confere_texto(pathlib.Path(path).read_text(encoding="utf-8").split("\n"))
+
+# Mutantes: defeitos reais, em duas linhas cada. Se o gate não reprovar cada um, ele não está lendo o que
+# diz ler — e não tem o direito de dizer "zero erros" do resto. (1) 10/09/2026: a URL impressa e o caminho
+# local executado. (2) Rodada 8 do apêndice A: a cadeia `&&` impressa com só o primeiro comando executado.
+MUTANTES = {
+    "URL impressa, caminho local executado": [
+        'echo "\\$ git clone -q --branch $R https://example.invalid/kit ../kit   # a tag que o livro fixa"',
+        '( cd "$A/alvo"; git clone -q --branch "$R" "$K" ../kit ) || true',
+    ],
+    "cadeia && impressa, só o primeiro comando executado": [
+        'echo "\\$ mkdir alvo && cd /outro/lugar && rm -rf tudo   # um diretório vazio"',
+        '( cd "$A"; mkdir alvo )',
+    ],
+}
+
+def prova_que_enxerga():
+    for nome, linhas in MUTANTES.items():
+        erros, conferidos, _ = confere_texto(linhas)
+        if conferidos != 1 or len(erros) != 1:
+            sys.exit(f"check-capturas: o mutante ({nome}) PASSOU — o gate não está lendo o que diz ler; "
+                     "nada foi conferido")
+
 if __name__ == "__main__":
+    prova_que_enxerga()
     alvos = sys.argv[1:] or ["tools/capture-tree.sh"]
     tot_e = tot_c = 0
     for a in alvos:
@@ -164,5 +223,5 @@ if __name__ == "__main__":
             print(f"check-capturas: aviso: {a}:{ln} não conferido (bloco composto): $ {txt}…",
                   file=sys.stderr)
         tot_e += len(erros); tot_c += conf
-    print(f"check-capturas: {tot_e} erro(s), {tot_c} bloco(s) conferido(s)")
+    print(f"check-capturas: {tot_e} erro(s), {tot_c} bloco(s) conferido(s) (mutantes reprovados antes)")
     sys.exit(1 if tot_e else 0)
