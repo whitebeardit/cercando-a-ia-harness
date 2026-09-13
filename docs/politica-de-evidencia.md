@@ -32,6 +32,12 @@ Aprovação não é motivo para usar. Um número só entra se mudar o que o leit
 costumam sustentar o caso sozinhos. Valor de contrato de cliente não entra: expõe informação comercial sem
 acrescentar argumento (decisão de 31/08/2026, casos 32 e 33).
 
+## Apêndice: classe D sem caixa (12/09/2026, AD-044)
+Apêndice é consulta e não narra caso — o guia de estilo proíbe a caixa `.caso-real` ali. O material de cliente que um
+apêndice usa entra por painel sanitizado, com "(sanitizado)" no título, e o registro que a classe D exige vive fora do
+texto: fonte e classe na ficha do `docs/inventario-casos.md`, sanitização no painel e na ficha, autorização em
+`docs/autorizacoes/`. `cases: []` no front matter, como nos oito apêndices.
+
 ## Formato da caixa
 ```
 ::: {.caso-real caso=9 classe=D fonte="vault:agentes-ia/roteamento-trilhos.md:11-13" sanitizado=sim autorizacao=anon aprovado=—}

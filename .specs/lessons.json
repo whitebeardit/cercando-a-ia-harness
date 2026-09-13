@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 38,
+  "next_id": 43,
   "lessons": [
     {
       "id": "L-001",
@@ -670,6 +670,96 @@
       ],
       "created": "2026-09-12T14:45:14Z",
       "last_seen": "2026-09-12T14:45:14Z"
+    },
+    {
+      "id": "L-038",
+      "key": "gate_fail::afirmar nada cobre x ausencia de catraca sem grep de x em todos os hooks e no deny da tag gera fato falso no remedio de um achado antes de escrever nada cobre rodar git grep n x tag hooks templates e citar a linha a catraca pode estar no hook que o paragrafo nao menciona guard bash negava no verify enquanto o texto dizia que nada negava",
+      "text": "Afirmar 'nada cobre X' (ausência de catraca) sem grep de X em TODOS os hooks e no deny da tag gera fato falso no remédio de um achado — antes de escrever 'nada cobre', rodar git grep -n X <tag> -- hooks/ templates/ e citar a linha; a catraca pode estar no hook que o parágrafo não menciona (guard-bash negava --no-verify enquanto o texto dizia que nada negava).",
+      "signal": "gate_fail",
+      "scope": "book/*.md,.specs/plans/*revisao-externa*",
+      "status": "candidate",
+      "features": [
+        "094-perfil-node-ts"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/94-perfil-node-ts.md:136 (rodada 4, 12/09/2026) + hooks/guard-bash.sh:31-32 na kit--v0.5.2 (book/*.md,.specs/plans/*revisao-externa*)"
+      ],
+      "created": "2026-09-12T20:17:59Z",
+      "last_seen": "2026-09-12T20:17:59Z"
+    },
+    {
+      "id": "L-039",
+      "key": "spec_deviation::trocar um ponteiro de secao por prosa exige ler a secao apontada ao substituir c 4 inventei a razao da ausencia mede se em uso e contradisse a caixa da propria secao que diz que a falta e erro nosso remedio de forma vira defeito de conteudo quando nao se abre o alvo do ponteiro",
+      "text": "Trocar um ponteiro de seção por prosa exige ler a seção apontada: ao substituir '(C.4)' inventei a razão da ausência ('mede-se em uso') e contradisse a caixa da própria seção, que diz que a falta é erro nosso — remédio de forma vira defeito de conteúdo quando não se abre o alvo do ponteiro.",
+      "signal": "spec_deviation",
+      "scope": "book/*.md",
+      "status": "candidate",
+      "features": [
+        "092-apendice-c-checklists"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/92-checklists.md:24 (AD-044, 12/09/2026) (book/*.md)"
+      ],
+      "created": "2026-09-12T21:05:38Z",
+      "last_seen": "2026-09-12T21:05:38Z"
+    },
+    {
+      "id": "L-040",
+      "key": "spec_deviation::passada de forma coesao ponte fecho e passada de conteudo disfarcada ao escrever a oracao que liga inventei quatro fatos numa sessao razao de uma ordem de middleware motivo do time do cliente expectativa de versao pinada em branch e raridade de um termo toda oracao nova que explique um por que exige a mesma conferencia na fonte que um numero se a fonte nao diz o motivo a frase fica no observavel",
+      "text": "Passada de forma (coesão, ponte, fecho) é passada de conteúdo disfarçada: ao escrever a oração que liga, inventei quatro fatos numa sessão — razão de uma ordem de middleware, motivo do time do cliente, expectativa de versão pinada em branch e raridade de um termo. Toda oração nova que explique um POR QUÊ exige a mesma conferência na fonte que um número; se a fonte não diz o motivo, a frase fica no observável.",
+      "signal": "spec_deviation",
+      "scope": "book/*.md",
+      "status": "candidate",
+      "features": [
+        "094-perfil-node-ts"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/94-perfil-node-ts.md:38,79 · book/93-plugin.md:82 · book/92-checklists.md:94 (rodada 5, AD-044) (book/*.md)"
+      ],
+      "created": "2026-09-12T21:29:21Z",
+      "last_seen": "2026-09-12T21:29:21Z"
+    },
+    {
+      "id": "L-041",
+      "key": "surviving_mutant::remedio de revisao que muda a forma de uma entrada parentese para o meio celula mais longa remissao nova pode tira la do gate em silencio compare a contagem de itens conferidos antes e depois 82 81 aqui e cubra a forma nova com mutante antes de fechar",
+      "text": "Remédio de revisão que muda a forma de uma entrada (parêntese para o meio, célula mais longa, remissão nova) pode tirá-la do gate em silêncio: compare a contagem de itens conferidos antes e depois (82 → 81 aqui) e cubra a forma nova com mutante antes de fechar.",
+      "signal": "surviving_mutant",
+      "scope": "tools/check-remissoes.py",
+      "status": "candidate",
+      "features": [
+        "096-apendice-g-glossario"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/check-remissoes.py (ramo de verbete de prosa); .specs/features/096-apendice-g-glossario/validation.md › Reverificação 13/09 (tools/check-remissoes.py)"
+      ],
+      "created": "2026-09-13T14:03:37Z",
+      "last_seen": "2026-09-13T14:03:37Z"
+    },
+    {
+      "id": "L-042",
+      "key": "surviving_mutant::no zsh var sem aspas nao se divide em palavras e for t in cmd pode nao iterar uma lista de caminhos ou tags passada assim sai vazia e parece verde faca a checagem em python com lista e prove a com um caso que precisa aparecer antes de afirmar nenhum",
+      "text": "No zsh, $VAR sem aspas não se divide em palavras (e 'for t in $(cmd)' pode não iterar): uma lista de caminhos ou tags passada assim sai vazia e parece verde — faça a checagem em Python com lista e prove-a com um caso que precisa aparecer antes de afirmar 'nenhum'.",
+      "signal": "surviving_mutant",
+      "scope": "tools",
+      "status": "candidate",
+      "features": [
+        "000-livro"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/plans/2026-09-13-harness-score/revisao-bump-v0.5.3.md (achado 1); commit e6b31c8 (tools)"
+      ],
+      "created": "2026-09-13T15:19:07Z",
+      "last_seen": "2026-09-13T15:19:07Z"
     }
   ]
 }

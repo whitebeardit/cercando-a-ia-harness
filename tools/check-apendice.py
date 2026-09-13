@@ -11,7 +11,14 @@ Regras (exit 1 se alguma falhar):
   3. nenhuma frase acima de 40 palavras; média ≤ 20 por arquivo;
   4. no máximo um par de travessões (dois "—") por frase;
   5. sem escrituração da produção na prosa: "nenhum capítulo", "capítulo nenhum", "lugar nenhum",
-     "a razão é literal", "não imprime", "nunca imprimiu", "não imprimiu".
+     "a razão é literal", "não imprime", "nunca imprimiu", "não imprimiu";
+  6. sem ponteiro seco para seção — "(E.9)", "(D.5)" — no meio da prosa (AD-044, 12/09/2026): quem lê corrido para
+     no parêntese e não recebe nada em troca. Diga a coisa na frase; a tabela fica como consulta, não como destino.
+
+O que NÃO se mede aqui é a coesão. Duas métricas foram testadas em 12/09 (frase que abre retomando a anterior;
+frase que repete termo de conteúdo da anterior) e nenhuma separa prosa ligada de prosa picada: pela segunda, a
+versão que o fundador reprovou pontuava melhor que a reescrita. A régua de coesão é humana — a pergunta de leitura
+corrida do `leitor-teste` e o gate B do `book-reviewer`, com as regras escritas no guia de estilo.
 
 Uso: python3 tools/check-apendice.py book/90-*.md …      (gate)
      python3 tools/check-apendice.py --report book/*.md   (só as medidas, sem falhar)
@@ -25,6 +32,7 @@ MAX_MEDIA_FRASE = 20.0
 MAX_TRAVESSOES_FRASE = 2
 PROIBIDO = ["nenhum capítulo", "capítulo nenhum", "lugar nenhum", "a razão é literal",
             "não imprime", "nunca imprimiu", "não imprimiu"]
+RE_PONTEIRO = re.compile(r"\((?:[A-H]\.\d{1,2})\)")
 
 RE_REMISSAO_CAP = re.compile(
     r"\b(cap[ií]tulos?|apêndices?)\s+(?:\d{1,2}|[A-H])\b(?:\s*(?:,|e)\s*(?:\d{1,2}|[A-H])\b)*", re.I)
@@ -96,6 +104,8 @@ def medir(path):
         for w in PROIBIDO:
             if w in baixo:
                 erros.append(f"{path}:{ini}: escrituração da produção: \"{w}\"")
+        for m in RE_PONTEIRO.findall(p):
+            erros.append(f"{path}:{ini}: ponteiro seco no meio da prosa: \"{m}\" — diga a coisa na frase")
     media = soma / n_frases if n_frases else 0.0
     por_mil = 1000.0 * remissoes / palavras if palavras else 0.0
     if por_mil > MAX_REMISSOES_POR_MIL:

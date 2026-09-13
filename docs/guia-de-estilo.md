@@ -22,6 +22,16 @@ fora; caixas contam):
 - **Frase**: média ≤ 20 palavras; nenhuma acima de 40; no máximo um par de travessões por frase.
 - **Prova**: a afirmação fica na prosa; o comando que a mediu entra uma vez, numa tabela "O que medimos" no fim do
   apêndice ou no título do painel. A regra de prova do autor não muda: frase literal só depois de `grep -c`.
+- **Ligação** (12/09/2026, AD-044): referência é consulta, mas continua sendo texto, e texto tem de ligar. Cada seção
+  abre dizendo o que está em jogo e fecha dizendo o que o leitor leva. A medição que sustenta uma ausência é **narrada
+  na frase** ("procurei nos vinte e cinco arquivos e no commit inteiro, e não há nenhum"), nunca delegada a um ponteiro
+  seco como "(E.9)" — quem lê corrido para no parêntese e não recebe nada; a tabela fica como consulta, não como
+  destino. Cortar para caber em página corta primeiro a oração que explica: quando a conta não fechar, tire um painel
+  ou peça a página, não a ligação.
+  Coesão **não tem métrica** aqui. Duas foram testadas em 12/09 — frase que abre retomando a anterior, frase que
+  repete termo da anterior — e nenhuma separa prosa ligada de prosa picada: pela segunda, a versão reprovada pelo
+  fundador pontuava melhor que a reescrita. Quem julga é o `leitor-teste`, na pergunta de leitura corrida (piso 4), e
+  o `book-reviewer` no gate B.
 - **Honestidade**: só se passar no critério da caixa (muda o que o leitor faz na segunda-feira?); senão, uma linha
   "Limite:" no fim da seção.
 Leitor-teste de apêndice responde a duas perguntas: consulta ("acho o que vim buscar?") e leitura corrida ("leio

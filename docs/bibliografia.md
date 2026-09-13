@@ -114,9 +114,13 @@
 
 **[Böckeler, 2026]** — Böckeler, B. "TDD inside the agent loop — theater or actual value?". Série *Exploring Gen AI* (martinfowler.com), 10 ago. 2026. https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html (acesso 2026-09-07) *(alta)*
 
+**[Böckeler harness, 2026]** — Böckeler, B. "Harness engineering for coding agent users". martinfowler.com, 2 abr. 2026 (substitui o memo de 17 fev. 2026). https://martinfowler.com/articles/harness-engineering.html (acesso 2026-09-13; frases conferidas por `curl` e busca exata no texto normalizado) *(alta)*
+
+**[harness-score, 2026]** — Paladini, F. *harness-score*: scanner de maturidade do harness de agentes de código (CLI, guia e plugin), licença MIT. https://github.com/paladini/harness-score · pacote npm `harness-score` 1.6.5 (acesso 2026-09-13; código lido no commit `8d46928`) *(alta)*
+
 **[Faker, 2026]** — Faker. "Usage" — guia oficial, https://fakerjs.dev/guide/usage (acesso 2026-09-07) *(alta)*
 
-**[Jest, 2026]** — Jest. "Snapshot Testing" — documentação oficial, https://jestjs.io/docs/snapshot-testing (acesso 2026-09-07) *(alta)*
+**[Jest, 2026]** — Jest. "Snapshot Testing" — documentação oficial, https://jestjs.io/docs/snapshot-testing (acesso 2026-09-07) · "Jest CLI Options", `--testNamePattern`, https://jestjs.io/docs/cli (acesso 2026-09-12; página da versão 30.5) *(alta)*
 
 **[ts-jest, 2026]** — ts-jest. "isolatedModules" — documentação oficial (29.4), https://kulshekhar.github.io/ts-jest/docs/getting-started/options/isolatedModules (acesso 2026-09-07) *(alta)*
 

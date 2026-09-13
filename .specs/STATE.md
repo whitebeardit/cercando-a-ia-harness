@@ -51,7 +51,7 @@
 - **Status**: active
 
 ### AD-007
-- **Decision**: Este repositório é também um marketplace do Claude Code: `kit` (github whitebeardit/agentic-engineering-kit, **ref pinada**; à época `kit--v0.5.0`; desde 03/09 `kit--v0.5.1`; desde 09/09 `kit--v0.5.2`, sincronizada com `book.yaml › kit.ref`) e `tlc` (git-subdir do repositório Tech Leads Club, `main` — rastreia, nunca vendorizado).
+- **Decision**: Este repositório é também um marketplace do Claude Code: `kit` (github whitebeardit/agentic-engineering-kit, **ref pinada**; à época `kit--v0.5.0`; desde 03/09 `kit--v0.5.1`; desde 09/09 `kit--v0.5.2`; desde 13/09 `kit--v0.5.3` (AD-046), sincronizada com `book.yaml › kit.ref`) e `tlc` (git-subdir do repositório Tech Leads Club, `main` — rastreia, nunca vendorizado).
 - **Reason**: o leitor instala o plugin do livro com um comando; o tlc é sempre o original.
 - **Trade-off**: dependência de repositórios externos.
 - **Scope**: `.claude-plugin/marketplace.json`
@@ -882,10 +882,164 @@ declarado no manifesto" (é `hooks/hooks.json`); `jscpd` "gratuito" sem ficha; "
 (090/091/092) — os revisores acharam. Métricas finais na prosa: remissões/mil A 3,9 · B 3,0 · C 5,2 · D 4,4 (eram
 9–13); frase média do D 22,8 → 17,1. Páginas: estimativa −3 pp; **impresso inalterado, 306 pp** (cap. 13 pp. 193–207 =
 15; A 244–250 = 7; B 251–257 = 7; C 258–266 = 9; D 267–271 = 5) — a AD-042 pedia D ≤ 3 pp e ficou em 3,8 est.; a spec
-(≤ 6) vale. `make all validate` 0, epubcheck 0/0/0. L-037 registrada. **Fica**: republicar o snapshot do harness a
-partir de commit ≥ `218acf7` (a cópia publicada pina só `ref`; o 13 §3 e o D.1 dizem "tag e commit") — ato do
-fundador antes do lançamento (WHI-63); E–H na Onda 1 com a mesma régua. Regra que fica: **apêndice é consulta; o que
+(≤ 6) vale. `make all validate` 0, epubcheck 0/0/0. L-037 registrada. **Snapshot republicado em 12/09 pelo fundador** (`git push publico publico:main`, `c340860..6ced25d`, árvore de
+`75c2774`, verificação limpa): a cópia pública pina `kit` por `ref` **e** `sha` — o 13 §3 e o D.1 batem com o artefato
+(P-47 fechado). **Fica**: E–H na Onda 1 com a mesma régua. Regra que fica: **apêndice é consulta; o que
 é argumento vai para o capítulo, e o que é escrituração da produção vai para `docs/`.**
+
+### AD-043 — Revisão externa do apêndice E na mesma passada da voz de referência; ausência se afirma no commit integral; "nada cobre X" exige grep nos hooks (12/09/2026)
+
+**Contexto.** A revisão externa do apêndice E (12/09, `capitulo94_GPT.md`, 20 achados + 9 de clareza, 7 "bloqueantes")
+chegou no dia em que a AD-042 mandou reescrever o E em voz de referência (`check-apendice.py` acusava 15 erros: 16,5
+remissões por mil, um parágrafo com seis). Contra-verificação (parecer `.specs/plans/2026-09-12-revisao-externa-gpt-apendice-e.md`):
+três contagens nossas envelheceram com o bump e a re-sanitização (L-036) — 24 → **25** arquivos em `assets/des`
+(`commitlint.config.js` entrou em 09/09 pelo cap. 12), "linha 14" do `protect-paths.sh` → linha 43 na 0.5.2 (byte a
+byte continua verdadeiro: `diff` vazio ×3), *Never* com **cinco** itens (o quinto imposto pelo CI do kit, não pelo gate
+do laboratório); a prova de ausência media `assets/des` e a prosa concluía sobre o serviço — **`git grep` no commit
+integral `da5c1e3` confirmou as cinco ausências** (`RN-`, characterization/snapshot, dependency-cruiser, `PreToolUse`:
+0 arquivos; `migration`: 8 linhas em 6 arquivos, todas comentário ou README, 0 pastas; em `.cursor/rules/` um
+submódulo de playbooks cujas duas regras por caminho são do próprio vault); `traceability` sem autoria nem escopo na
+prosa (a ficha já tinha os dois; o serviço trava 3.2.3 no lockfile — fonte privada); NODE-09 ambígua; "copie tudo"/
+"nada", "sem mudar uma linha", "documento nenhum é catraca", `npm install` como ajuste (o instalador não instala nada),
+rota de saúde como receita universal, "é a saída que quebra o consumidor". O GPT inflou severidade (nenhum bloqueante
+era afirmação falsa central) e pediu `draft`, legenda de definições no E, procedimento de permissões e manual do npm
+no E.8 — recusados (cap. 13 §5, A.2 e cap. 4 carregam isso; o apêndice é consulta).
+
+**Decisões (do fundador, 12/09 — as sete recomendadas).** (1) Uma passada só: parecer + AD-042. (2) Prova de ausência
+em duas colunas na tabela **E.9 "O que medimos"** — cópia sanitizada (25) e commit integral (`git grep`, 12/09), com os
+comandos no `design.md`; nada novo sanitizado. (3) `traceability@3.2.3`, MIT, "do autor deste livro", correlação e
+`traceparent` — não *spans*. (4) NODE-09 estreitado para "dependência que o texto manda instalar". (5) Seis verbetes no
+G (baseline, casos dourados, dependency-cruiser, `enforced-by`, placa, `PreToolUse`) em vez de legenda no E. (6) Issue
+kit **#22** (*Never*: item 4 não cita as catracas; item 5 é o CI do kit). (7) Sem `draft`. Regras que ficam:
+**ausência no serviço só se afirma medida também no commit integral, com o universo na frase** (NODE-02 v3);
+**número de linha de hook não entra na prosa** — âncora do cap. 4 (NODE-04 v3); **antes de escrever "nada cobre X",
+`git grep X` em todos os hooks e no `deny` da tag** (L-038).
+
+**Consequências (12/09).** E reescrito (1 650 palavras de prosa; 5,5 remissões por mil; média 17,1; `check-apendice` 0;
+`Makefile` cobre `book/94-*.md`); E.9 nova; caixa `svc-09` e Honestidade sem repetir contagens; fichas `[traceability,
+2025]` reconferida e `[Jest, 2026]` com a página do CLI (`--testNamePattern`, duas frases literais por `grep -c`); G +6
+verbetes; spec v3 (NODE-02/04/09/11), design v3 (comandos do commit integral, lockfile, `-t` rodado: 5/46/51), tasks
+T12. Leitor-teste (duas perguntas): consulta 4/5, leitura corrida 3/5, (a)(b)(c) ≈ 1 min cada, leveza 4, replicabilidade
+4 — cinco pedras aplicadas. **Rodada 4 PASS WITH FIXES**: um bloqueante **meu** — "nada para `--no-verify`" quando
+`guard-bash.sh:32` nega antes de executar (L-034 reincidiu pelo caminho dos apêndices B e D: o remédio virou achado; a
+issue #22 nasceu com o mesmo erro e foi corrigida — título, corpo e comentário); "seis comentários" eram 8 linhas em 6
+arquivos; "seis exemplos" eram cinco + README; tabela HTTP sem colunas; NODE-11 recalibrado (9,5 estimadas = 10
+reais). Reverificação **PASS** (todas aplicadas; resíduo no design — a célula "sem rampa" media a cópia, passou a medir o lint do commit integral: 0 `warn` em 27 linhas). E = **pp. 272–281, 10 impressas** (teto); **306 pp**; `make check` 0.
+Faltam na Onda 1: apêndices F–H.
+
+### AD-044 — Apêndice não é lista de frases: a régua de referência precisa de ligação, e coesão não tem métrica (12/09/2026)
+
+**Contexto.** Horas depois de o apêndice E fechar a rodada 4, o fundador o leu como leitor: *"uma leitura sem fluidez;
+li e não entendi o que se deseja mostrar; parece um conjunto de frases diretas sem ligação com a seguinte nem com o
+contexto"*. Medi antes de responder. Frases que abrem retomando a anterior: E 6,2 %, contra 10,8–16,3 % nos capítulos e
+26,7 % no apêndice D — o E era o texto menos amarrado do livro. A variação do tamanho da frase caiu de 11,5 para 9,0 na
+passada da AD-042, ou seja, quase toda frase passou a ter o mesmo fôlego. Três causas, todas minhas: (1) o gate novo
+mede excesso (remissão, tamanho) e **nada** que produza ligação, então otimizei para ele e cortei as orações que
+explicavam; (2) a decisão D2 da AD-042 — tirar os `grep` da prosa para uma tabela — vale para A–D, onde o comando era
+acessório, e não valia para o E, onde a medição **é** o argumento: sobraram sete "(E.9)" no meio das frases, cada um
+uma parada sem recompensa; (3) o teto de 10 pp me fez cortar explicação em vez de fato — o parágrafo que lia a tabela
+de tradução virou um aforismo de dezoito palavras, e o leitor passou a receber o slogan sem o fato. Somo um quarto: o
+`leitor-teste` tinha dado **3/5 em leitura corrida** e eu embarquei no 4/5 de consulta.
+
+**Decisões (do fundador, 12/09: "faça isso; preciso que esteja bom para o leitor").** (1) **Regra de ligação** no guia ›
+Apêndice: cada seção abre dizendo o que está em jogo e fecha dizendo o que o leitor leva; a medição que sustenta uma
+ausência é narrada na frase; parágrafo novo retoma o anterior. (2) **Ponteiro seco proibido** — `check-apendice.py`
+ganha a regra 6 e reprova "(E.9)", "(D.5)" e afins na prosa; achou dois fora do E, no A e no C, corrigidos dizendo a
+coisa na frase. (3) **Coesão não vira métrica.** Testei duas (frase que abre retomando a anterior; frase que repete
+termo de conteúdo da anterior) e nenhuma separa prosa ligada de prosa picada — pela segunda, a versão reprovada
+pontuava **melhor** que a reescrita (25,4 % contra 16,0 %). Quem julga é a pergunta de leitura corrida do
+`leitor-teste`, com piso 4, e o gate B do revisor. (4) **Teto do E vai a 11 pp**: a passada gastou uma página em
+ligações, e cortá-la de volta desfazia o conserto — medi isso no meio do caminho, quando um enxugamento derrubou a
+coesão de 11,8 % para 7,8 %. Regra que fica: **quando a conta de página não fechar, tire um painel ou peça a página,
+nunca a ligação**. (5) A caixa `.caso-real` do E sai: a síntese que ela repetia passa a fechar a E.1, onde o leitor
+precisa dela; o registro do caso continua na ficha 43 do inventário, com fonte, classe e sanitização, e o front matter
+vai a `cases: []`, como nos outros sete apêndices — o guia › Apêndice não prevê caso real.
+
+**Consequências (12/09).** E reescrito por inteiro (prosa 1 650 → 2 060 palavras; nenhum ponteiro no corpo; E.9 vira
+consulta); spec v4 com **NODE-12** (ligação, ponteiro, piso de leitura corrida) e NODE-11 em 11 pp; guia › Apêndice com
+a regra de Ligação e o registro de que coesão não se mede; `check-apendice.py` com a regra 6, rodando em A–E.
+Passada de coesão também em **A–D** (23 parágrafos, a partir de uma leitura
+independente): aberturas e fechos de seção, pontes, e ponteiros trocados pela coisa dita na frase. Caixa `.caso-real`
+do E removida, com `docs/politica-de-evidencia.md` ganhando a seção **"Apêndice: classe D sem caixa"** (fonte e classe
+na ficha, sanitização no painel e na ficha, autorização em `docs/autorizacoes/`) e a ficha 43 atualizada. Glossário com
+`isolatedModules`. **Leitor-teste v4: leitura corrida 4/5** (era 3) e as nove seções entendidas uma a uma.
+**Rodada 5 PASS WITH FIXES → PASS nos cinco apêndices.**
+
+**O preço do conserto, medido (12/09).** A passada de forma custou **quatro fatos falsos meus** numa sessão, todos na
+oração nova que liga: a razão de a rota de saúde ficar fora do contrato (inventei "quem a chama não manda corpo"; a
+fonte diz outra coisa), o motivo do time do cliente ("mecanizar nunca chegou ao topo da fila" — classe D sem
+evidência), "a 3.3.0 é o que você deve esperar" contra uma entrada pinada em `main`, e ADR como termo que "o livro
+quase não usa". Três os pegou o revisor, um eu peguei sozinho; nenhum chegou ao impresso. Antes deles, a troca de um
+ponteiro por prosa no apêndice C tinha inventado a razão de a fase 4 não ter critério e **contradito a caixa da própria
+seção** (L-039). Lição que fica: **L-040 — passada de forma é passada de conteúdo disfarçada; oração que explica um
+porquê exige a mesma conferência na fonte que um número, e sem fonte a frase fica no observável.**
+
+### AD-045 — O scanner de harness entra como instrumento de leitura, não como modelo; a formulação de Böckeler entra no Fecho (13/09/2026)
+
+**Contexto.** O fundador descobriu a skill `harness-score` (CLI 1.6.5, MIT) com o livro já escrito e pediu para ver se os
+níveis, as dimensões e os índices dela têm a ver com o livro, com foco no leitor. Medido só leitura: livro L2, kit L1,
+laboratório L2, serviço real L1. O scanner mede presença de arquivo na casa REPO — o esqueleto do cerco do apêndice A —
+e declara não medir prática de time. Diverge do livro em sete pontos (plano `.specs/plans/2026-09-13-harness-score.md`
+§ 3): a escada começa pelo contexto e a do cap. 1 pela fundação; hook registrado ≠ hook que nega; pipeline que chama
+teste ≠ check obrigatório; o *effective* soma o contexto pessoal; plugin invisível; sensor fora do ecossistema não
+conta; `--min-level` contra o loop de encolher do cap. 15 §7.
+
+**Decisões (do fundador, 13/09).** **D1 sim**: a C.0 ganha a linha de base do cerco — comando com versão fixada, o que o
+score não vê e onde conferir — e o G a ponte de vocabulário, na Onda 1, C.0 antes do G. **D2 sim**: issue pública no
+projeto do scanner sobre plugin invisível, com o texto em inglês aprovado por ele antes de publicar. **D3 sim, nesta
+edição** — contra a recomendação, que era não: a formulação de Böckeler (guias e sensores, o harness como regulador
+cibernético) entra no Fecho › "Sem os nomes", com ficha nova. **D4 não**: nenhum nível, porcentagem ou badge impresso.
+
+**Consequências (13/09).** C.0 com parágrafo, tabela de cinco linhas e fecho sobre a ordem, cada linha provada por
+mutante na 1.6.5 (hook que deixa tudo passar e pipeline que chama teste que imprime "ok" ganham o ponto; skill de
+plugin não conta; skill pessoal conta só no *effective*) — o M2 corrigiu a linha "pipeline presente", que sozinho só leva
+um dos três checks de CI (CHK-10). Fichas `[harness-score, 2026]` e `[Böckeler harness, 2026]`; H em 74 (62/11/1). G:
+ponte em `harness` e `placa` ("guia quando o guia é só texto" — no artigo, guia inclui script de bootstrap e codemod);
+`catraca` sem ponte ("guardrail" não está no artigo). Kit #23 (`.env` fora de dois `.gitignore`); `.gitignore` do livro
+corrigido. CTX-04 do laboratório (comentário antes do frontmatter das `.mdc`, também em `cursor/rules/` que a rota
+`--cursor` entrega) sem conclusão: o teste no `cursor-agent` pede login. Primeiro build: Fecho em 4 pp — a frase nova
+empurrou a frase final do livro para a p. 240.
+
+**Revisão e fechamento (13/09).** Frase do Fecho encurtada ("guias que antecipam, sensores que observam depois") → 3 pp.
+Leitor-teste da C.0 4/4 (consulta/leitura corrida), quatro emendas. Evidence-checker: as duas fichas conferem. Revisores
+independentes: **C rodada 14** PASS WITH FIXES → reverificação (M2c: jobs `test`/`lint` que só rodam `true` levam CI-02/03 —
+a linha virou "o arquivo do pipeline cita teste e lint"; campos `level`/`effective.level`; "sempre na mesma versão"; R14-6
+quebra de palavra na p. 261 corrigida); **G** PASS WITH FIXES → PASS (ponte do `placa` só para documento e comentário,
+"não impedem a ação", remissão "(Fecho)", abertura do G com a regra nova; `check-remissoes.py` passou a ler todo "(N)" do
+verbete e "(Fecho)" = 16, com dois mutantes — 93 → 97 conferidas; L-041); **Fecho rodada 2** PASS WITH FIXES → PASS (P-1
+"vocabulário **de controle** anterior aos nomes"; P-2 base da comparação na ficha). **Teste no Cursor** (depois do login do
+fundador): o carimbo antes do `---` faz a rule `.mdc` não carregar (0/2 × 2/2) — kit **#24**, que alcança o plugin do Cursor,
+o `--cursor` e os laboratórios; o CTX-04 do scanner acertou. **Pendentes do fundador**: D5 (o texto do livro sobre as rules do
+Cursor; recomendação: meia frase na caixa de paridade do cap. 13) e aprovar o texto da issue upstream. `make all validate` 0,
+todos os checadores 0; C pp. 258–267, Fecho 237–239; livro com uma página a mais (309 no PDF).
+
+### AD-046 — Corrigir em vez de avisar: segundo bump do kit antes do lançamento, só com as rules do Cursor (13/09/2026)
+
+**Contexto.** O teste no `cursor-agent` provou que as duas rules por caminho que o kit entrega ao Cursor (plugin,
+`apply.sh --cursor`, laboratórios) não carregavam em nenhuma tag publicada, de `kit--v0.2.0` a `kit--v0.5.2`: o carimbo do
+gerador ficava antes do frontmatter (kit#24). A primeira proposta foi uma decisão de texto (D5: meia frase na caixa de
+paridade do cap. 13). O fundador perguntou por que não corrigir — e a resposta era que o livro fixa a tag, e tag não se
+move; corrigir só na `main` não alcançaria o leitor.
+
+**Decisão (do fundador, 13/09: "Faça a opção A").** Tag nova do kit só com #24 e #23 e bump do livro antes do
+congelamento, revendo a regra "um bump só do kit" (plano v2 › O que não muda). As outras issues abertas passam para a
+v0.5.4. A D5 deixa de existir: com as rules carregando, o texto não precisa de ressalva.
+
+**Consequências (13/09).** Kit `kit--v0.5.3` (`bd7a200`, tag anotada, CI verde): carimbo como comentário YAML dentro do
+frontmatter; `build-cursor.py --check` reprova `.mdc` sem `---` na linha 1 e `--selftest` prova com mutante; quatro `.mdc`
+dos laboratórios corrigidas à mão; `.env` no `.gitignore`; CHANGELOG e ERRATA. Reteste no `cursor-agent` sobre os arquivos
+reais: 2 de 2 e 3 de 3 rodadas válidas, controle da v0.5.2 0 de 2. Livro: `book.yaml`, `kit_ref` ×26, catálogo com `ref` e
+`sha`, README, guia do leitor, inventário, 11 capturas (as nove que só mudavam pelo carimbo `@ sha` ou pela data
+revertidas; as duas da Onda 6 seguem revertidas); `make all validate` 0; PDF sem `kit--v0.5.2`. **Revisor por diff: PASS
+WITH FIXES, nada no texto.** O achado médio foi meu: a mensagem do commit `e6b31c8` afirma que "nenhum arquivo injetado
+muda de conteúdo", e dois mudam — `plugin.json` (só a versão, antes do trecho impresso) e `docs/cursor-paridade.md` (uma
+linha em branco movida para depois do `end`); os dois painéis saem idênticos no PDF (p. 72 comparada antes e depois). A
+prova falhou calada porque passei a lista de caminhos numa variável sem aspas e o zsh não a dividiu em palavras — o
+`git diff` recebeu um caminho só e saiu vazio (L-042); o mesmo tipo de falha já tinha escrito "na tag ``" na ERRATA do kit
+na mesma sessão, e foi pego no artefato. O commit não foi reescrito, porque a captura do catálogo carimba `e6b31c8`
+(L-010); a correção fica aqui e na linha M5f do roadmap. Também corrigidos: STATE › Branch, o "3/3" do roadmap e os corpos
+de onze issues do kit que ainda miravam a v0.5.3. Snapshot público refeito com a tag nova; o push foi autorizado pelo
+fundador na sessão.
 
 ## Handoff
 
@@ -899,7 +1053,7 @@ fundador antes do lançamento (WHI-63); E–H na Onda 1 com a mesma régua. Regr
 - **Apêndices com voz de referência (12/09, AD-042)** ✅: guia › Apêndice, gate `check-apendice.py`, o momento de
   instalar no cap. 13 §3, o endereço do harness no cap. 0 §7, D reescrito como referência, cortes em A–C; sete
   arquivos revisados (leitor-teste + revisor + reverificação PASS); 306 pp; plano em
-  `.specs/plans/2026-09-12-apendices-voz-de-referencia.md`. **Fica**: snapshot do harness com `sha` (fundador); E–H na Onda 1.
+  `.specs/plans/2026-09-12-apendices-voz-de-referencia.md`. Snapshot `6ced25d` publicado em 12/09 (`publico/main`, com `ref` e `sha`). **Fica**: E–H na Onda 1.
 - **Reprodutibilidade (05/09, AD-022)** ✅: caps. 04 e 13 com ponte e remissões; captura do `settings.json` inteira;
   `check-capturas` cobre a forma inline (14/23 blocos); `overflow-wrap` no `pre`; caps. 04 (rodada 6) e 13 (rodada 5)
   com reverificação PASS; leitor-teste do cap. 04 em 4/5. Dívida: o filtro de linhas dos nove blocos do laboratório. Push em `origin/main`
@@ -1256,6 +1410,9 @@ fundador antes do lançamento (WHI-63); E–H na Onda 1 com a mesma régua. Regr
   nada mede estrutura no build (contagem de `<ol>`/`<li>`/`<table>`/`<tr>` fonte × render) nem `\1` solto — candidatos
   para a Onda 6. C = 10,0 pp est. = **pp. 258–266, 9 impressas** (teto 12); H 9,8; **306 pp**; `check-forma` 0.
   Feature 092: spec (0.5.2; CHK-04 com régua; CHK-08 novo), design, tasks Done. Faltam na Onda 1: apêndices E–H.
+- **Onda 1 — apêndice E ✅ (12/09; parecer em `.specs/plans/2026-09-12-revisao-externa-gpt-apendice-e.md`; AD-043; commit `182d76a` em `origin/main`)**: 20 achados + 9 de clareza do GPT contra-verificados na tag 0.5.2, no npm e **no commit integral do serviço**; três contagens nossas envelhecidas (25 arquivos; linha 43; *Never* 5), prova de ausência em duas colunas (E.9 — as cinco ausências valem no repositório inteiro), `traceability@3.2.3` com autoria e escopo, NODE-09 estreitado, seis verbetes no G, kit #22; recusados `draft`, legenda no E, manual do npm. Passada da AD-042 na mesma sessão: `check-apendice` 0 (5,5/mil; média 17,1). Leitor-teste 4/3 (consulta/leitura), rodada 4 PASS WITH FIXES (um bloqueante meu: `guard-bash.sh` nega `--no-verify` — L-038) → reverificação **PASS**. E = pp. 272–281 (10 impressas); **306 pp**. Faltam na Onda 1: apêndices F–H.
+- **Coesão dos apêndices A–E ✅ (12/09, AD-044; commit `9f0c6e7` em `origin/main`)**: a leitura do fundador no E ("frases diretas sem ligação com a seguinte nem com o contexto") virou regra de **Ligação** no guia › Apêndice, regra 6 do `check-apendice.py` (ponteiro seco) e passada nos cinco arquivos. E reescrito por inteiro; A–D com 23 parágrafos de abertura, ponte e fecho; caixa `.caso-real` do E removida com a política de evidência ganhando "Apêndice: classe D sem caixa"; glossário com `isolatedModules`. **Coesão não virou métrica** — duas testadas, a reprovada pontuava melhor; julgam a leitura corrida do leitor-teste (piso 4) e o gate B. Leitor-teste 4/5 (era 3); rodada 5 PASS nos cinco. Custo medido: **quatro fatos falsos meus** na oração que liga (três achados pelo revisor, um por mim; L-039, L-040). E = pp. 272–282 (11, teto novo); **307 pp**; `make all validate` 0.
+- **harness-score × livro — análise, plano e execução (13/09; `.specs/plans/2026-09-13-harness-score.md`; AD-045: D1, D2, D4 como recomendadas, D3 = sim nesta edição; texto fechado com três revisores PASS — ver o plano § 13; pendentes do fundador: D5 e o texto da issue upstream)**: scanner determinístico (CLI 1.6.5, MIT) medido só leitura no livro (L2, 75 %), no kit (L1), no laboratório (L2) e no serviço real (L1, 12/09). Mede presença na casa REPO — o esqueleto do cerco do apêndice A —; não vê catracas 3 e 4, fail-closed, sensor que falha nem plugin; o *effective* soma contexto pessoal; a escada começa pelo contexto, a do cap. 1 pela fundação. Proposta: C.0 ganha a linha de base do cerco e a tabela do que o score não vê (CHK-10, ficha `[harness-score, 2026]`, nenhum número impresso) e o G a ponte de vocabulário nos verbetes existentes — Onda 1, C.0 antes do G (GLO-02); kit para o backlog v0.5.3 (CTX-04 do laboratório só depois do teste no `cursor-agent`, L-028; `.env` no `.gitignore`); `.gitignore` deste repositório no próximo snapshot; issues upstream e frase no Fecho são decisão do fundador.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues
@@ -1286,5 +1443,5 @@ fundador antes do lançamento (WHI-63); E–H na Onda 1 com a mesma régua. Regr
 - **CI**: verde em 03/09 (run 33754289531, 2 min) — a primeira vez em pelo menos 30 runs. Quatro dívidas do workflow
   fechadas no mesmo dia: token do kit (público, dispensa), `mkdir` de `tools/bin` e `.private`, `cd` do npm vazando
   para as linhas seguintes, e `poppler-utils` + `imagemagick` + `pillow` ausentes. A tag do kit vem do `book.yaml`.
-- **Branch**: main (livro); main (kit, tag `kit--v0.5.2`, público)
+- **Branch**: main (livro); main (kit, tag `kit--v0.5.3`, público)
 - **Roadmap**: `docs/roadmap.md` (M5 ✅ 03/09; M6/M6b dependem do fundador)

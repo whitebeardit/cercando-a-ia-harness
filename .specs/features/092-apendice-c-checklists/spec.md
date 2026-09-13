@@ -27,6 +27,11 @@ fases 1, 2, 3 e 4 nunca apareceram no livro, e são justamente as que o leitor v
 - **CHK-09** — Voz de referência (guia de estilo › Apêndice, AD-042): `tools/check-apendice.py` exit 0; preâmbulo em quatro
   itens curtos; DORA + rework e os nomes da fase 4 em tabela, não em frase; sem escrituração da produção na prosa.
 
+- **CHK-10** — Quando o apêndice indicar um scanner de harness (C.0, AD-045), ele DEVE fixar a versão no comando,
+  dizer que o scanner conta presença de arquivo e o que ele não vê, com o capítulo que confere cada lacuna; cada
+  linha dessa tabela DEVE ter sido provada rodando a CLI na versão impressa (mutante em repositório de teste), e
+  nenhum nível ou porcentagem DEVE ser impresso.
+
 ## Acceptance Criteria
 
 | ID | Critério | Como se verifica |
@@ -40,6 +45,7 @@ fases 1, 2, 3 e 4 nunca apareceram no livro, e são justamente as que o leitor v
 | CHK-07 | gates verdes, ≤ 12 pp | `make check`, `make stats` |
 | CHK-08 | chaves nas afirmações de produto, dentro da fonte | `check-citations`; revisor |
 | CHK-09 | voz de referência | `python3 tools/check-apendice.py book/92-checklists.md` exit 0; leitura |
+| CHK-10 | scanner com versão fixada, presença × efeito, lacunas com capítulo, sem número impresso | `.specs/plans/2026-09-13-harness-score/mutantes-harness-score.md`; `grep` da versão no comando; leitura |
 
 ## User Stories
 
@@ -80,3 +86,4 @@ arquivo que está no meu repositório.
 | CHK-07 | gates e tamanho | `make check`, `make all validate`, `make stats` |
 | CHK-08 | chaves e limite da fonte | §§ C.0, C.1, C.3, C.4 |
 | CHK-09 | voz de referência | preâmbulo; tabelas de C.0 e C.4; `check-apendice` |
+| CHK-10 | scanner de harness | § C.0, parágrafo e tabela depois da linha de base |

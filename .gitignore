@@ -10,3 +10,6 @@ tools/bin/lib/
 tools/puppeteer.json
 __pycache__/
 *.pyc
+.env
+.env.*
+!.env.example

@@ -8,6 +8,7 @@ deste livro" (dois têm verbete). Nenhum gate via isso, porque cada um lia um ar
 
 Três formas, com exigências diferentes — a diferença é o que a forma AFIRMA:
   **termo** — … (N)        verbete de prosa: o capítulo N usa esse termo. Exige o termo em `book/N-*.md`.
+                           Vale para todo "(N)" do verbete, e "(Fecho)" conta como o capítulo 16.
   | `arq` | … | N |         linha de tabela cuja última coluna é SÓ o número do capítulo (apêndice A).
                            Exige o termo aparecer no capítulo N — é a forma mais direta das três.
   | `termo` | … | … (N) |  linha de tabela cuja última coluna é o MECANISMO: o número diz onde o
@@ -100,9 +101,16 @@ def remissoes(texto):
             if not m:
                 continue
             termo = re.sub(r"\s*\(.*?\)", "", m.group(1) + m.group(2).split("(")[0])
-            for grupo in re.findall(r"\((\d{1,2}(?:,\s*\d{1,2})*)\)\s*$", m.group(3).rstrip(".")):
+            # Todo "(N)" do verbete, não só o do fim: quando uma entrada ganhou uma segunda remissão
+            # no meio ("… a Parte II inteira é a passagem de uma para a outra (4); … (Fecho)."), a
+            # primeira saiu do gate em silêncio — 82 conferidas viraram 81 (13/09/2026, AD-045).
+            # "(Fecho)" é o capítulo 16: o sumário não numera o Fecho, e o leitor não acharia "(16)".
+            corpo = m.group(3)
+            for grupo in re.findall(r"\((\d{1,2}(?:\s*,\s*\d{1,2})*)\)", corpo):
                 for c in re.findall(r"\d{1,2}", grupo):
                     fora.append((termo, int(c), i0, False, []))
+            for _ in re.findall(r"\(Fecho\)", corpo):
+                fora.append((termo, 16, i0, False, []))
     return fora
 
 

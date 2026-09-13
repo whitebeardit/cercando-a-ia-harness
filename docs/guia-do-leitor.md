@@ -2,10 +2,10 @@
 
 Este guia acompanha o livro capítulo a capítulo. Para cada um: **o conceito** em poucas frases (o mecanismo, não o
 argumento nem os casos — isso é o livro); **onde vive** neste repositório e no kit (`whitebeardit/agentic-engineering-kit`,
-tag `kit--v0.5.2`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
+tag `kit--v0.5.3`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
 capítulo pede; e **o que ler** no livro para o porquê.
 
-Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.5.2:<caminho>`, depois do clone do
+Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.5.3:<caminho>`, depois do clone do
 passo 2 de "Antes de começar");
 `aqui:` é um caminho neste repositório; `captura:` é um arquivo de `assets/saidas/` que o livro imprime — gerado por
 comando, nunca digitado. A spec de cada capítulo, em EARS, está em `.specs/features/NNN-*/spec.md` e é o exemplo mais
@@ -28,7 +28,7 @@ A lista de artefatos por capítulo é gerada no repositório de construção com
    e `claude plugin install kit@cercando-a-ia`. O kit tem um catálogo próprio (`whitebeard-kit`) com os mesmos nomes
    de plugin; os dois valem e o `@` diz de qual você instala — este fixa a versão do livro, o do kit acompanha a mais
    nova.
-2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.5.2
+2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.5.3
    https://github.com/whitebeardit/agentic-engineering-kit ../kit` e `bash ../kit/apply.sh .` (com `--node-ts` ou
    `--dotnet` para o perfil da sua stack). Nada é sobrescrito; a segunda execução só diz `= mantido`.
 3. **Use este repositório como gabarito**: cada mecanismo do livro tem aqui uma instância real, com o conteúdo do

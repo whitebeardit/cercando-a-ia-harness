@@ -236,6 +236,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: docs/guia-de-estilo.md (sem seção Apêndice até 12/09) + specs 090-095 (caixa .honesto obrigatória) + AD-042 (book/9*.md,docs/guia-de-estilo.md)
 - last seen: 2026-09-12T14:45:14Z
 
+### L-038 - Afirmar 'nada cobre X' (ausência de catraca) sem grep de X em TODOS os hooks e no deny da tag gera fato falso no remédio de um achado — antes de escrever 'nada cobre', rodar git grep -n X <tag> -- hooks/ templates/ e citar a linha; a catraca pode estar no hook que o parágrafo não menciona (guard-bash negava --no-verify enquanto o texto dizia que nada negava).
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book/*.md,.specs/plans/*revisao-externa*` · harmful: 0
+- features: 094-perfil-node-ts
+- evidence: book/94-perfil-node-ts.md:136 (rodada 4, 12/09/2026) + hooks/guard-bash.sh:31-32 na kit--v0.5.2 (book/*.md,.specs/plans/*revisao-externa*)
+- last seen: 2026-09-12T20:17:59Z
+
+### L-039 - Trocar um ponteiro de seção por prosa exige ler a seção apontada: ao substituir '(C.4)' inventei a razão da ausência ('mede-se em uso') e contradisse a caixa da própria seção, que diz que a falta é erro nosso — remédio de forma vira defeito de conteúdo quando não se abre o alvo do ponteiro.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `book/*.md` · harmful: 0
+- features: 092-apendice-c-checklists
+- evidence: book/92-checklists.md:24 (AD-044, 12/09/2026) (book/*.md)
+- last seen: 2026-09-12T21:05:38Z
+
+### L-040 - Passada de forma (coesão, ponte, fecho) é passada de conteúdo disfarçada: ao escrever a oração que liga, inventei quatro fatos numa sessão — razão de uma ordem de middleware, motivo do time do cliente, expectativa de versão pinada em branch e raridade de um termo. Toda oração nova que explique um POR QUÊ exige a mesma conferência na fonte que um número; se a fonte não diz o motivo, a frase fica no observável.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `book/*.md` · harmful: 0
+- features: 094-perfil-node-ts
+- evidence: book/94-perfil-node-ts.md:38,79 · book/93-plugin.md:82 · book/92-checklists.md:94 (rodada 5, AD-044) (book/*.md)
+- last seen: 2026-09-12T21:29:21Z
+
+### L-041 - Remédio de revisão que muda a forma de uma entrada (parêntese para o meio, célula mais longa, remissão nova) pode tirá-la do gate em silêncio: compare a contagem de itens conferidos antes e depois (82 → 81 aqui) e cubra a forma nova com mutante antes de fechar.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools/check-remissoes.py` · harmful: 0
+- features: 096-apendice-g-glossario
+- evidence: tools/check-remissoes.py (ramo de verbete de prosa); .specs/features/096-apendice-g-glossario/validation.md › Reverificação 13/09 (tools/check-remissoes.py)
+- last seen: 2026-09-13T14:03:37Z
+
+### L-042 - No zsh, $VAR sem aspas não se divide em palavras (e 'for t in $(cmd)' pode não iterar): uma lista de caminhos ou tags passada assim sai vazia e parece verde — faça a checagem em Python com lista e prove-a com um caso que precisa aparecer antes de afirmar 'nenhum'.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: .specs/plans/2026-09-13-harness-score/revisao-bump-v0.5.3.md (achado 1); commit e6b31c8 (tools)
+- last seen: 2026-09-13T15:19:07Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

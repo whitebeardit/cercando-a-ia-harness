@@ -1,4 +1,4 @@
-$ npm run generate:check && head -12 docs/generated/endpoints.md   # kit @ kit--v0.5.2
+$ npm run generate:check && head -12 docs/generated/endpoints.md   # kit @ kit--v0.5.3
 gerar-docs --check: docs/generated/ em dia
 <!-- gerado por tools/gerar-docs.cjs a partir de src/contracts/service.yaml (OpenAPI) — não edite à mão; rode `npm run generate` -->
 
