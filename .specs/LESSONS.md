@@ -266,6 +266,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/plans/2026-09-13-harness-score/revisao-bump-v0.5.3.md (achado 1); commit e6b31c8 (tools)
 - last seen: 2026-09-13T15:19:07Z
 
+### L-043 - Gate que só casa chave começando por maiúscula deixou onze citações com chave minúscula ([tlc-spec-driven, 2026], [ts-jest, 2026]…) sem conferência por semanas: quando uma ficha nova entra, confira que o total de citações do gate sobe na mesma quantidade — contagem que não sobe é forma que o gate não lê.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools/check-citations.py` · harmful: 0
+- features: 095-apendice-f-perfil-dotnet
+- evidence: tools/check-citations.py (regex CIT e PARTIDA com [A-Z]); revisão do apêndice F, 13/09 (tools/check-citations.py)
+- last seen: 2026-09-13T19:32:27Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

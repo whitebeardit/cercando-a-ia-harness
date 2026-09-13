@@ -5,11 +5,14 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 refs = (ROOT / "docs/referencias.md").read_text(encoding="utf-8")
 known = set(re.findall(r"`\[([^\]`]+)\]`", refs))
-CIT = re.compile(r"(?<!\]\()\[([A-Z][^\[\]\n]*?,\s*\d{4}[a-z]?(?:;\s*[A-Z][^\[\]\n]*?,\s*\d{4}[a-z]?)*)\](?!\()")
+# A chave pode começar por minúscula: `[tlc-spec-driven, 2026]`, `[ts-jest, 2026]`, `[dotnet test, 2026]`. Até 13/09/2026
+# a regex exigia maiúscula, e onze citações do livro nunca foram conferidas contra a tabela — o gate dizia 0 erro
+# sobre o que não lia (achado na revisão do apêndice F, quando a contagem não subiu com as fichas novas).
+CIT = re.compile(r"(?<!\]\()\[([A-Za-z][^\[\]\n]*?,\s*\d{4}[a-z]?(?:;\s*[A-Za-z][^\[\]\n]*?,\s*\d{4}[a-z]?)*)\](?!\()")
 errors, total = [], 0
 # Citação partida entre linhas passa despercebida aqui e reprova só depois do inject, com mensagem confusa:
 # `[W3C Trace Context,\n2021]`. Aconteceu em 09/09/2026, quando um reenrolamento de parágrafo quebrou a linha.
-PARTIDA = re.compile(r"\[[A-Z][^\[\]]{0,80}?\n[^\[\]]{0,80}?\d{4}[a-z]?\]")
+PARTIDA = re.compile(r"\[[A-Za-z][^\[\]]{0,80}?\n[^\[\]]{0,80}?\d{4}[a-z]?\]")
 for md in sorted((ROOT / "book").glob("*.md")):
     for m in PARTIDA.finditer(md.read_text(encoding="utf-8")):
         ln = md.read_text(encoding="utf-8")[:m.start()].count("\n") + 1

@@ -32,6 +32,12 @@ exemplo e não serve para mim.
 - **DOT-06** — O apêndice DEVE declarar que o `orders-sample` é exemplo sintético e que não há operação real em
   .NET por trás.
 - **DOT-07** — Zero nome de cliente, pessoa, host ou cifra; `make check` exit 0; ≤ 10 pp.
+- **DOT-08** — Voz de referência (guia de estilo › Apêndice, AD-042 e AD-044): `tools/check-apendice.py` exit 0; cada seção
+  abre com o que está em jogo e fecha com o que o leitor leva; leitor-teste com consulta e leitura corrida, piso 4.
+- **DOT-09** — Comportamento de ferramenta afirmado na prosa (precedência de propriedades do MSBuild, `dotnet format`,
+  `dotnet test`) DEVE ter chave `[Fonte, ano]` e não prometer mais que a fonte.
+- **DOT-10** — Mecanismo do exemplo DEVE ser descrito pelo efeito medido na ref pinada, não pela intenção declarada no
+  exemplo (a rampa: o conjunto de análises que o build de fato carrega em cada projeto).
 
 ## Acceptance Criteria
 
@@ -44,6 +50,9 @@ exemplo e não serve para mim.
 | DOT-05 | a divergência 5 × 7 está explicada | contar as linhas da tabela injetada |
 | DOT-06 | o limite está escrito — em caixa `.honesto` só se passar no critério do guia (AD-042) | leitura |
 | DOT-07 | gates verdes, ≤ 10 pp | `make check`, `make stats` |
+| DOT-08 | voz de referência e ligação | `python3 tools/check-apendice.py book/95-perfil-dotnet.md` exit 0; leitor-teste |
+| DOT-09 | chave nas afirmações de ferramenta | `check-citations`; revisor |
+| DOT-10 | efeito medido, não intenção | `dotnet build -v:diag` do exemplo na ref pinada (registro no parecer de 13/09) |
 
 ## Out of Scope
 
@@ -54,7 +63,9 @@ exemplo e não serve para mim.
 ## Assumptions & Open Questions
 
 - **Assumido**: o `orders-sample` continua na ref pinada com as mesmas 58 entradas; se mudar, os cinco painéis
-  precisam ser reconferidos.
+  precisam ser reconferidos. Conferido na `kit--v0.5.3` em 13/09/2026: 58 arquivos, painéis iguais desde a 0.5.1, 14
+  testes aprovados com o SDK 10.0.103. As passagens da F.4 (rampa) e da F.5 (permissões e pacotes) mudam no bump da
+  v0.5.4 (kit#25–#27, decisão D-F1 = A).
 
 Open questions:
 
@@ -72,3 +83,6 @@ Open questions:
 | DOT-05 | cinco × sete | fim da § F.1 |
 | DOT-06 | limite declarado | caixa `.honesto` |
 | DOT-07 | gates | `make check`, `make stats` |
+| DOT-08 | voz de referência | todo o apêndice; `check-apendice` |
+| DOT-09 | chaves de ferramenta | §§ F.4, F.6 |
+| DOT-10 | rampa medida | § F.4 |

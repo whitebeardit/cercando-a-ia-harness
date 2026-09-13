@@ -118,6 +118,12 @@
 
 **[harness-score, 2026]** — Paladini, F. *harness-score*: scanner de maturidade do harness de agentes de código (CLI, guia e plugin), licença MIT. https://github.com/paladini/harness-score · pacote npm `harness-score` 1.6.5 (acesso 2026-09-13; código lido no commit `8d46928`) *(alta)*
 
+**[MSBuild props, 2026]** — Microsoft. "MSBuild properties for Microsoft.NET.Sdk - .NET *(alta)*
+
+**[dotnet format, 2026]** — Microsoft. "dotnet format command - .NET CLI *(alta)*
+
+**[dotnet test, 2026]** — Microsoft. "dotnet test command with VSTest - .NET CLI *(alta)*
+
 **[Faker, 2026]** — Faker. "Usage" — guia oficial, https://fakerjs.dev/guide/usage (acesso 2026-09-07) *(alta)*
 
 **[Jest, 2026]** — Jest. "Snapshot Testing" — documentação oficial, https://jestjs.io/docs/snapshot-testing (acesso 2026-09-07) · "Jest CLI Options", `--testNamePattern`, https://jestjs.io/docs/cli (acesso 2026-09-12; página da versão 30.5) *(alta)*

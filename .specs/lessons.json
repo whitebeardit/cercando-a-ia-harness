@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 43,
+  "next_id": 44,
   "lessons": [
     {
       "id": "L-001",
@@ -760,6 +760,24 @@
       ],
       "created": "2026-09-13T15:19:07Z",
       "last_seen": "2026-09-13T15:19:07Z"
+    },
+    {
+      "id": "L-043",
+      "key": "surviving_mutant::gate que so casa chave comecando por maiuscula deixou onze citacoes com chave minuscula tlc spec driven 2026 ts jest 2026 sem conferencia por semanas quando uma ficha nova entra confira que o total de citacoes do gate sobe na mesma quantidade contagem que nao sobe e forma que o gate nao le",
+      "text": "Gate que só casa chave começando por maiúscula deixou onze citações com chave minúscula ([tlc-spec-driven, 2026], [ts-jest, 2026]…) sem conferência por semanas: quando uma ficha nova entra, confira que o total de citações do gate sobe na mesma quantidade — contagem que não sobe é forma que o gate não lê.",
+      "signal": "surviving_mutant",
+      "scope": "tools/check-citations.py",
+      "status": "candidate",
+      "features": [
+        "095-apendice-f-perfil-dotnet"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/check-citations.py (regex CIT e PARTIDA com [A-Z]); revisão do apêndice F, 13/09 (tools/check-citations.py)"
+      ],
+      "created": "2026-09-13T19:32:27Z",
+      "last_seen": "2026-09-13T19:32:27Z"
     }
   ]
 }
