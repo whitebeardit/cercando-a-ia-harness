@@ -1586,8 +1586,9 @@ mostrou que o revisor estava certo (L-056).
   (`6138e2b`); rodadas em 004, 012, 013, 015 e 090–095; L-052, L-053. `make all validate` 0, **315 pp**, todos no teto.
 - **Kit v0.5.7 e v0.5.8 ✅ e livro em `kit--v0.5.8` (14/09; AD-052)**: #13, #14, #28, #29, #30 fechadas; revisão e
   reverificação independentes do bump com correções aplicadas (`5fcf15a`); 316 pp; kit #31 aberta (não afeta o livro).
-  **Próximo**: verificação e publicação do snapshot público (autorizadas pela sequência da AD-052); depois, Onda 6 (inclui
-  renomear a faixa "ordem padrão" da figura `ordem-entre-servicos` para "para acrescentar").
+  **Snapshot público publicado** (`664288d..c755132`, árvore de `ad7fea1`, verificação LIMPO; catálogo em `kit--v0.5.8` +
+  sha). **Próximo**: Onda 6 (inclui renomear a faixa "ordem padrão" da figura `ordem-entre-servicos` para "para
+  acrescentar") e o kit #31.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues
