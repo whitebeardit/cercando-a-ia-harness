@@ -1091,6 +1091,30 @@ Fora do escopo, para a Onda 6: emoji colorido na p. 148; capturas públicas de a
 
 **Data.** 2026-09-13. **Status.** active.
 
+### AD-049 — Apêndice G e Fecho: a régua do glossário vira gate, e a régua de classificação do Fecho se aplica linha a linha (13/09/2026)
+
+**Contexto.** Os pareceres do GPT sobre o G (lido em `c7f0c0b`, 09/09) e o cap. 16 (lido em `c7f0c0b`, 10/09) foram
+contra-verificados na árvore de 13/09. No G, seis verbetes ensinavam o contrário do livro ou da fonte (`pinado`, `plugin`,
+`OpenAPI`, `OpenTelemetry`, `/context`, `sub-agente`), a estatística da G.2 tinha envelhecido, e a contagem da régua do G.1
+era refeita à mão e já errara em quatro registros. No Fecho, a tabela chamava de *direta* uma linha que o próprio cap. 1
+diz medir "andaime, não repositório", a abertura falava pela indústria contra a fonte citada, e *loop engineering* aparecia
+como tendência sem fonte e ausência sem busca declarada.
+
+**Decisões (do fundador, 13/09: "Siga").** D-G1: a régua do G.1 vira gate (`tools/check-glossario.py` no `make check`).
+D-16-1: a linha vira "O andaime decide", *direta*, "em benchmark". D-16-2: *loop engineering* sem afirmar circulação, com a
+busca declarada. Na rodada do revisor, a régua das classes aplicada linha a linha pôs também a tarefa atômica (Kwa,
+experimento com agentes) em *indireta* — mudança além da D-16-1, aplicada pela orientação do fundador de seguir as
+recomendações em prol do leitor; reversível numa palavra.
+
+**Consequências (13/09).** G: abertura com a régua como condição necessária e o filtro de escopo; verbetes corrigidos
+contra os capítulos citados (inclusive `catraca`, que dava o pre-commit como catraca, contra o cap. 4); verbete novo `CI`
+(leitor-teste); G.2 sem a estatística e com o fecho como critério de marcação; `check-glossario.py` conta por parágrafo e
+não conta chave de citação (mutantes M1–M4); G no `check-apendice`; 56 verbetes, 23 linhas, 9 pp. Fecho: régua das
+classes antes da tabela, contagem 1/6/2/1, Hashimoto só para nome e data, loop como reavaliação, Honestidade com a
+remissão ao cap. 1, 3 pp. Leitor-teste do G (4/5, 4/5); `book-reviewer` PASS WITH FIXES nos dois, com reverificação PASS WITH FIXES e as correções conferidas (N1–N5). L-048 (régua linha a linha; medir a folga antes de cortar) e L-049 (gate de contagem conta o universo).
+
+**Data.** 2026-09-13. **Status.** active.
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1464,15 +1488,20 @@ Fora do escopo, para a Onda 6: emoji colorido na p. 148; capturas públicas de a
 - **Coesão dos apêndices A–E ✅ (12/09, AD-044; commit `9f0c6e7` em `origin/main`)**: a leitura do fundador no E ("frases diretas sem ligação com a seguinte nem com o contexto") virou regra de **Ligação** no guia › Apêndice, regra 6 do `check-apendice.py` (ponteiro seco) e passada nos cinco arquivos. E reescrito por inteiro; A–D com 23 parágrafos de abertura, ponte e fecho; caixa `.caso-real` do E removida com a política de evidência ganhando "Apêndice: classe D sem caixa"; glossário com `isolatedModules`. **Coesão não virou métrica** — duas testadas, a reprovada pontuava melhor; julgam a leitura corrida do leitor-teste (piso 4) e o gate B. Leitor-teste 4/5 (era 3); rodada 5 PASS nos cinco. Custo medido: **quatro fatos falsos meus** na oração que liga (três achados pelo revisor, um por mim; L-039, L-040). E = pp. 272–282 (11, teto novo); **307 pp**; `make all validate` 0.
 - **harness-score × livro — análise, plano e execução (13/09; `.specs/plans/2026-09-13-harness-score.md`; AD-045: D1, D2, D4 como recomendadas, D3 = sim nesta edição; texto fechado com três revisores PASS — ver o plano § 13; D5 resolvida pela AD-046; issue upstream publicada em 13/09, paladini/harness-score#69)**: scanner determinístico (CLI 1.6.5, MIT) medido só leitura no livro (L2, 75 %), no kit (L1), no laboratório (L2) e no serviço real (L1, 12/09). Mede presença na casa REPO — o esqueleto do cerco do apêndice A —; não vê catracas 3 e 4, fail-closed, sensor que falha nem plugin; o *effective* soma contexto pessoal; a escada começa pelo contexto, a do cap. 1 pela fundação. Proposta: C.0 ganha a linha de base do cerco e a tabela do que o score não vê (CHK-10, ficha `[harness-score, 2026]`, nenhum número impresso) e o G a ponte de vocabulário nos verbetes existentes — Onda 1, C.0 antes do G (GLO-02); kit para o backlog v0.5.3 (CTX-04 do laboratório só depois do teste no `cursor-agent`, L-028; `.env` no `.gitignore`); `.gitignore` deste repositório no próximo snapshot; issues upstream e frase no Fecho são decisão do fundador.
 - **Onda 1 — apêndice F ✅ texto fechado (13/09; AD-047; rodada 7 PASS WITH FIXES → reverificação; D-F1 = A: F.4 e F.5 mudam no bump da v0.5.4); kit#25–#29 (#25–#27 na v0.5.4) (13/09; `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-f.md`)**: parecer do GPT de 12/09 contra-verificado na tag `kit--v0.5.3` e com o SDK .NET 10.0.103. O bloqueante procede e alcança o leitor: `AnalysisLevel=latest-Recommended` no `Directory.Build.props` (exemplo e o que o `--dotnet` copia) anula o `AnalysisMode=Minimum` do legado — medido, o legado carrega o globalconfig Recommended; conserto `AnalysisLevel=latest` testado. Defeito nosso que o GPT não viu: "gerador ausente" (F.4) envelheceu com a v0.5.2. Pareceres de G e H (13/09, 11:15) são anteriores às mudanças de AD-045/AD-046 — contra-verificar contra o texto atual; os do cap. 16 e do 80 (10/09) aguardam decisão.
-- **Onda 1 — apêndice G: parecer pronto, aguarda "siga" e D-G1 (13/09; `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-g.md`)**: o GPT leu o G de `c7f0c0b` (09/09), antes de sete verbetes, das pontes e da regra de abertura. Procedem seis definições contrárias ao livro ou à fonte (`pinado`, `plugin`, `OpenAPI`, `OpenTelemetry`/`traceparent`, `/context`, `sub-agente`) e uma dúzia de absolutos; a estatística do G.2 envelheceu (19, não 8). Refutado: `traceparent` com uma ocorrência (são três). D-G1: contador de glossário como gate. Hoje 55/23; `check-apendice` 5 erros.
+- **Onda 1 — apêndice G ✅ texto fechado (13/09; AD-049; D-G1)**: `tools/check-glossario.py` no `make check` (conta por
+  parágrafo, sem chave de citação; mutantes M1–M4); verbetes corrigidos contra os capítulos citados; verbete `CI`; 56
+  verbetes, 23 linhas, 9 pp (292–300); leitor-teste 4/5; `book-reviewer` PASS WITH FIXES e reverificação conferida.
+  Próxima passada: candidatos `sprint`, `Discuss`, `SNS`; a C.4 ainda diz "falhar o build" para ArchUnitNET; registrar o
+  modo fork na ficha `[Claude Code docs, 2026]`.
 - **Onda 1 — apêndice H ✅ texto fechado (13/09; AD-048; rodada 10 PASS WITH FIXES, correções conferidas)**: lista impressa só com as 72 citadas,
   confiança composta inteira, `tools/citacoes.py` com leitura de célula com escape (18 mutantes), H.4 em tabela de
   licenças com reconhecimento pelo título do painel; 13 pp (301–313). Canal do pedido de autorização (contato do site `whitebeard.dev`) confirmado pelo fundador em 13/09; snapshot republicado. Onda 6: viúva de 4 linhas na última página do H; emoji
   colorido na p. 148. Lições L-044, L-045, L-046.
-- **Onda 1 — caps. 16 e 80: pareceres prontos, aguardam "siga" (13/09)**: cap. 16 em
-  `.specs/plans/2026-09-13-revisao-externa-gpt-cap-16.md` (D-16-1 linha "O repositório decide"; D-16-2 *loop
-  engineering*); cap. 80 em `…-cap-80.md` (13/09, "siga": D-80-1 = CTO; D-80-2 = sem o "Hoje," da epígrafe; D-80-3 como recomendado; endereço da tese dado pelo fundador — em aplicação). A cópia do GPT do cap. 80 não entra no repositório (nome do
-  ex-empregador); registro por caminho e hash.
+- **Onda 1 — cap. 80 ✅ fechado (13/09, `0db5a5f`)**: caixa de proveniência, CTO, epígrafe sem "Hoje,", ficha `[Rehem, 2016]`.
+- **Onda 1 — cap. 16 ✅ fechado (13/09; AD-049; D-16-1, D-16-2)**: "O andaime decide" *direta*, Kwa *indireta* pela régua
+  (1/6/2/1; mudança além da D-16-1, reversível numa palavra), *loop engineering* com a busca declarada, Honestidade com a
+  remissão ao cap. 1; 3 pp (237–239); `book-reviewer` PASS WITH FIXES e reverificação conferida. Próxima passada: a
+  régua de *analogia* sem objeto na linha do contrato (N2); espaço inseparável antes de "%" no livro todo (Onda 6).
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

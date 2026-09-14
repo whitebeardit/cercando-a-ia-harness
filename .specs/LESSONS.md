@@ -290,6 +290,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: book/97-fontes.md (H.3, famílias tipográficas; H.5, cabeçalho do gerador na p. 306); validation.md › Rodada 9 book-reviewer (book)
 - last seen: 2026-09-13T21:34:21Z
 
+### L-047 - Caixa de classe D com aprovado= prova fidelidade ao relato, não verificação: diga na caixa o que tem fonte pública e o que é só memória registrada; e, ao inserir uma frase datada no meio de um parágrafo, releia a frase seguinte — 'desde então' e outros anafóricos mudam de antecedente em silêncio.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/*.md` · harmful: 0
+- features: 080-sobre-o-autor
+- evidence: book/80-sobre-o-autor.md:27-28 ("desde então"); caixa bio-trajetoria; validation.md › Rodada 6 (book/*.md)
+- last seen: 2026-09-14T00:44:54Z
+
+### L-048 - Régua de classificação escrita no texto se aplica linha a linha antes de fechar (a de 'analogia' deixava Kwa, experimento com agentes, fora da própria régua); e antes de cortar para caber em página, meça a folga de cada página: o corte tirou uma remissão exigida pela spec numa página com 14 linhas livres.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book/*.md` · harmful: 0
+- features: 016-o-que-fica-quando-os-nomes-passarem
+- evidence: book/16-o-que-fica-quando-os-nomes-passarem.md (régua da coluna Relação; linha de Kwa; Honestidade); validation.md › Rodada nova — book-reviewer (book/*.md)
+- last seen: 2026-09-14T01:12:21Z
+
+### L-049 - Gate de contagem precisa contar o universo inteiro, não só o que casa com a regex: lendo linha a linha, um verbete com o travessão na linha de baixo sumia com 0 erro (M3); e o que não sai impresso (chave de citação, atributo de caixa) não pode contar como prosa (M4).
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 096-apendice-g-glossario
+- evidence: tools/check-glossario.py (leitura por linha; prosa com chaves de citação); validation.md › Rodada nova — book-reviewer (M3, M4) (tools)
+- last seen: 2026-09-14T01:15:51Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

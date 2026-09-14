@@ -2,10 +2,15 @@
 
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Medium · Fecha o livro (numeração antes dos apêndices)
 
+> Emenda de 13/09/2026 (revisão externa do GPT contra-verificada; parecer em
+> `.specs/plans/2026-09-13-revisao-externa-gpt-cap-80.md`; decisões D-80-1 = CTO, D-80-2 = epígrafe sem o "Hoje,",
+> D-80-3 = caixa de proveniência): estar na entrevista prova fidelidade ao relato, não verificação. A caixa passa a
+> separar o que tem fonte pública do que é só relato autorizado.
+
 ## Problem Statement
 
 O leitor que chegou até aqui sabe o que o livro defende, mas não sabe de onde vem a autoridade do texto. O capítulo
-responde isso com fatos verificáveis e sem inflar: a trajetória do engenheiro, por que a empresa existe, de onde vem o
+responde isso com fatos de proveniência declarada e sem inflar: a trajetória do engenheiro, por que a empresa existe, de onde vem o
 nome, o lugar da IA nessa história — e a camada humana que o autor autorizou. É o único capítulo, com a abertura,
 escrito em primeira pessoa do singular; e é o lugar onde a bio pode citar o que a abertura é proibida de citar.
 
@@ -13,7 +18,7 @@ escrito em primeira pessoa do singular; e é o lugar onde a bio pode citar o que
 
 - [ ] O leitor diz, em uma frase, de onde vem a experiência que sustenta o livro.
 - [ ] O leitor entende o que a Whitebeard faz e por que ela existe, nas palavras aprovadas do fundador.
-- [ ] Nenhum fato entra sem estar na entrevista; nada que a P7 proíbe aparece.
+- [ ] Nenhum fato entra sem estar na entrevista (relato autorizado), e a caixa diz quais têm também fonte pública (corroborados); nada que a P7 proíbe aparece; nenhum dêitico que envelhece ("hoje").
 
 ## Out of Scope
 
@@ -50,13 +55,13 @@ escrito em primeira pessoa do singular; e é o lugar onde a bio pode citar o que
 **User Story**: As a leitor que terminou o livro, I want saber quem escreveu e o que essa pessoa realmente fez so that eu calibre quanto peso dar ao método — sem depender de currículo inflado nem de nomes que o livro não pode citar.
 
 **Acceptance Criteria** (each line is one EARS pattern):
-1. The chapter SHALL abrir com a frase do autor (P8) como epígrafe e apresentar a trajetória — 1997, a integração de serviços públicos em Aracaju em 2001 (sem nomear o projeto: decisão do autor, 06/09/2026), NFC-e com a liderança dividida e as 17 UFs, a fintech sem nome, o doutorado — em prosa de primeira pessoa  <!-- ubiquitous -->
+1. The chapter SHALL abrir com a frase do autor (P8) como epígrafe, sem o "Hoje," (D-80-2, 13/09/2026) e apresentar a trajetória — 1997, a integração de serviços públicos em Aracaju em 2001 (sem nomear o projeto: decisão do autor, 06/09/2026), NFC-e com a liderança dividida e as 17 UFs, a fintech sem nome, o doutorado — em prosa de primeira pessoa  <!-- ubiquitous -->
 2. The chapter SHALL explicar por que a Whitebeard existe usando o padrão relatado na entrevista (consultoria que entrega relatório e não resultado; ele acabando por assumir a execução em governo, startup e big tech) e a definição aprovada da empresa  <!-- ubiquitous -->
 3. The chapter SHALL contar a origem do nome com o fecho aprovado ("Experiência suficiente para respeitar os fundamentos. Curiosidade suficiente para continuar redefinindo conceitos.") e ligar ao slogan  <!-- ubiquitous -->
 4. WHEN o capítulo trata de IA THEN the chapter SHALL registrar que o método precede o livro como prática, que este livro é a primeira formalização reprodutível dela, e que ele é vivo — não dogma  <!-- event-driven -->
 5. IF um número da trajetória aparece THEN the chapter SHALL registrá-lo **também** na caixa `bio-trajetoria` com `aprovado=2026-08-30` (a prosa pode repetir o número, como no cap. 00), correspondendo à linha do cap. 80 em `docs/autorizacoes/numeros.md`  <!-- unwanted-behavior -->
 6. The chapter SHALL trazer a linha pessoal aprovada (Tororó em tempo passado; capoeira e surfe; monociclo e tênis; pai) sem afirmar onde o autor mora hoje  <!-- ubiquitous -->
-7. The chapter SHALL declarar, **na caixa de caso real**, a proveniência e os limites da bio: fonte = relato do próprio autor (classe D), o que um leitor não consegue verificar por fora e o empregador não nomeado por decisão do autor. **Sem caixa Honestidade** — decisão do fundador em 31/08 ("não faz sentido algum neste capítulo"): numa bio, declarar que o relato é do autor é redundante, e o `leitor-teste` já havia registrado o mesmo efeito (A-14: "na segunda soou defensivo, não honesto")  <!-- ubiquitous -->
+7. The chapter SHALL declarar, **na caixa de caso real**, a proveniência e os limites da bio: fonte = relato do próprio autor (classe D), o que um leitor não consegue verificar por fora e o empregador não nomeado por decisão do autor. **Sem caixa Honestidade** — decisão do fundador em 31/08 ("não faz sentido algum neste capítulo"): numa bio, declarar que o relato é do autor é redundante, e o `leitor-teste` já havia registrado o mesmo efeito (A-14: "na segunda soou defensivo, não honesto"). A caixa SHALL separar o que é corroborado por fonte pública do que é só relato autorizado e dizer como procurou (13/09/2026).  <!-- ubiquitous -->
 8. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0 e ≤ 4 páginas  <!-- event-driven -->
 
 **Independent Test**: um leitor que só leu este capítulo consegue dizer de onde vem a experiência do autor e o que a Whitebeard faz, sem citar nenhuma empresa que o livro não nomeia.

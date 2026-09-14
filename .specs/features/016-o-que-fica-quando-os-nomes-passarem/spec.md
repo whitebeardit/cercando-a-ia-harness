@@ -1,5 +1,11 @@
 # Fecho — O que fica quando os nomes passarem Specification
 
+> Emenda de 13/09/2026 (revisão externa do GPT contra-verificada; parecer em
+> `.specs/plans/2026-09-13-revisao-externa-gpt-cap-16.md`): a tabela passa a trazer a régua das quatro classes antes das
+> linhas; D-16-1 = a linha do capítulo 1 vira "O andaime decide" e fica *direta* (em benchmark), e a de testes como
+> sensores vira *indireta*; na rodada do revisor, a régua aplicada linha a linha pôs também a tarefa atômica (Kwa) em *indireta* — contagem 1 direta, 6 indiretas, 2 analogias, 1 hipótese; D-16-2 = *loop engineering* sem
+> afirmar circulação, com a busca declarada. O teto de 3 pp continua.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Medium · Fecho do livro (depois do cap. 15, antes de "Sobre o autor")
 
 ## Problem Statement
@@ -9,7 +15,7 @@ fecha o livro sem a resposta à pergunta que o próprio livro levanta na abertur
 cada estação; o que fica? O fecho responde com uma tabela de dez linhas (prática do livro → fundamento anterior aos
 nomes → o que foi medido → relação) e com a resposta à pergunta que um brief de pesquisa fez ao livro em 09/09/2026:
 sem os termos *harness engineering* e *loop engineering*, o argumento fica de pé? Fica — porque nunca se apoiou
-neles. E diz o que mantém a tabela honesta: um componente do cerco sai dela a cada modelo novo (cap. 15 §7).
+neles. E diz o que mantém a tabela honesta: a cada modelo novo, uma linha é reavaliada (cap. 15 §7).
 
 ## Goals
 
@@ -50,14 +56,14 @@ neles. E diz o que mantém a tabela honesta: um componente do cerco sai dela a c
 **User Story**: As a leitor que terminou o livro, I want saber o que de cada mecanismo é engenharia anterior aos nomes e o que foi medido so that eu decida o que manter quando a ferramenta trocar de nome — sem depender do termo da estação.
 
 **Acceptance Criteria** (each line is one EARS pattern):
-1. The chapter SHALL abrir dizendo que o livro foi escrito no ano em que a indústria deu nome ao que ele descreve, que os nomes passam (remissão ao cap. 0 §7) e que o fecho lista o que fica  <!-- ubiquitous -->
-2. The chapter SHALL trazer uma tabela de **dez linhas e quatro colunas** — prática (com o capítulo), fundamento anterior aos nomes, o que foi medido, relação — cobrindo: quatro casas, placa vs catraca, porteiro/DoR, tarefa atômica com gate, testes como sensores e mutante, Verifier ≠ autor, revisor com evidência, contrato que quebra o build, o repositório decide, tirar um componente a cada modelo novo  <!-- ubiquitous -->
+1. The chapter SHALL abrir dizendo que o livro foi escrito no ano em que o que ele descreve ganhou nome (sem falar pela indústria), que os nomes passam (remissão ao cap. 0 §7) e que o fecho lista o que fica  <!-- ubiquitous -->
+2. The chapter SHALL trazer uma tabela de **dez linhas e quatro colunas** — prática (com o capítulo), fundamento anterior aos nomes, o que foi medido, relação — cobrindo: quatro casas, placa vs catraca, porteiro/DoR, tarefa atômica com gate, testes como sensores e mutante, Verifier ≠ autor, revisor com evidência, contrato que quebra o build, o andaime decide (emenda de 13/09), tirar um componente a cada modelo novo  <!-- ubiquitous -->
 3. WHEN uma célula da tabela cita uma fonte THEN the chapter SHALL usar apenas chaves `[Chave, ano]` que já existem em `docs/referencias.md` — nenhuma chave nova nesta feature  <!-- event-driven -->
-4. The chapter SHALL escrever a coluna *Relação* só com as quatro palavras do brief (direta / indireta / analogia / hipótese nossa) e explicar, em prosa, que apenas duas linhas são diretas e quais  <!-- ubiquitous -->
+4. The chapter SHALL escrever a coluna *Relação* só com as quatro palavras do brief (direta / indireta / analogia / hipótese nossa) com a régua das quatro classes escrita antes da tabela e aplicada linha a linha, e explicar, em prosa, que só uma linha é direta e qual (13/09: 1 direta, 6 indiretas, 2 analogias, 1 hipótese)  <!-- ubiquitous -->
 5. The chapter SHALL responder à regra final do brief — sem os termos *harness engineering* e *loop engineering* o argumento fica de pé — listando os fundamentos que ficam (defesas em camadas, verificação independente, contrato como gate, especificação verificável, sensor externo como condição de parada, menor privilégio, fonte única, ironias da automação, *mutation testing*) e dizendo, com a fonte, que o nome é de fevereiro de 2026 e é convergência, não origem; e, desde 13/09/2026 (AD-045), que a formulação mais detalhada encontrada naquele ano descreve o harness com vocabulário de controle anterior aos nomes (guias e sensores, antecipação e realimentação), com `[Böckeler harness, 2026]`  <!-- ubiquitous -->
-6. The chapter SHALL fechar com o loop do cap. 15 §7 como o que mantém a tabela honesta (a cada modelo novo, tirar um componente e medir; a data em que o contexto encolhe) e com a frase final do livro, que retoma a frase-regra do cap. 0  <!-- ubiquitous -->
+6. The chapter SHALL fechar com o loop do cap. 15 §7 como o que mantém a tabela honesta (a cada modelo novo, reavaliar a linha: medir, e tirar o componente só se o modelo o dispensar; manter também é resultado) e com a frase final do livro, que retoma a frase-regra do cap. 0  <!-- ubiquitous -->
 7. IF o fecho afirmar uma quantidade sobre o livro (capítulos, linhas, fontes) THEN the chapter SHALL tê-la contado no arquivo antes de escrever, com o `grep` registrado na nota do autor  <!-- unwanted -->
-8. The chapter SHALL trazer uma caixa Honestidade de uma linha: nenhuma medição do cerco completo — remissão à Honestidade do cap. 1  <!-- ubiquitous -->
+8. The chapter SHALL trazer uma caixa Honestidade curta: nenhuma medição do cerco completo, a única direta mede andaime em benchmark — remissão ao cap. 1 §3.4  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 3 páginas impressas no PDF, ≤ 4 citações em prosa por bloco (a tabela é estrutural), e o Fecho entre o cap. 15 e "Sobre o autor" no PDF e no sumário do EPUB  <!-- event-driven -->
 10. WHEN o fecho entra THEN `docs/sumario.md`, `docs/guia-do-leitor.md`, `book/15:364` ("depois daqui são apêndices"), `book/00:187` ("cinco movimentos") e as contagens de capítulos (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`) SHALL ser atualizados, e a coluna "Caps." das fichas citadas SHALL ganhar `16`  <!-- event-driven -->
 
@@ -80,7 +86,7 @@ neles. E diz o que mantém a tabela honesta: um componente do cerco sai dela a c
 | FECHO-01 | P1: abertura — os nomes passam | Specified | Pending |
 | FECHO-02 | P1: tabela 10 × 4 | Specified | Pending |
 | FECHO-03 | P1: só chaves existentes | Specified | Pending |
-| FECHO-04 | P1: coluna Relação e as duas diretas | Specified | Pending |
+| FECHO-04 | P1: coluna Relação e a régua e a única direta | Specified | Pending |
 | FECHO-05 | P1: sem os nomes, o argumento fica de pé | Specified | Pending |
 | FECHO-06 | P1: o loop e a frase final | Specified | Pending |
 | FECHO-07 | P1: quantidades contadas no arquivo | Specified | Pending |

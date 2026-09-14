@@ -143,3 +143,5 @@
 **[Laban et al., 2026]** — Laban, P.; Hayashi, H.; Zhou, Y.; Neville, J. "LLMs Get Lost In Multi-Turn Conversation". *ICLR 2026* (oral; Best Paper Award) · arXiv:2505.06120 (9 mai. 2025). https://proceedings.iclr.cc/paper_files/paper/2026/file/59f6421e64707225fdf5b28840679a07-Paper-Conference.pdf (acesso 2026-09-09) *(alta)*
 
 **[Hashimoto, 2026]** — Hashimoto, M. "My AI Adoption Journey". Blog, 5 fev. 2026. https://mitchellh.com/writing/my-ai-adoption-journey (acesso 2026-09-09) *(alta)*
+
+**[Rehem, 2016]** — Rehem, A. Tese (Doutorado em Ciência da Computação). Universidade Federal da Bahia, 2016. http://repositorio.ufba.br/ri/handle/ri/23046 (registro no Repositório Institucional da UFBA; endereço informado pelo autor em 2026-09-13) *(média)*

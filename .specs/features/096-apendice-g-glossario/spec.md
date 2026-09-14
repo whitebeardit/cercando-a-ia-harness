@@ -1,5 +1,10 @@
 # Apêndice G — Glossário Specification
 
+> Emenda de 13/09/2026 (revisão externa do GPT contra-verificada; parecer em
+> `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-g.md`; decisão D-G1 do fundador): a contagem da régua do G.1
+> passa a ser gate — `tools/check-glossario.py`, no `make check`, provado com mutante — e o G entra no `check-apendice`.
+> Os números abaixo, quando datados, são histórico; os vigentes saem do script (13/09: 56 verbetes em G.1, com `CI` pedido pelo leitor-teste; 23 linhas em G.2).
+
 **Status**: Approved
 **Type**: Medium
 
@@ -27,7 +32,7 @@ qual mecanismo do livro ela implementa, para trocá-la pela equivalente da minha
   contagem de palavra inteira, com ao menos duas ocorrências.
 - **GLO-03** — A seção G.2 DEVE conter o vocabulário dos painéis — termos que os painéis do livro imprimem e que
   não são vocabulário de trabalho do texto —, e cada linha DEVE dizer a qual mecanismo do livro ela serve, com o
-  capítulo. A régua "só em painel" foi abandonada na rodada 5: 8 das 23 linhas (contadas por qualquer dos nomes da linha, no singular ou no plural) aparecem na prosa do autor (medido em `book/0*.md` e `book/1*.md` com as diretivas `snip` removidas, por palavra inteira; contando também os painéis, o número é maior), e a finalidade real é destravar quem for **usar** o artefato de onde o termo saiu.
+  capítulo. A régua "só em painel" foi abandonada na rodada 5, porque parte das linhas também aparece de passagem na prosa do autor (o número envelhece; saiu do livro e da spec em 13/09 — é consulta, não gate), e a finalidade real é destravar quem for **usar** o artefato de onde o termo saiu.
 - **GLO-04** — Nenhuma entrada DEVE passar de duas frases; onde o livro explica melhor, a entrada remete ao capítulo.
 - **GLO-05** — Nenhuma entrada DEVE inventar definição fora do sentido em que o livro usa o termo.
 - **GLO-06** — O apêndice DEVE dizer ao leitor o que fazer quando o termo que trava é uma ferramenta: escrever o
@@ -39,7 +44,7 @@ qual mecanismo do livro ela implementa, para trocá-la pela equivalente da minha
 | ID | Critério | Como se verifica |
 |---|---|---|
 | GLO-01 | a régua está escrita na abertura | leitura |
-| GLO-02 | toda entrada de G.1 tem ≥ 2 ocorrências em `book/*.md` por palavra inteira | script de contagem |
+| GLO-02 | toda entrada de G.1 tem ≥ 2 ocorrências na prosa de `book/*.md`, fora dos painéis e do glossário, por palavra inteira e com as formas do título | `tools/check-glossario.py` (no `make check`) |
 | GLO-03 | toda linha de G.2 tem mecanismo com capítulo, e o capítulo usa alguma palavra do mecanismo | `tools/check-remissoes.py` |
 | GLO-04 | nenhuma entrada > 2 frases | leitura |
 | GLO-05 | cada definição confere com o uso no capítulo citado | `book-reviewer` |
@@ -67,8 +72,8 @@ qual mecanismo do livro ela implementa, para trocá-la pela equivalente da minha
 | Requisito | Critério | Onde se cumpre |
 |---|---|---|
 | GLO-01 | régua escrita | abertura de `book/96-glossario.md` |
-| GLO-02 | 37 entradas de prosa | § G.1 |
-| GLO-03 | 20 linhas com mecanismo | § G.2 |
+| GLO-02 | entradas de prosa contadas pelo script (13/09: 56) | § G.1 |
+| GLO-03 | linhas com mecanismo contadas pelo script (13/09: 23) | § G.2 |
 | GLO-04 | ≤ 2 frases | todas as entradas |
 | GLO-05 | sentido do livro | revisor |
 | GLO-06 | mecanismo, não ferramenta | fecho de G.2 |

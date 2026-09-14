@@ -24,12 +24,13 @@ check: inject                       # gates determinísticos
 	python3 tools/check-cercas.py                   # cerca de caixa colada = div que não nasce (09/09/2026)
 	python3 tools/check-evidence.py book/*.md
 	python3 tools/check-forbidden-words.py book/*.md
-	python3 tools/check-apendice.py book/90-*.md book/91-*.md book/92-*.md book/93-*.md book/94-*.md book/95-*.md book/97-*.md   # voz de referência (AD-042, 12/09/2026); E desde 12/09; F e H desde 13/09; G entra na Onda 1
+	python3 tools/check-apendice.py book/90-*.md book/91-*.md book/92-*.md book/93-*.md book/94-*.md book/95-*.md book/96-*.md book/97-*.md   # voz de referência (AD-042, 12/09/2026); E desde 12/09; F, G e H desde 13/09
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files --cached --others --exclude-standard | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)")
 	python3 tools/check-code-width.py build/md/*.md
 	node tools/link-check.mjs build/md
 	python3 tools/check-figures.py
 	python3 tools/check-capturas.py    # o comando impresso na captura é o comando executado
+	python3 tools/check-glossario.py   # régua do G.1: ≥ 2 ocorrências na prosa (D-G1, 13/09/2026)
 	python3 tools/check-remissoes.py   # "esse termo é do capítulo N" — e está mesmo lá
 	python3 tools/check-citations.py
 inject: _texto                      # resolve diretivas snip/sh/arquivo → build/md/

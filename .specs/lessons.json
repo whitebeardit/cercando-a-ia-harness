@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 47,
+  "next_id": 50,
   "lessons": [
     {
       "id": "L-001",
@@ -832,6 +832,60 @@
       ],
       "created": "2026-09-13T21:34:21Z",
       "last_seen": "2026-09-13T21:34:21Z"
+    },
+    {
+      "id": "L-047",
+      "key": "spec_precision_gap::caixa de classe d com aprovado prova fidelidade ao relato nao verificacao diga na caixa o que tem fonte publica e o que e so memoria registrada e ao inserir uma frase datada no meio de um paragrafo releia a frase seguinte desde entao e outros anaforicos mudam de antecedente em silencio",
+      "text": "Caixa de classe D com aprovado= prova fidelidade ao relato, não verificação: diga na caixa o que tem fonte pública e o que é só memória registrada; e, ao inserir uma frase datada no meio de um parágrafo, releia a frase seguinte — 'desde então' e outros anafóricos mudam de antecedente em silêncio.",
+      "signal": "spec_precision_gap",
+      "scope": "book/*.md",
+      "status": "candidate",
+      "features": [
+        "080-sobre-o-autor"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/80-sobre-o-autor.md:27-28 (\"desde então\"); caixa bio-trajetoria; validation.md › Rodada 6 (book/*.md)"
+      ],
+      "created": "2026-09-14T00:44:54Z",
+      "last_seen": "2026-09-14T00:44:54Z"
+    },
+    {
+      "id": "L-048",
+      "key": "spec_precision_gap::regua de classificacao escrita no texto se aplica linha a linha antes de fechar a de analogia deixava kwa experimento com agentes fora da propria regua e antes de cortar para caber em pagina meca a folga de cada pagina o corte tirou uma remissao exigida pela spec numa pagina com 14 linhas livres",
+      "text": "Régua de classificação escrita no texto se aplica linha a linha antes de fechar (a de 'analogia' deixava Kwa, experimento com agentes, fora da própria régua); e antes de cortar para caber em página, meça a folga de cada página: o corte tirou uma remissão exigida pela spec numa página com 14 linhas livres.",
+      "signal": "spec_precision_gap",
+      "scope": "book/*.md",
+      "status": "candidate",
+      "features": [
+        "016-o-que-fica-quando-os-nomes-passarem"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/16-o-que-fica-quando-os-nomes-passarem.md (régua da coluna Relação; linha de Kwa; Honestidade); validation.md › Rodada nova — book-reviewer (book/*.md)"
+      ],
+      "created": "2026-09-14T01:12:21Z",
+      "last_seen": "2026-09-14T01:12:21Z"
+    },
+    {
+      "id": "L-049",
+      "key": "surviving_mutant::gate de contagem precisa contar o universo inteiro nao so o que casa com a regex lendo linha a linha um verbete com o travessao na linha de baixo sumia com 0 erro m3 e o que nao sai impresso chave de citacao atributo de caixa nao pode contar como prosa m4",
+      "text": "Gate de contagem precisa contar o universo inteiro, não só o que casa com a regex: lendo linha a linha, um verbete com o travessão na linha de baixo sumia com 0 erro (M3); e o que não sai impresso (chave de citação, atributo de caixa) não pode contar como prosa (M4).",
+      "signal": "surviving_mutant",
+      "scope": "tools",
+      "status": "candidate",
+      "features": [
+        "096-apendice-g-glossario"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tools/check-glossario.py (leitura por linha; prosa com chaves de citação); validation.md › Rodada nova — book-reviewer (M3, M4) (tools)"
+      ],
+      "created": "2026-09-14T01:15:51Z",
+      "last_seen": "2026-09-14T01:15:51Z"
     }
   ]
 }
