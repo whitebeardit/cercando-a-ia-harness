@@ -62,9 +62,7 @@ exemplo e não serve para mim.
 
 ## Assumptions & Open Questions
 
-- **Assumido**: o `orders-sample` continua na ref pinada com as mesmas 58 entradas; se mudar, os cinco painéis
-  precisam ser reconferidos. Conferido na `kit--v0.5.3` em 13/09/2026: 58 arquivos, painéis iguais desde a 0.5.1, 14
-  testes aprovados com o SDK 10.0.103. As passagens da F.4 (rampa) e da F.5 (permissões e pacotes) mudam no bump da
+- **Assumido**: o `orders-sample` continua na ref pinada; se mudar, os cinco painéis precisam ser reconferidos. Conferido na `kit--v0.5.5` em 14/09/2026 (a 0.5.6 não mexe no exemplo): 64 arquivos — os lockfiles e o `global.json` entraram na 0.5.4 —, painéis iguais, 14 testes no CI do kit com o SDK 10.0.103. As passagens da F.4 (rampa) e da F.5 (permissões e pacotes) mudam no bump da
   v0.5.4 (kit#25–#27, decisão D-F1 = A).
 
 Open questions:

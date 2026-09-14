@@ -27,3 +27,4 @@ nav#TOC{break-after:page}nav#TOC a::after{content:target-counter(attr(href),page
 td,th{min-width:4.5em}thead{display:table-header-group;break-after:avoid}tr{break-inside:avoid}table{break-before:auto}h2+table,h3+table,p+table{break-before:avoid}.documento td,.documento th{min-width:4.5em}.documento>p:first-child{break-after:avoid;page-break-after:avoid}.documento>p:first-child+*{break-before:avoid;page-break-before:avoid}
 
 .epigrafe{margin:14pt 0 22pt 0.9in;font-style:italic;font-size:11pt;line-height:1.5}.epigrafe .assinatura{display:block;font-style:normal;font-size:9pt;margin-top:6pt;text-align:right}
+.tag,code.tag,.documento code.tag,td code.tag{white-space:nowrap}

@@ -66,7 +66,8 @@ echo "livro-hook-bloqueio.txt: $(wc -l < assets/saidas/livro-hook-bloqueio.txt) 
   ( cd "$ARV/alvo"; find . -type f | LC_ALL=C sort ) || { echo "capture-tree: a listagem da árvore falhou" >&2; exit 1; }
 } > "$TMP/arvore.txt"
 # asserções (revisão externa do apêndice A, 10/09/2026): o que o instalador disse "criado" é o que o find listou, e
-# são doze — o apêndice escreve "doze" e tem uma linha por arquivo; um 13º arquivo numa tag futura tem de reprovar aqui.
+# são treze desde a kit--v0.5.4 (a regra das lições) — o apêndice escreve "treze" e tem uma linha por arquivo; um 14º arquivo numa
+# tag futura tem de reprovar aqui.
 CRIADOS=$(sed -n 's/^  + criado    //p' "$TMP/arvore.txt" | LC_ALL=C sort)
 LISTADOS=$(sed -n '/^\$ find /,$p' "$TMP/arvore.txt" | tail -n +2)
 if [ -z "$LISTADOS" ] || [ "$CRIADOS" != "$LISTADOS" ]; then
@@ -75,7 +76,7 @@ if [ -z "$LISTADOS" ] || [ "$CRIADOS" != "$LISTADOS" ]; then
   exit 1
 fi
 N=$(printf '%s\n' "$LISTADOS" | wc -l)
-[ "$N" -eq 12 ] || { echo "capture-tree: $N arquivos na árvore — o apêndice A diz doze; atualize o texto antes de recapturar" >&2; exit 1; }
+[ "$N" -eq 13 ] || { echo "capture-tree: $N arquivos na árvore — o apêndice A diz treze; atualize o texto antes de recapturar" >&2; exit 1; }
 mv "$TMP/arvore.txt" assets/saidas/livro-arvore-referencia.txt
 echo "livro-arvore-referencia.txt: $(wc -l < assets/saidas/livro-arvore-referencia.txt) linhas"
 
@@ -187,8 +188,9 @@ if command -v node >/dev/null 2>&1 && [ "$(node -v | sed 's/v\([0-9]*\).*/\1/')"
     (cd "$LAB" && grep -oE "it\('[^']+'" src/__tests__/integration/contrato.int.test.ts | sed "s/^it('//; s/'$//")
     echo "\$ npx jest --ci src/__tests__/integration/contrato.int.test.ts"
     (cd "$LAB" && npx jest --ci src/__tests__/integration/contrato.int.test.ts 2>&1) | grep -E "^Tests:"; } > assets/saidas/lab-contrato-500.txt
-  # a matriz roda do kit inteiro na tag (tools/, hooks/ e as cópias nos samples), não só do laboratório
-  HK="$TMP/kit-hooks"; mkdir -p "$HK"; git -C "$KIT" archive "$REF" tools hooks samples/enrichment-lab/.claude samples/enrichment-lab/.cursor samples/orders-sample/.claude samples/orders-sample/.cursor | tar -x -C "$HK"
+  # a matriz roda do kit inteiro na tag (tools/, hooks/, o settings.json do modelo e as cópias nos samples), não só do
+  # laboratório — desde a kit--v0.5.5 o test-hooks.sh compara os matchers dos samples com templates/.claude/settings.json
+  HK="$TMP/kit-hooks"; mkdir -p "$HK"; git -C "$KIT" archive "$REF" tools hooks templates/.claude samples/enrichment-lab/.claude samples/enrichment-lab/.cursor samples/orders-sample/.claude samples/orders-sample/.cursor | tar -x -C "$HK"
   { echo "\$ bash tools/test-hooks.sh   # kit @ $REF"
     (cd "$HK" && bash tools/test-hooks.sh 2>&1) | tail -1
     echo "\$ grep -oE 'check \"[^\"]+\"' tools/test-hooks.sh | sed 's/^check //'   # os casos da matriz"

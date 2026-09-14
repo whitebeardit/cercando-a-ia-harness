@@ -50,7 +50,7 @@ docx: inject                        # revisores externos
 print: inject                       # HTML paginável (Paged.js)
 	@mkdir -p build/print
 	$(PANDOC) build/md/*.md $(PANDOC_COMMON) -s --template=styles/print.html --css=../../styles/print.css --toc --toc-depth=1 \
-	  --lua-filter=tools/filters/print-svg.lua -M print-svg=true -o build/print/book.html
+	  --lua-filter=tools/filters/print-svg.lua --lua-filter=tools/filters/tag-inteira.lua -M print-svg=true -o build/print/book.html
 pdf: print                          # PDF de impressão (KDP paperback)
 	node tools/print-pdf.mjs build/print/book.html build/cercando-a-ia-print.pdf
 	python3 tools/check-forma.py    # gate de forma: caixa, painel e página no que foi RENDERIZADO

@@ -33,7 +33,7 @@ regra para problema que ainda não tive.
 - **ARV-06** — O apêndice DEVE dizer como a árvore cresce, ligando cada crescimento ao capítulo.
 - **ARV-07** — O apêndice DEVE declarar que nenhum dos repositórios reais do livro é igual a esta árvore.
 - **ARV-08** — Zero nome de cliente, pessoa, host ou cifra; `make check` exit 0; ≤ 8 pp.
-- **ARV-09** — Cada um dos doze arquivos DEVE ter ação (manter, ler, testar, preencher, ajustar, copiar) e momento
+- **ARV-09** — Cada um dos treze arquivos DEVE ter ação (manter, ler, testar, preencher, ajustar, copiar) e momento
   declarados; o texto DEVE mandar ler o `settings.json` e os hooks antes da primeira sessão; e DEVE dizer o que o
   instalador não entrega do cerco (catracas 3 e 4 do capítulo 4, testes, esteira) sem chamar a árvore de cerco inteiro.
 - **ARV-10** — Voz de referência (guia de estilo › Apêndice, AD-042): `tools/check-apendice.py` exit 0; abertura em
@@ -51,7 +51,7 @@ regra para problema que ainda não tive.
 | ARV-06 | tabela de crescimento com capítulo por linha | leitura |
 | ARV-07 | a divergência dos repositórios reais está escrita — em caixa `.honesto` só se passar no critério do guia (AD-042) | leitura |
 | ARV-08 | gates verdes, ≤ 8 pp | `make check`, `make stats` |
-| ARV-09 | tabela dos doze com ação e momento; `settings.json` lido no dia 1; o que falta do cerco | leitura; contar linhas × arquivos |
+| ARV-09 | tabela dos treze com ação e momento; `settings.json` lido no dia 1; o que falta do cerco | leitura; contar linhas × arquivos |
 | ARV-10 | voz de referência | `python3 tools/check-apendice.py book/90-arvore-referencia.md` exit 0; leitura |
 
 ## Out of Scope
@@ -75,7 +75,7 @@ Open questions:
 |---|---|---|
 | ARV-01 | execução real capturada | `assets/saidas/livro-arvore-referencia.txt`, `tools/capture-tree.sh` |
 | ARV-02 | comando impresso = executado, com argumentos | `tools/check-capturas.py` |
-| ARV-03 | doze linhas, onde aprender | § A.1 |
+| ARV-03 | treze linhas, onde aprender | § A.1 |
 | ARV-04 | o que não vem | fim da § A.1 |
 | ARV-05 | ordem | § A.2 |
 | ARV-06 | crescimento | § A.3 |

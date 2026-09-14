@@ -308,6 +308,48 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: tools/check-glossario.py (leitura por linha; prosa com chaves de citação); validation.md › Rodada nova — book-reviewer (M3, M4) (tools)
 - last seen: 2026-09-14T01:15:51Z
 
+### L-050 - Mudança em workflow de CI se valida localmente antes do push (yaml.safe_load, ou actionlint): um nome de passo com ': ' virou chave YAML e o run falhou sem executar nenhum job — com os testes todos verdes na máquina, o gate que importava nem começou.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `.github/workflows` · harmful: 0
+- features: 000-livro
+- evidence: agentic-engineering-kit .github/workflows/ci.yml:34 (run 34798399071, falha antes de qualquer job); commit 629ceef (.github/workflows)
+- last seen: 2026-09-14T02:12:57Z
+
+### L-051 - Conserto que muda como um caminho é resolvido muda também o que o programa imprime: a v0.5.4 do apply.sh passou a mostrar o caminho absoluto resolvido, nenhum dos 23 casos do teste conferia a forma da saída, e só a asserção da captura do livro (criados × listados) pegou — teste de CLI confere a saída como o usuário a vê, não só o efeito no disco.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: agentic-engineering-kit apply.sh (kit--v0.5.4: TARGET resolvido com pwd -P e impresso); tools/capture-tree.sh (asserção criados × listados); make saidas do bump (tools)
+- last seen: 2026-09-14T02:46:40Z
+
+### L-052 - Reenrolar parágrafos por script é mudança estrutural: no último bloco do apêndice F a linha vazia final ficou por último, a cerca `:::` que fechava a caixa foi descartada, e o pandoc só avisou (Div unclosed) enquanto G e H saíam dentro da Honestidade — conte cercas, linhas de lista e de tabela antes e depois de qualquer reformatação, e leia aviso de Div do pandoc como erro.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: book/95-perfil-dotnet.md (f4bf8a0: `:::` final apagado; 6138e2b restaura); aviso "Div at build/md/95-perfil-dotnet.md … closing implicitly" no make all; reverificação independente do bump (achado 1)
+- last seen: 2026-09-14T12:00:00Z
+
+### L-053 - Texto que o leitor copia não pode quebrar no impresso: o Chrome partia `kit--v0.5.6` no hífen em 11 lugares (títulos de painel, terminal, painel de documento), e o pdftotext sem -layout junta a quebra com um hífen só, então a checagem que procurava a quebra literal passou no PDF defeituoso — prove a checagem de forma com o PDF ruim antes de confiar nela.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: tools/filters/tag-inteira.lua + styles/print.css; tools/check-forma.py (mutante: PDF anterior 11 erros, primeira versão da regex 0 — falso verde; PDF novo 0); commit 6138e2b
+- last seen: 2026-09-14T12:00:00Z
+
+### L-054 - Teste cujo comentário promete mais do que o laço confere passa com o defeito que promete pegar: o test-hooks.sh dizia provar "que as cópias nos samples são idênticas a hooks/" e comparava só protect-paths e guard-bash, enquanto três cópias do orders-sample tinham ficado para trás desde a v0.2 — ao ler um teste herdado, confronte o cabeçalho com o laço e rode-o contra o defeito que ele diz cobrir.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: agentic-engineering-kit tools/test-hooks.sh (kit--v0.5.6: laço fixo em dois hooks; kit--v0.5.7: todo *.sh com par, 3 falhas antes de sincronizar, 36 ok depois)
+- last seen: 2026-09-14T18:00:00Z
+
+### L-055 - Conserto de uma afirmação precisa varrer todos os lugares que dizem a mesma coisa, não só o que a issue cita: o #28 pôs a conferência de formatação na linha "Formatação" da tabela e no "Gate Build" do exemplo, e a linha "Gate" logo acima e o gotcha do mesmo AGENTS.md continuaram dizendo o gate antigo — depois de corrigir, faça grep pelo conceito (aqui, "gate") e leia cada ocorrência; a catraca confere todas.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: kit--v0.5.7 docs/perfil-node-ts.md (linha Gate) → kit--v0.5.8 (42d33c2, gate_formata no test-dotnet.sh); samples/orders-sample/AGENTS.md:18 → kit #31; revisão e reverificação independentes do bump do livro
+- last seen: 2026-09-14T18:00:00Z
+
+### L-056 - No zsh, "$var:x" aplica modificador (":a" vira caminho absoluto, ":h" diretório, ":t" nome): `git show $t:agents/…` pediu um objeto inexistente, o grep contou zero, e eu quase recusei um achado certo do revisor — use ${var} antes de ":" e desconfie de contagem zero que confirma o que você esperava.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 000-livro
+- evidence: conferência do "desde a versão 0.5.2" do cap. 10 (14/09/2026): "kit--v0.5.1gents/contract-reviewer.md: unknown revision"; refeita com ${t}: a redação entra na v0.5.2
+- last seen: 2026-09-14T18:00:00Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

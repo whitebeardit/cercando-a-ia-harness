@@ -1115,6 +1115,82 @@ remissão ao cap. 1, 3 pp. Leitor-teste do G (4/5, 4/5); `book-reviewer` PASS WI
 
 **Data.** 2026-09-13. **Status.** active.
 
+### AD-050 — Kit v0.5.4: a Onda 1 fecha no kit, com teste e mutante para cada conserto (13/09/2026)
+
+**Contexto.** As revisões externas contra-verificadas dos caps. 13 e 15 e dos apêndices A–F abriram catorze issues no kit
+marcadas para a v0.5.4 (D-F1 = A, AD-047): instalador que escrevia por link simbólico e dizia `= mantido` sem ler
+conteúdo (#10), hook de versão que comparava texto e citava o catálogo errado (#11, #21), CLI do TLC sem versão (#12),
+fase 4 sem critério (#15), lições que o instalador não entregava (#16), textos que prometiam mais do que o kit faz (#17,
+#18, #20, #22), `NotebookEdit` fora da proteção (#19), rampa .NET que não acontecia, exemplo não reproduzível e
+permissões npm/npx no perfil .NET (#25–#27).
+
+**Decisão (do fundador, 13/09: "Siga").** Uma tag única, com as catorze issues; #13, #14, #28 e #29 ficam abertas.
+
+**Consequências (13/09).** Kit em `kit--v0.5.4` (tag anotada `1c4f2ec` → commit `42f0b32`; CI verde no run 34798459547 com
+os jobs `kit`, `enrichment-lab` e `orders-sample`). Três testes novos no CI, cada um provado com mutante: `test-apply.sh`
+(23 casos; o `apply.sh` da v0.5.3 reprova 13), `test-tlc-version.sh` (15 casos herméticos; o hook da v0.5.3 reprova 11),
+`test-dotnet.sh` (restore bloqueado, build, 14 testes, globalconfig por projeto). `ERRATA.md` do kit com os quatro
+defeitos de comportamento das tags publicadas. O primeiro run falhou antes de qualquer job por um nome de passo com ": "
+no YAML (L-050). **O livro continua em `kit--v0.5.3`**: o bump (inventário em `.specs/plans/2026-09-13-kit-v0.5.4.md`)
+muda texto aprovado em F, B, D, A, E, cap. 13 §5, cap. 15 e C, e fica para uma rodada própria com revisão por capítulo.
+
+**Data.** 2026-09-13. **Status.** active.
+
+### AD-051 — Bump do livro para o kit v0.5.6: o defeito que a revisão acha no kit se corrige no kit, e a forma impressa ganha catraca para a tag (14/09/2026)
+
+**Contexto.** O bump inventariado na AD-050 (`.specs/plans/2026-09-13-kit-v0.5.4.md`) mudou texto aprovado em A–F e nos
+caps. 4, 12, 13 e 15. A recaptura da `kit--v0.5.4` parou na árvore do apêndice A: o `apply.sh` passou a imprimir o
+caminho absoluto resolvido (L-051) — daí a `kit--v0.5.5` (`dcc7f7b`). Três revisões independentes do texto do bump
+(cap. 13 + D reprovado; A + B + C e E + F + caps. 4 e 15 com correções) acharam, além de frases desatualizadas, que os
+manifestos do plugin diziam 0.5.3 nas tags v0.5.4 e v0.5.5, e o cap. 13 manda o leitor conferir a versão com `claude
+plugin details`.
+
+**Decisão.** Seguindo a orientação do fundador de corrigir em vez de avisar (AD-046): kit **`kit--v0.5.6`** (`d194187`,
+CI verde) com os dois `plugin.json` em 0.5.6 e `tools/check-versao.py` no CI (manifestos = CHANGELOG = tag, com mutantes);
+issue #30 para o `rc 22` do hook de versão. O livro fixa a v0.5.6 e aplica as três revisões (`f4bf8a0`); capturas com a
+ref do kit recapturadas (`707c531`).
+
+**Consequências (14/09).** A reverificação independente de `f4bf8a0` reprovou por dois bloqueantes do próprio commit — o
+reenrolamento de parágrafos longos apagou o `:::` que fechava a Honestidade do apêndice F (o pandoc só avisou, e G e H
+saíam dentro da caixa; L-052) e as capturas ainda na v0.5.5 — e onze pontos, todos conferidos na tag e aplicados
+(`bf67237`): "Hoje" no cap. 13, "cada um desses casos tem teste" (o quarto não tem), `global.json` com piso e não SDK
+fixado, o hook que guarda a resposta por 24 h, a remissão do cap. 15 à medição que saiu. Na compilação, o PDF partia
+`kit--vX` no hífen em 11 lugares (títulos de painel, terminal, painel de documento): `tools/filters/tag-inteira.lua` +
+`print.css` seguram a tag e o `check-forma.py` reprova tag partida — mutante: o PDF anterior dá 11 erros; o novo, 0
+(`6138e2b`; L-053). `make check` e `make all validate` exit 0, EPUBCheck limpo, 315 pp, todos os capítulos tocados no
+teto. Rodadas registradas nos `validation.md` de 004, 012, 013, 015 e 090–095. Snapshot público ainda em `664288d`
+(árvore de `e17e4ac`, kit v0.5.3): republicar é ato do fundador.
+
+**Data.** 2026-09-14. **Status.** active.
+
+### AD-052 — Resolver as issues do kit antes de publicar: v0.5.7 com as cinco abertas, v0.5.8 com o que a revisão achou nela (14/09/2026)
+
+**Contexto.** Depois da AD-051, o snapshot público seguia em `664288d` (catálogo em `kit--v0.5.3`) e o kit tinha cinco
+issues abertas — #13 (o `impact-analyzer` prometia o vault via MCP sem ferramenta de MCP), #14 (a ordem entre serviços só
+no sentido de acrescentar), #28 (formatação .NET que falhava em silêncio, sem gate), #29 (contrato .NET sem gate, afirmação
+sem fonte no `.editorconfig`) e #30 (qualquer HTTP ≥ 400 virava "caminho mudou") —, quatro delas em texto que o livro
+imprime (caps. 2, 4, 10, 13, 14, D e F).
+
+**Decisão (do fundador, 14/09: "Vamos primeiro resolver as issues. e depois fazemos as verificações e publicação";
+"segue recomendação").** Kit v0.5.7 com as cinco → bump → revisão → verificação e publicação do snapshot, uma vez só; o
+harness é privado até o lançamento (AD-024), então o snapshot atrasado não afeta leitor. D-13 = mapa transversal no pedido
+(funciona em qualquer instalação; o teste confere o que os arquivos prometem, não o modelo). D-29 = marcar o contrato .NET
+como "política, sem gate" (o livro já dizia; implementar seria feature nova).
+
+**Consequências (14/09).** Kit `kit--v0.5.7` (`34f9aff`, CI verde no push e na tag; cinco issues fechadas com comentário;
+`tools/check-agentes.py` com seis mutantes, os arquivos da v0.5.6 dão 12 erros; `test-tlc-version` 18 casos, a v0.5.6
+reprova 3; `dotnet format --verify-no-changes` no gate e no CI, com um `.cs` desindentado como mutante; `test-hooks`
+passou a comparar todas as cópias — só duas eram comparadas e três cópias do `orders-sample` estavam antigas, L-054;
+ERRATA). A revisão independente do bump deu PASS WITH FIXES e achou a linha "Gate" da tabela .NET contradizendo a linha
+seguinte — o conserto do #28 tinha parado na linha que a issue citava (L-055) —, e o kit ganhou a **`kit--v0.5.8`**
+(`42d33c2`, CI verde). A reverificação deu PASS WITH FIXES (quatro correções aplicadas em `5fcf15a`); o gotcha do gate no
+`AGENTS.md` do exemplo, que o livro não imprime, virou kit #31. Livro em `kit--v0.5.8`: `make all validate` 0, EPUBCheck
+limpo, `check-forma` 0, **316 pp**, capítulos tocados no teto. Rodadas em 002, 004, 010, 013, 014, 093 e 095. Uma
+conferência minha sobre o cap. 10 deu resultado falso por um modificador do zsh (`$t:a`), e só a repetição com `${t}`
+mostrou que o revisor estava certo (L-056).
+
+**Data.** 2026-09-14. **Status.** active.
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1502,6 +1578,16 @@ remissão ao cap. 1, 3 pp. Leitor-teste do G (4/5, 4/5); `book-reviewer` PASS WI
   (1/6/2/1; mudança além da D-16-1, reversível numa palavra), *loop engineering* com a busca declarada, Honestidade com a
   remissão ao cap. 1; 3 pp (237–239); `book-reviewer` PASS WITH FIXES e reverificação conferida. Próxima passada: a
   régua de *analogia* sem objeto na linha do contrato (N2); espaço inseparável antes de "%" no livro todo (Onda 6).
+- **Kit v0.5.4 ✅ publicado (13/09; AD-050)**: `kit--v0.5.4` → `42f0b32`, CI verde; #10–#12, #15–#22, #25–#27 fechadas;
+  #13, #14, #28, #29 abertas.
+- **Bump do livro para o kit ✅ (14/09; AD-051)**: livro em **`kit--v0.5.6`** (`d194187`; a v0.5.5 corrige o caminho impresso
+  pelo `apply.sh`, a v0.5.6 os manifestos do plugin, com `tools/check-versao.py` no CI; #30 aberta). Texto das três revisões
+  (`f4bf8a0`) e da reverificação independente (`bf67237`), capturas (`707c531`), tag inteira no impresso com gate
+  (`6138e2b`); rodadas em 004, 012, 013, 015 e 090–095; L-052, L-053. `make all validate` 0, **315 pp**, todos no teto.
+- **Kit v0.5.7 e v0.5.8 ✅ e livro em `kit--v0.5.8` (14/09; AD-052)**: #13, #14, #28, #29, #30 fechadas; revisão e
+  reverificação independentes do bump com correções aplicadas (`5fcf15a`); 316 pp; kit #31 aberta (não afeta o livro).
+  **Próximo**: verificação e publicação do snapshot público (autorizadas pela sequência da AD-052); depois, Onda 6 (inclui
+  renomear a faixa "ordem padrão" da figura `ordem-entre-servicos` para "para acrescentar").
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

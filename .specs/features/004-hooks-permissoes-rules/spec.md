@@ -104,5 +104,5 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 
 How we know the feature is successful:
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
-- [ ] `make chapter N=04` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF — **desvio aceito pelo fundador em 07/09/2026** (16,4 pp estimadas na aceitação; 16,8 depois das ressalvas da passada das fichas — abaixo do teto de 18 do guia; mesmo precedente dos caps. 02 e 03); ver `tasks.md` T4.
+- [ ] `make chapter N=04` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF — **desvio aceito pelo fundador em 07/09/2026** (16,4 pp estimadas na aceitação; 16,8 depois das ressalvas da passada das fichas — abaixo do teto de 18 do guia; mesmo precedente dos caps. 02 e 03); ver `tasks.md` T4. · 14/09/2026 (bump para a `kit--v0.5.6`): 18 pp medidas no PDF (pp. 60–77), no teto do guia de estilo.
 - [ ] Zero identificadores; toda afirmação de ferramenta com citação verificada; nenhum mecanismo afirmado sem fonte (L-004).

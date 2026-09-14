@@ -1,5 +1,11 @@
 # Capítulo 14 — Governança por ondas e multi-repo Specification
 
+> Emenda de 14/09/2026 (bump para a `kit--v0.5.7`/`v0.5.8`, kit #13 e #14): o `AGENTS.root.md` do kit passou a escrever
+> as duas ordens (acrescentar e a inversa), a regra "sobe primeiro quem pode mudar sem quebrar quem ainda não mudou", o
+> alcance da exceção do legado (tirar a verdade dele é outra mudança; a flag tem dono e data) e os dois portões
+> (começar ≠ implantar); o `impact-analyzer` recebe o mapa transversal no pedido e pede `--add-dir` para os irmãos. O
+> critério 1 (GOV-01) continua satisfeito, e o capítulo deixa de tratar o MCP do analisador como defeito aberto.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Segundo da Parte V — Escalar
 
 ## Problem Statement

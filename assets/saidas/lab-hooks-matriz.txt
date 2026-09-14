@@ -1,5 +1,5 @@
-$ bash tools/test-hooks.sh   # kit @ kit--v0.5.3
-test-hooks: 28 ok, 0 falha(s)
+$ bash tools/test-hooks.sh   # kit @ kit--v0.5.8
+test-hooks: 36 ok, 0 falha(s)
 $ grep -oE 'check "[^"]+"' tools/test-hooks.sh | sed 's/^check //'   # os casos da matriz
 "claude Write .env (relativo)"
 "claude Edit docs/generated (absoluto)"

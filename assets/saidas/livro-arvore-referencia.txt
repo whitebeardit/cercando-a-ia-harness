@@ -1,8 +1,8 @@
 $ mkdir alvo && cd alvo   # um diretório vazio; o clone vai para ../kit, ao lado, e o git recusa se ../kit já tiver conteúdo
-$ git clone -q --branch kit--v0.5.3 https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa
-$ git -C ../kit rev-parse --short HEAD   # o commit para o qual a tag resolveu em 13/09/2026
-bd7a200
-$ bash ../kit/apply.sh .   # perfil padrão (Claude Code) · kit @ kit--v0.5.3
+$ git clone -q --branch kit--v0.5.8 https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa
+$ git -C ../kit rev-parse --short HEAD   # o commit para o qual a tag resolveu em 14/09/2026
+42d33c2
+$ bash ../kit/apply.sh .   # perfil padrão (Claude Code) · kit @ kit--v0.5.8
 kit → .
   + criado    ./AGENTS.md
   + criado    ./docs/definition-of-ready.md
@@ -16,8 +16,12 @@ kit → .
   + criado    ./.claude/hooks/dotnet-format.sh
   + criado    ./.claude/rules/contracts.md
   + criado    ./.claude/rules/legacy.md
+  + criado    ./.claude/rules/licoes-do-metodo.md
 
-próximos passos: (1) preencha AGENTS.md (comandos com custo, gotchas, Never, matriz de testes); (2) abra o agente e rode /context; (3) tente editar .env — deve ser bloqueado (Claude) ou revertido (Cursor).
+próximos passos:
+  (1) preencha AGENTS.md (comandos com custo, gotchas, Never, matriz de testes)
+  (2) abra o agente e rode /context
+  (3) tente editar .env — deve ser negado antes da escrita (Claude Code e Cursor)
 
 $ find . -type f | LC_ALL=C sort
 ./.claude/hooks/dotnet-format.sh
@@ -26,6 +30,7 @@ $ find . -type f | LC_ALL=C sort
 ./.claude/hooks/protect-paths.sh
 ./.claude/rules/contracts.md
 ./.claude/rules/legacy.md
+./.claude/rules/licoes-do-metodo.md
 ./.claude/settings.json
 ./AGENTS.md
 ./CLAUDE.md

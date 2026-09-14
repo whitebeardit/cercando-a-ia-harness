@@ -157,6 +157,13 @@ def confere_pdf(pdf, titulos):
                 break
 
 
+    # tag do kit partida entre linhas ("kit-" / "-v0.5.6"): quem copia o título pede ao git uma tag que não existe.
+    # Sem -layout, o pdftotext junta a quebra hifenizada e a tag chega com um hífen só (`kit-v0.5.6`).
+    # O span `.tag` do inject.py impede a quebra; esta checagem prova que o CSS segurou (14/09/2026, pp. 175 e 254).
+    for i, p in enumerate(paginas[:n]):
+        for m in re.finditer(r"(?<![-\w])([a-z0-9]+)(?:-(?!-)|-[ \t]*\n\s*-|--[ \t]*\n\s*)(v\d+\.\d+(?:\.\d+)?)", p):
+            erros.append(f"página {i + 1}: tag `{m.group(1)}--{m.group(2)}` partida entre duas linhas")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", default="build/print/book.html")

@@ -37,7 +37,7 @@ escreve — a que autoriza **não** avançar. E fecha o livro pagando duas prome
 | Caso 1 | **cortado** | terceira aparição seria reciclagem visível | y (fundador, 31/08) |
 | A pré-condição furada | **publicada**, com data e motivo | um livro que fecha com "nada avança sem critério" vira pregação se omitir que os autores avançaram sem | y (fundador, 31/08) |
 | Fonte da tabela de fases | artefato do kit quando houver equivalência; tabela do vault para o que o artefato não traz | o artefato é executável e versionado | y |
-| Critério da fase 4 | vem da tabela do vault — a linha do checklist lista entregáveis, não critério | conferido no artefato | y |
+| Critério da fase 4 | o arquivo do kit traz a linha de critério desde a v0.5.4 (kit #15), igual à tabela do vault | conferido no artefato na `kit--v0.5.6` | y |
 | Second brain | 3 camadas em ~2,7 pp, apoiadas na regra já promovida no kit | o cap. 16 foi cortado e este material foi absorvido | y |
 | Causalidade da §6 | as histórias geraram **conserto, não contenção** — declarado na Honestidade | não há evidência de que alguém decidiu não escalar por causa delas | y |
 | Contagens | todas da captura, na ref pinada | L-007 e L-011 | y |
