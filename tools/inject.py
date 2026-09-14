@@ -86,6 +86,7 @@ def render_doc(body):
     return "\n".join(out).strip()
 def altura(body):  # linhas impressas, não linhas de origem: um bullet longo quebra em 2–3 linhas na coluna de 5,5"
     return sum(max(1, -(-len(l) // 72)) for l in body.splitlines())
+PREFIXOS_TITULO = ("kit", "laboratório", "este livro", "serviço real")
 def titulo(t):
     """`{ref}` no título vira a tag fixada em book.yaml; tag ESCRITA À MÃO diferente dela reprova.
 
@@ -94,6 +95,11 @@ def titulo(t):
     A tag sai em code span: sem isso o `--` vira travessão na impressão e quem copiar o título pede
     ao git uma tag que não existe."""
     t = t.replace("{ref}", M["kit_ref"])
+    # O apêndice H (H.4) diz ao leitor que o começo do título do painel diz de onde vem o material e, com isso, a
+    # licença: kit/laboratório (MIT do kit), "este livro" (MIT do harness), "serviço real" (só leitura). A rodada 10 do
+    # book-reviewer (13/09/2026) achou um painel do cap. 9 sem prefixo: a promessa ao leitor precisa de catraca.
+    if not t.lstrip().startswith(PREFIXOS_TITULO):
+        raise ValueError(f"título de painel sem prefixo de origem {PREFIXOS_TITULO}: {t!r}")
     for tag in re.findall(r"\b([a-z0-9-]+--v[0-9][0-9.]*)", t):
         if tag != M["kit_ref"]:
             raise ValueError(f"título carimba `{tag}` à mão, mas o kit fixado é `{M['kit_ref']}` — use {{ref}}: {t!r}")

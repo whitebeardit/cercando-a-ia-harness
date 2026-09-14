@@ -1062,6 +1062,35 @@ painel, que estavam parados desde 09/09, corrigidos. F no `check-apendice` (0 er
 corrigido com mutante (151 conferidas; L-043). Evidence-checker confere; leitor-teste 4/4; rodada 7 PASS WITH FIXES →
 reverificação fechada. F nas pp. 284–291; `make all validate` 0. Pareceres de G e H prontos, aguardando o fundador.
 
+### AD-048 — Apêndice H: a lista impressa traz só o que o texto cita, a confiança sai inteira e cada material diz como o leitor o reconhece (13/09/2026)
+
+**Contexto.** O parecer do GPT (lido sobre o H de `fe89e9c`, 10/09, 70 referências) foi contra-verificado na árvore de
+13/09 sem desfazer o que mudou depois (H.1 e H.5 em 77, fichas do C, da AD-045 e do F, chave minúscula). Procederam, com
+mutante reproduzido, o gate que aceitava chave escrita fora da tabela; cinco fichas nunca citadas contadas como se
+sustentassem o texto; confiança composta virando selo único; a MIT e o texto do livro tratados por paráfrase; "quinze
+nesta edição" (são 17); e dois defeitos nossos: "nenhum trecho de código foi digitado à mão" (os comandos de instalação
+são) e Cihan classificada média pela régua errada.
+
+**Decisões (do fundador, 13/09).** D-H1 e D-H2 como recomendado: Cihan para alta (número lido na fonte primária; a
+ressalva de *preprint* no "O que NÃO diz") e a lista impressa só com as fichas citadas, as outras marcadas "leitura de
+apoio". D-H3 "sempre em prol do leitor": o teto é o que o PDF medir. D-H4: redação sugerida por nós para os direitos do
+texto. **Canal do pedido de autorização: contato do site `whitebeard.dev`, confirmado pelo fundador em 13/09 ("segue do jeito que tá").**
+
+**Consequências (13/09).** `tools/citacoes.py` passa a ser a leitura única da tabela e das citações: chave só da primeira
+célula, chave duplicada e linha com ≠ 7 células reprovam, célula com `\|` respeitada. `bibliografia.py` imprime só as 72
+citadas (65 alta, 7 média), mostra a confiança composta inteira, confere a marca de apoio e as contagens da H.1 — 18
+mutantes. H.1–H.5 reescritas na voz de referência (`check-apendice` 0; o H entra no gate); H.3 com versões e licenças
+das ferramentas e as famílias tipográficas medidas no PDF; H.4 em tabela (material · onde está · licença · o que você pode
+fazer), com o material reconhecido pelo começo do título do painel e o canal do pedido; `NOTICE.md` igual; spec com
+FON-02/04/07/08 reescritos e FON-09/10. Leitor-teste (um bloqueio: a quem pedir) e três rodadas do `book-reviewer`: a 8
+reprovou a lista impressa (cinco citações cortadas pela barra dentro de célula; L-045) e três afirmações de processo; a 9
+reprovou quatro afirmações do livro sobre si mesmo, uma nascida da correção anterior (famílias tipográficas: o PDF embute
+oito; L-046), e o cabeçalho do gerador impresso; a 10 aprovou com correções (uma afirmação de processo — o que foi proibido nos títulos —, um painel do cap. 9 sem prefixo de origem, fechos de H.3 e H.5), todas conferidas no PDF; o `inject.py` ganhou a catraca que reprova título de painel sem prefixo (kit, laboratório, este livro, serviço real), com mutante. L-044 (mutante que reprova pelo motivo errado). H nas
+pp. 301–313 (13 pp, a última com 4 linhas, viúva para a Onda 6); livro com 313 pp; `make all validate` 0.
+Fora do escopo, para a Onda 6: emoji colorido na p. 148; capturas públicas de arquivos que o snapshot exclui.
+
+**Data.** 2026-09-13. **Status.** active.
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1436,7 +1465,14 @@ reverificação fechada. F nas pp. 284–291; `make all validate` 0. Pareceres d
 - **harness-score × livro — análise, plano e execução (13/09; `.specs/plans/2026-09-13-harness-score.md`; AD-045: D1, D2, D4 como recomendadas, D3 = sim nesta edição; texto fechado com três revisores PASS — ver o plano § 13; D5 resolvida pela AD-046; issue upstream publicada em 13/09, paladini/harness-score#69)**: scanner determinístico (CLI 1.6.5, MIT) medido só leitura no livro (L2, 75 %), no kit (L1), no laboratório (L2) e no serviço real (L1, 12/09). Mede presença na casa REPO — o esqueleto do cerco do apêndice A —; não vê catracas 3 e 4, fail-closed, sensor que falha nem plugin; o *effective* soma contexto pessoal; a escada começa pelo contexto, a do cap. 1 pela fundação. Proposta: C.0 ganha a linha de base do cerco e a tabela do que o score não vê (CHK-10, ficha `[harness-score, 2026]`, nenhum número impresso) e o G a ponte de vocabulário nos verbetes existentes — Onda 1, C.0 antes do G (GLO-02); kit para o backlog v0.5.3 (CTX-04 do laboratório só depois do teste no `cursor-agent`, L-028; `.env` no `.gitignore`); `.gitignore` deste repositório no próximo snapshot; issues upstream e frase no Fecho são decisão do fundador.
 - **Onda 1 — apêndice F ✅ texto fechado (13/09; AD-047; rodada 7 PASS WITH FIXES → reverificação; D-F1 = A: F.4 e F.5 mudam no bump da v0.5.4); kit#25–#29 (#25–#27 na v0.5.4) (13/09; `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-f.md`)**: parecer do GPT de 12/09 contra-verificado na tag `kit--v0.5.3` e com o SDK .NET 10.0.103. O bloqueante procede e alcança o leitor: `AnalysisLevel=latest-Recommended` no `Directory.Build.props` (exemplo e o que o `--dotnet` copia) anula o `AnalysisMode=Minimum` do legado — medido, o legado carrega o globalconfig Recommended; conserto `AnalysisLevel=latest` testado. Defeito nosso que o GPT não viu: "gerador ausente" (F.4) envelheceu com a v0.5.2. Pareceres de G e H (13/09, 11:15) são anteriores às mudanças de AD-045/AD-046 — contra-verificar contra o texto atual; os do cap. 16 e do 80 (10/09) aguardam decisão.
 - **Onda 1 — apêndice G: parecer pronto, aguarda "siga" e D-G1 (13/09; `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-g.md`)**: o GPT leu o G de `c7f0c0b` (09/09), antes de sete verbetes, das pontes e da regra de abertura. Procedem seis definições contrárias ao livro ou à fonte (`pinado`, `plugin`, `OpenAPI`, `OpenTelemetry`/`traceparent`, `/context`, `sub-agente`) e uma dúzia de absolutos; a estatística do G.2 envelheceu (19, não 8). Refutado: `traceparent` com uma ocorrência (são três). D-G1: contador de glossário como gate. Hoje 55/23; `check-apendice` 5 erros.
-- **Onda 1 — apêndice H: parecer pronto, aguarda "siga" e D-H1…D-H4 (13/09; `.specs/plans/2026-09-13-revisao-externa-gpt-apendice-h.md`)**: o GPT leu o H de `fe89e9c` (10/09, 70 referências). Procedem, com mutante reproduzido: `check-citations` aceita chave entre crases fora da tabela; H com 10 pp (teto 8); cinco fichas nunca citadas; H.4 com licença por paráfrase contra o `NOTICE.md`; "quinze" blocos (são 17). Nosso: "nenhum trecho de código digitado à mão" é falso (comandos dos caps. 13 e D); Cihan é "alta" pela régua da própria H.1. Já resolvido hoje: H.1 × H.5 em 77.
+- **Onda 1 — apêndice H ✅ texto fechado (13/09; AD-048; rodada 10 PASS WITH FIXES, correções conferidas)**: lista impressa só com as 72 citadas,
+  confiança composta inteira, `tools/citacoes.py` com leitura de célula com escape (18 mutantes), H.4 em tabela de
+  licenças com reconhecimento pelo título do painel; 13 pp (301–313). Canal do pedido de autorização (contato do site `whitebeard.dev`) confirmado pelo fundador em 13/09; snapshot republicado. Onda 6: viúva de 4 linhas na última página do H; emoji
+  colorido na p. 148. Lições L-044, L-045, L-046.
+- **Onda 1 — caps. 16 e 80: pareceres prontos, aguardam "siga" (13/09)**: cap. 16 em
+  `.specs/plans/2026-09-13-revisao-externa-gpt-cap-16.md` (D-16-1 linha "O repositório decide"; D-16-2 *loop
+  engineering*); cap. 80 em `…-cap-80.md` (13/09, "siga": D-80-1 = CTO; D-80-2 = sem o "Hoje," da epígrafe; D-80-3 como recomendado; endereço da tese dado pelo fundador — em aplicação). A cópia do GPT do cap. 80 não entra no repositório (nome do
+  ex-empregador); registro por caminho e hash.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

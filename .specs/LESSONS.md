@@ -272,6 +272,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: tools/check-citations.py (regex CIT e PARTIDA com [A-Z]); revisão do apêndice F, 13/09 (tools/check-citations.py)
 - last seen: 2026-09-13T19:32:27Z
 
+### L-044 - Mutante que reprova pode reprovar pelo motivo errado: os quatro mutantes de número da H.1 deram exit 1 porque a frase nem era achada (regex com espaço literal; o parágrafo reenrolado quebrou 'de⏎média') — rode o controle primeiro e confira a mensagem de cada mutante, não só o exit; entre palavras de prosa, use \s+.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 097-apendice-h-fontes
+- evidence: tools/bibliografia.py (regex da frase da H.1); .specs/features/097-apendice-h-fontes/validation.md › Rodada 8 (tools)
+- last seen: 2026-09-13T20:47:21Z
+
+### L-045 - Parser de tabela Markdown que divide a linha em todo '|' corta em silêncio a célula que contém '\|' (título de página, comando com pipe): cinco citações saíram truncadas no PDF com todos os gates verdes — divida com (?<!\\)\|, leia as colunas por posição, reprove linha com número de células errado e tenha um mutante com '\|' dentro da célula.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
+- features: 097-apendice-h-fontes
+- evidence: tools/bibliografia.py:55 (split em todo |); docs/bibliografia.md:59,91,111,113,115; validation.md › Rodada 8 book-reviewer (tools)
+- last seen: 2026-09-13T21:11:47Z
+
+### L-046 - Correção de rodada que troca um qualificador ou uma contagem ('no e-book' → 'da edição impressa', 'três famílias') tem de ser medida no artefato que a frase nomeia antes de fechar: o pdffonts do PDF mostrou oito famílias embutidas; e comentário HTML de gerador dentro de documento injetado por render: doc sai impresso se a diretiva não o pular.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book` · harmful: 0
+- features: 097-apendice-h-fontes
+- evidence: book/97-fontes.md (H.3, famílias tipográficas; H.5, cabeçalho do gerador na p. 306); validation.md › Rodada 9 book-reviewer (book)
+- last seen: 2026-09-13T21:34:21Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

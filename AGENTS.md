@@ -34,6 +34,9 @@ o livro ensina: cada capítulo é uma feature em `.specs/`, tem Definition of Re
   título escrito à mão vira mentira de procedência no próximo bump (aconteceu: 16 arquivos diziam `kit--v0.4.0`
   enquanto injetavam de v0.5.0). A função `titulo()` põe a tag em code span para o `--` não virar travessão na
   impressão — sem isso, quem copia o título pede ao git uma tag que não existe.
+- **Todo título de painel começa pela origem**: `kit` ou `laboratório` (material do kit, MIT), `este livro` (captura
+  ou arquivo deste repositório, MIT) ou `serviço real` (trecho sanitizado, só leitura). É o que o apêndice H (H.4)
+  ensina o leitor a ler para saber a licença; o `inject.py` reprova título sem um desses prefixos (13/09/2026, AD-048).
 - **Fechar um bump do kit** = `book.yaml`, front matter `kit_ref:` dos capítulos, `marketplace.json` (`ref` **e** `sha` da entrada `kit`), `make saidas`, e um
   `grep -rn 'kit--v0\.' .specs/STATE.md docs/inventario-casos.md docs/sumario.md` atrás de qualquer linha que chame a tag
   velha de "atual"/"hoje" — a rodada 4 do cap. 13 achou três, envelhecidas exatamente como o capítulo avisa. **E
