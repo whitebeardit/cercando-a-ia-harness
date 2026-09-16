@@ -350,6 +350,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: conferência do "desde a versão 0.5.2" do cap. 10 (14/09/2026): "kit--v0.5.1gents/contract-reviewer.md: unknown revision"; refeita com ${t}: a redação entra na v0.5.2
 - last seen: 2026-09-14T18:00:00Z
 
+### L-057 - Caixa Honestidade só entra se diz o que o leitor não vai ver rodando ou o que a evidência não prova; o que nós ainda não fizemos é bastidor — onze specs exigiam a caixa sem esse crivo, e o refrão 'quando tivermos, entra aqui' repetido oito vezes lia como rascunho.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book` · harmful: 0
+- features: 000-livro
+- evidence: docs/guia-de-estilo.md:44 (book)
+- last seen: 2026-09-16T21:59:14Z
+
+### L-058 - Aviso de reprodutibilidade ('nenhum teste confere X') se prova rodando no kit fixado antes de reescrever a caixa, nunca copiando a caixa anterior — o teste do AsyncAPI existia desde a kit--v0.5.2 e a frase falsa sobreviveu a duas reescritas.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book` · harmful: 0
+- features: 006-contratos
+- evidence: book/06-contratos.md:239 (book)
+- last seen: 2026-09-16T21:59:14Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

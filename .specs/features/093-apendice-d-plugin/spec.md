@@ -78,7 +78,7 @@ Open questions:
 | PLG-03 | oito sem edição, sete com Bash | § D.2 |
 | PLG-04 | dependência | § D.3 |
 | PLG-05 | o que não resolve | § D.4 |
-| PLG-06 | a regra contra nós | caixa `.honesto` |
+| PLG-06 | a regra contra nós | parágrafo "Antes de instalar" que abre a D.1 (AD-053: sem caixa) |
 | PLG-07 | sanitização e gates | `make check` |
 | PLG-08 | chaves e verificação positiva | §§ D.1, D.3 |
 | PLG-09 | referência, não argumento | §§ D.1 (catálogos), D.5 (o que medimos); `check-apendice` |

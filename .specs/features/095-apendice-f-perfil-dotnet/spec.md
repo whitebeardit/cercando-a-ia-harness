@@ -79,7 +79,7 @@ Open questions:
 | DOT-03 | seu × nosso | § F.5 |
 | DOT-04 | ordem de começo | § F.6 |
 | DOT-05 | cinco × sete | fim da § F.1 |
-| DOT-06 | limite declarado | caixa `.honesto` |
+| DOT-06 | limite declarado | parágrafo de abertura do apêndice e F.7 "O que medimos" (AD-053: sem caixa) |
 | DOT-07 | gates | `make check`, `make stats` |
 | DOT-08 | voz de referência | todo o apêndice; `check-apendice` |
 | DOT-09 | chaves de ferramenta | §§ F.4, F.6 |

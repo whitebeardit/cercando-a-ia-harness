@@ -11,7 +11,7 @@ Pode rodar só `make check` e `make chapter N=NN` (nunca edita texto).
 
 Gates (todos, nesta ordem):
 - **A — Tese e público**: uma tese em uma frase; público certo; "qualquer consultoria escreveria isto?" → FAIL.
-- **B — Didática**: tensão → mecanismo → artefato → caso real → "você consegue" → honestidade; frase-regra citável; sem introdução inútil.
+- **B — Didática**: tensão → mecanismo → artefato → caso real → honestidade → "você consegue" (a caixa Honestidade colada à evidência que qualifica, nunca no meio de seção nem depois do "você consegue"; só entra se diz o que o leitor não vai ver rodando ou o que a evidência não prova — o que nós ainda não fizemos é bastidor); frase-regra citável; sem introdução inútil.
 - **C — Técnica e evidência**: todo código é injetado (diretiva resolvida, ref pinada); saídas reais; claims B/C com fonte+data; cada AC da spec satisfeito com `arquivo:linha` do capítulo; caixa `.caso-real` com classe/fonte/sanitização; lacuna declarada em Honestidade, nunca exemplo inventado.
 - **D — Voz Whitebeard**: sênior sem arrogância; zero palavras da lista proibida; cliente anônimo salvo autorização escrita; números só com `aprovado=`; **zero identificadores** (nomes, contas, hosts, ARNs, filas/tabelas reais, pessoas).
 - **E — Forma**: sem mermaid; figuras com alt; tabelas ≤ 4 colunas (ou aceitas pelo filtro); código ≤ 88 colunas; ≤ 18 páginas (`make stats`); P&B.

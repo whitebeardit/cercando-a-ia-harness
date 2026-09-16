@@ -63,7 +63,7 @@ neles. E diz o que mantém a tabela honesta: a cada modelo novo, uma linha é re
 5. The chapter SHALL responder à regra final do brief — sem os termos *harness engineering* e *loop engineering* o argumento fica de pé — listando os fundamentos que ficam (defesas em camadas, verificação independente, contrato como gate, especificação verificável, sensor externo como condição de parada, menor privilégio, fonte única, ironias da automação, *mutation testing*) e dizendo, com a fonte, que o nome é de fevereiro de 2026 e é convergência, não origem; e, desde 13/09/2026 (AD-045), que a formulação mais detalhada encontrada naquele ano descreve o harness com vocabulário de controle anterior aos nomes (guias e sensores, antecipação e realimentação), com `[Böckeler harness, 2026]`  <!-- ubiquitous -->
 6. The chapter SHALL fechar com o loop do cap. 15 §7 como o que mantém a tabela honesta (a cada modelo novo, reavaliar a linha: medir, e tirar o componente só se o modelo o dispensar; manter também é resultado) e com a frase final do livro, que retoma a frase-regra do cap. 0  <!-- ubiquitous -->
 7. IF o fecho afirmar uma quantidade sobre o livro (capítulos, linhas, fontes) THEN the chapter SHALL tê-la contado no arquivo antes de escrever, com o `grep` registrado na nota do autor  <!-- unwanted -->
-8. The chapter SHALL trazer uma caixa Honestidade curta: nenhuma medição do cerco completo, a única direta mede andaime em benchmark — remissão ao cap. 1 §3.4  <!-- ubiquitous -->
+8. The chapter SHALL dizer, em prosa no parágrafo "Uma tabela como essa envelhece…", que nenhuma medição mede o cerco completo e a única direta mede andaime em benchmark — remissão ao cap. 1 §3.4 — sem caixa Honestidade: a caixa de uma linha repetia a do cap. 1 (AD-053, 16/09/2026)  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 3 páginas impressas no PDF, ≤ 4 citações em prosa por bloco (a tabela é estrutural), e o Fecho entre o cap. 15 e "Sobre o autor" no PDF e no sumário do EPUB  <!-- event-driven -->
 10. WHEN o fecho entra THEN `docs/sumario.md`, `docs/guia-do-leitor.md`, `book/15:364` ("depois daqui são apêndices"), `book/00:187` ("cinco movimentos") e as contagens de capítulos (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`) SHALL ser atualizados, e a coluna "Caps." das fichas citadas SHALL ganhar `16`  <!-- event-driven -->
 
@@ -90,7 +90,7 @@ neles. E diz o que mantém a tabela honesta: a cada modelo novo, uma linha é re
 | FECHO-05 | P1: sem os nomes, o argumento fica de pé | Specified | Pending |
 | FECHO-06 | P1: o loop e a frase final | Specified | Pending |
 | FECHO-07 | P1: quantidades contadas no arquivo | Specified | Pending |
-| FECHO-08 | P1: Honestidade de uma linha | Specified | Pending |
+| FECHO-08 | P1: limite da tabela em prosa, sem caixa (AD-053) | Done | Verified |
 | FECHO-09 | P1: gates e forma | Specified | Pending |
 | FECHO-10 | P1: o que muda fora do capítulo | Specified | Pending |
 

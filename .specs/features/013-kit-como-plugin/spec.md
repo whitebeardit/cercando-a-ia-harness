@@ -92,7 +92,7 @@ revisado em PR, que **bloqueia**).
 5. The chapter SHALL mostrar a política de implantação sem sobrescrever (`+ criado` / `= mantido`), com a segunda execução como teste, e SHALL registrar que a instalação só está feita quando o bloqueio acontece  <!-- ubiquitous -->
 6. The chapter SHALL nomear três preços do pacote: ele leva código e não estado; a primeira aplicação num alvo com história diverge; e desinstalar não é o inverso de instalar  <!-- ubiquitous -->
 7. WHEN o capítulo narra o caso 18 THEN the chapter SHALL parafrasear a versão da instância, sem citar a string exata  <!-- event-driven -->
-8. The chapter SHALL declarar numa caixa Honestidade as quatro lacunas verificáveis (canal de mão única até este capítulo; o script não atualiza o que envelheceu e o aviso não separa o antigo do adaptado; o drift encontrado na própria ref; a paridade do Cursor)  <!-- ubiquitous -->
+8. The chapter SHALL declarar numa caixa Honestidade, no fim da §7 e antes do "Você consegue", as duas lacunas que mudam o que o leitor faz ao instalar: o script não atualiza o que envelheceu e o aviso não separa o antigo do adaptado; a paridade parcial do Cursor (o motor fora do mecanismo de dependência). O canal de mão única e o drift na própria ref são bastidor da produção e ficam em `.specs/` (AD-053, 16/09/2026)  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 16 páginas, e sem repetir trecho já publicado dos caps. 02 e 04  <!-- event-driven -->
 10. The chapter SHALL trazer, na seção 3, o momento de instalar (AD-042, 12/09/2026): os dois comandos, a prova positiva por `plugin list`/`plugin details`, a escolha entre os dois catálogos e as duas linhas de segurança (MCPs sobem com o plugin; ler os cinco hooks antes) — e, na seção 2, a divisão de permissões dos nove sub-agentes; a repetição dos dois comandos com o apêndice D.1 é deliberada (o apêndice é referência; o capítulo, o momento).
 
@@ -121,7 +121,7 @@ uma escrita que deve ser bloqueada.
 | PLUG-05 | P1: implantar sem sobrescrever; a instalação se prova pelo bloqueio | Verified | Verified |
 | PLUG-06 | P1: os três preços do pacote | Verified | Verified |
 | PLUG-07 | P1: caso 18 parafraseado | Verified | Verified |
-| PLUG-08 | P1: as quatro lacunas honestas | Verified | Verified |
+| PLUG-08 | P1: as duas lacunas que mudam a instalação, no fim da §7 (AD-053) | Done | Verified |
 | PLUG-09 | P1: gates verdes, forma e não-repetição | Verified | Verified |
 | PLUG-10 | P1: o momento de instalar na seção 3 e as permissões dos agentes na seção 2 (AD-042) | Verified | Verified |
 

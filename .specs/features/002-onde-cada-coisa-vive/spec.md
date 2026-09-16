@@ -57,7 +57,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 2. WHEN o leitor consulta a tabela das casas THEN the chapter SHALL listar, para cada artefato citado, casa + quem lê + quando + arquivo real injetado de repositório em referência pinada  <!-- event-driven -->
 3. The chapter SHALL conter a regra de decisão em uma frase citável e a sequência de decisão (fato → rules → skill → hook → subagente → MCP → plugin → vault → gerado)  <!-- ubiquitous -->
 4. WHEN o capítulo cita o serviço real THEN the chapter SHALL usar apenas trechos de `assets/des/` (sanitizados) e a caixa `.caso-real` com classe, fonte e sanitização  <!-- event-driven -->
-5. IF uma casa não tem exemplo executado nos repositórios THEN the chapter SHALL dizer isso numa caixa Honestidade em vez de inventar exemplo  <!-- unwanted-behavior -->
+5. IF uma casa não tem exemplo executado nos repositórios THEN the chapter SHALL dizer isso em prosa, na seção da casa, em vez de inventar exemplo — sem caixa Honestidade neste capítulo: a confissão da política gerenciada (casa ORG) tem casa única no cap. 4, e a casa GERADO já é exercitada pelo laboratório (AD-053, 16/09/2026)  <!-- unwanted-behavior -->
 6. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas com ≤ 4 colunas)  <!-- state-driven -->
 7. WHEN `make check` roda THEN the chapter SHALL passar em inject, evidência, palavras proibidas, nomes, largura e links com exit 0  <!-- event-driven -->
 
@@ -84,7 +84,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 | VIVE-02 | P1: tabela artefato → casa/quem/quando/arquivo | Done | Verified |
 | VIVE-03 | P1: regra de decisão citável + sequência | Done | Verified |
 | VIVE-04 | P1: serviço real só sanitizado, em caixa de caso | Done | Verified |
-| VIVE-05 | P1: honestidade nas casas sem exemplo | Done | Verified |
+| VIVE-05 | P1: casa sem exemplo declarada em prosa, sem caixa (AD-053) | Done | Verified |
 | VIVE-06 | P1: forma Kindle | Done | Verified |
 | VIVE-07 | P1: gates verdes | Done | Verified |
 

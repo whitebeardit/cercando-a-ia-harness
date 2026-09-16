@@ -84,7 +84,9 @@ Dimensionamento tlc: capítulo novo = Large (Design com o mapa de casos); revis�
 ## Never
 - Nome de cliente, provedor, pessoa, conta AWS, host, ARN ou fila/tabela real fora de `docs/autorizacoes/` (hook bloqueia).
 - Número (US$, R$, %) num caso real sem `aprovado=` registrado em `docs/autorizacoes/numeros.md`.
-- Inventar bio, fato, resultado ou trecho de código. O que não existe vai numa caixa Honestidade.
+- Inventar bio, fato, resultado ou trecho de código. O que não existe vai numa caixa Honestidade — se disser o que o
+  leitor não vai ver rodando ou o que a evidência não prova; o que nós ainda não fizemos é bastidor e vai para `docs/`
+  (guia › critério da caixa, 16/09/2026).
 - **Escrever quantidade sobre o próprio livro sem contá-la no arquivo** — "metade do critério" (eram três
   orações), "sempre a mesma família" (metade ficava fora), "em duas fases" (eram quatro), "a terceira linha"
   (era a quarta), "quatro documentos" (eram sete), "sete demonstradas" (eram seis). Três rodadas seguidas de

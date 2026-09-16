@@ -1200,6 +1200,60 @@ nova do texto; `make all validate` 0, `check-forma` 0, 316 pp. Snapshot público
 
 **Data.** 2026-09-14. **Status.** active.
 
+### AD-053 — Caixas Honestidade lidas como leitor: 24 → 14, uma casa por confissão, refrão só no cap. 1, honestidade antes do "você consegue" (16/09/2026)
+
+**Contexto.** O fundador pediu uma leitura das 24 caixas `.honesto` com olhos de leitor — fluidez e reprodutibilidade —,
+porque "às vezes não vale a pena ter ela por não estar agregando ao aprendizado". O parecer
+(`.specs/plans/2026-09-16-revisao-caixas-honestidade.md`) leu cada caixa com dez linhas antes e oito depois, mediu
+posição e repetições por `grep`: 14 pagam a página; 10 repetem a prosa logo acima (cap. 9, três vezes na mesma caixa),
+repetem outra caixa (política gerenciada em 02/04/A; `oasdiff` em 06/14/E; *mutation testing* em 07/09; "a pesquisa não
+mede o cerco" em 01/16) ou levam bastidor que o critério de 31/08 já exclui (datas de releitura, plano gratuito da
+plataforma, "entra no próximo bump", política de aprovação de números, sanitizador de um repositório). O refrão "quando
+tivermos, o número entra aqui" aparecia oito vezes em seis capítulos. Onze critérios de spec exigiam a caixa sem esse
+crivo. O que mais vale para reprodutibilidade está em cinco caixas (06, 07, 11, 12, 13): "o laboratório não emite
+traces", "nunca sofreu a dependência de ordem", "o laboratório não roda o diff de contrato" (o parecer dizia "nenhum teste confere o evento contra o AsyncAPI", e a
+rodada mostrou que isso era falso — ver Consequências), "`divergente` não separa velho de
+adaptado".
+
+**Decisão (do fundador, 16/09: "gere o plano para aplicar tudo o que foi recomendado").** (1) A caixa fica entre a
+evidência que qualifica e o "Você consegue"; o guia troca a ordem dos dois últimos movimentos, e o capítulo fecha em
+ação. (2) Uma casa por confissão: política gerenciada no cap. 4, diff de contrato no CI no cap. 6, *mutation testing* no
+cap. 7, "a pesquisa não mede o cerco" no cap. 1; os outros remetem em meia frase ou nada. (3) O refrão só no cap. 1.
+(4) A caixa boa diz o que o leitor não vai ver rodando (laboratório × serviço real) ou o que a evidência não prova e o
+que provaria; o que nós ainda não fizemos é bastidor, mesmo verdadeiro. (5) O D vira parágrafo "Antes de instalar" — o
+filtro `boxes.lua` rotula qualquer `.honesto`, então trocar o rótulo é sair da caixa. Regra em três lugares, mudados
+juntos: guia (estrutura e critério), `AGENTS.md` › Never, `book-reviewer` gate B. Cinco critérios reescritos **antes**
+do texto: FUND-06, VIVE-05, VERF-06, PLUG-08, FECHO-08.
+
+**Consequências (16/09).** Lote 0 (regra antes do texto): guia, `AGENTS.md`, `book-reviewer`, cinco specs em
+`Specified`, parecer corrigido ao planejar — a caixa do cap. 05 não está colada ao caso 22 (há um parágrafo entre
+eles) e o cap. 09 §6 já cita `[Jia e Harman, 2011]` em prosa, então cortar a caixa não perde ficha. Linha de base:
+**316 pp** no PDF de 16/09 — `00275d6`. Lote 1 (`d651995`): caps. 01, 02, 09 e 16, quatro caixas viram prosa ou saem.
+Lote 2 (`5307946`): doze caixas enxugadas, seis movidas para antes do "Você consegue". Lote 3 (`a0cee72`): apêndices A,
+B, D, E e F; F ganha "F.7 O que medimos" (14 testes, 0 falhas, SDK 10.0.103, `bash tools/test-dotnet.sh` 8 ok — medido
+na tag). Lote 4 (o commit que registra esta AD): quatro `leitor-teste` (16 arquivos, pergunta de leitura corrida) e
+cinco `book-reviewer` (21 arquivos) em contexto limpo, mais reverificação independente — notas em cada `validation.md`
+e `leitor-teste.md`. **Cap. 06 reprovado na rodada 1**: "nenhum teste confere o evento emitido contra o AsyncAPI" era
+falso desde a `kit--v0.5.2` (`cliente-atualizado.asyncapi.unit.test.ts`, três testes; o cap. 07 os conta); a caixa
+antiga já carregava o erro, o parecer o listou como aviso a preservar e a reescrita o manteve → corrigido, **L-058**
+(aviso de reprodutibilidade se prova rodando no kit fixado, nunca copiando a caixa anterior). Outros achados
+corrigidos: caixa movida para o fim de outra seção precisa de oração de ligação que nomeie o que qualifica (04, 06,
+07, 08, 13 — o leitor-teste tropeçou em todas sem ela); cap. 02 — é a política gerenciada, não a casa ORG inteira, que
+está descrita sem exercício (o cap. 01 mostra ORG em uso no cliente A); cap. 04 — a proteção de branch tem o caso do
+cap. 01, não "pela documentação"; cap. 10 — o recap cortado carregava a única ressalva sobre `[Cihan et al., 2025]`
+(preprint, código sintético), agora na prosa que cita o número, e o placar × "rodada 1" do fecho explicado; cap. 05:74
+alinhado à tag (definição única de `inferred` na skill); remissões órfãs ao cap. 14 (06, C, G) apontadas para o cap.
+6; "Antes de instalar" passa a abrir a D.1; F.7 com comandos da raiz. **Cap. 03**: a caixa deixou de afirmar ausência
+de medição — existem duas avaliações de 2026 sobre `AGENTS.md` que discordam entre si (Gloaguen et al., arXiv
+2602.11988: sem ganho de sucesso, +20 % de custo; Lulla et al., arXiv 2601.20404: −28,6 % de tempo, −16,6 % de tokens
+em 124 PRs); incorporá-las é rodada de evidência própria (`evidence-checker`, fichas, apêndice H, linha `AGENTS.md`
+da tabela do Fecho) — **pendente no Handoff**. Reverificação: 16 PASS, 5 PASS WITH FIXES aplicados (00, 03, 04, 10,
+B). `make check` 0, `check-apendice` 0, `check-forma` 0. **316 → 311 pp** (04: 18→17; 09, 12, 13: −1 cada; D: 6→5;
+03 segue em 18). 24 → 14 caixas; refrão só no cap. 01. Exceção registrada: a caixa do cap. 01 §3.3 fica no meio da
+§3, colada à pesquisa que qualifica — é a âncora do livro. **L-057** (critério da caixa) e **L-058** registradas.
+
+**Data.** 2026-09-16. **Status.** active.
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1598,6 +1652,13 @@ nova do texto; `make all validate` 0, `check-forma` 0, 316 pp. Snapshot público
   só de carimbo (`032747b`, `380e697`); 316 pp. **Snapshot público republicado** com o livro em `kit--v0.5.9` (verificação
   LIMPO; catálogo com `ref` e `sha`). **Próximo**: Onda 6 (inclui renomear a faixa "ordem padrão" da figura
   `ordem-entre-servicos` para "para acrescentar").
+- **Caixas Honestidade lidas como leitor (16/09; AD-053)** ✅: parecer `.specs/plans/2026-09-16-revisao-caixas-honestidade.md`;
+  24 → 14 caixas; honestidade antes do "você consegue" (guia, `AGENTS.md`, `book-reviewer`); uma casa por confissão;
+  refrão só no cap. 1. Lotes `00275d6`, `d651995`, `5307946`, `a0cee72` + lote 4 (rodadas, correções, esta AD).
+  **311 pp** (era 316; 03 segue em 18). Cap. 06 reprovado na rodada 1 e corrigido (L-058). **Pendente**: rodada de
+  evidência do cap. 03 — duas medições de 2026 sobre `AGENTS.md` (arXiv 2602.11988 e 2601.20404, resultados opostos)
+  via `evidence-checker`, fichas em `docs/referencias.md`, apêndice H e a linha `AGENTS.md` da tabela do Fecho; decidir
+  se o `book-reviewer` mudado vai ao snapshot público do harness.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

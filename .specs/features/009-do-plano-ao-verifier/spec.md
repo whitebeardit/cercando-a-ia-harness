@@ -65,7 +65,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo descreve o Verifier THEN the chapter SHALL injetar o relatório real (sensor de discriminação, gate check, summary) e explicar cada parte sem inflar (3 mutações = sensor leve)  <!-- event-driven -->
 4. WHEN o capítulo cita o serviço real THEN the chapter SHALL usar apenas trechos de `assets/des/docs/features/plan/…` e `assets/des/docs/fixes/…` (sanitizados) em caixa `.caso-real`, dizendo que o método formal não foi usado ali  <!-- event-driven -->
 5. WHEN o capítulo narra os casos 11 e 23 THEN the chapter SHALL seguir estritamente as linhas citadas  <!-- event-driven -->
-6. IF o livro não tem caso de mutation testing completo THEN the chapter SHALL dizer isso numa caixa Honestidade  <!-- unwanted-behavior -->
+6. IF o livro não tem caso de mutation testing completo THEN the chapter SHALL dizer isso na prosa da §6 (o sensor de discriminação não substitui *mutation testing*), remetendo ao cap. 7, que é a casa única dessa confissão — sem caixa Honestidade neste capítulo: o gate mudo já está narrado na §3 e o serviço real sem o método formal na §7 (AD-053, 16/09/2026)  <!-- unwanted-behavior -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em todos os gates com exit 0  <!-- event-driven -->
 
@@ -93,7 +93,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 | VERF-03 | P1: relatório do Verifier real, sem inflar | Done | Verified |
 | VERF-04 | P1: serviço real só sanitizado, com a ressalva do método | Done | Verified |
 | VERF-05 | P1: casos 11 e 23 estritos | Done | Verified |
-| VERF-06 | P1: honestidade sobre mutation testing | Done | Verified |
+| VERF-06 | P1: mutation testing declarado na prosa da §6, sem caixa (AD-053) | Done | Verified |
 | VERF-07 | P1: forma Kindle | Done | Verified |
 | VERF-08 | P1: gates verdes | Done | Verified |
 

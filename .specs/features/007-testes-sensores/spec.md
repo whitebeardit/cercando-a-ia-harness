@@ -68,7 +68,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo mostra a primeira execução e a execução verde do characterization test THEN the chapter SHALL usar as saídas reais `assets/saidas/lab-characterization-*.txt` geradas por `make saidas`  <!-- event-driven -->
 4. The chapter SHALL conter as regras citáveis "teste sem nome não é sensor", "suíte que fica vermelha e verde sem mudança de código ensina o time a desconfiar dela", "no legado, congele antes de mexer: `.verified.txt` só humano aprova" e "cobertura é piso, não sensor"  <!-- ubiquitous -->
 5. WHEN o capítulo narra os casos 19 e svc-07 THEN the chapter SHALL seguir estritamente as linhas citadas, sem valores, CNPJ, nomes, IDs de registro, hosts ou nomes de ferramenta além do permitido  <!-- event-driven -->
-6. IF não há caso real de mutation testing THEN the chapter SHALL dizer isso numa caixa Honestidade, junto com "cobertura é piso" e "o laboratório não tem teste de integração com banco"  <!-- unwanted-behavior -->
+6. IF não há caso real de mutation testing THEN the chapter SHALL dizer isso numa caixa Honestidade no fim da §7, antes do "Você consegue", junto com "cobertura é piso" e "o laboratório nunca sofreu a dependência de ordem" — casa única dessa confissão (AD-053, 16/09/2026)  <!-- unwanted-behavior -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas fora de painéis)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em todos os gates com exit 0  <!-- event-driven -->
 

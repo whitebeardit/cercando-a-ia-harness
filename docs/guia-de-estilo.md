@@ -6,8 +6,10 @@ abstrato; mecanismo antes de conselho; caso real antes de princípio. Primeira p
 primeira do singular só na abertura e no "Sobre o autor".
 
 ## Estrutura de capítulo
-tensão (o que dói) → mecanismo (por que dói) → artefato (o arquivo real) → caso real → "você consegue" (o que fazer hoje)
-→ honestidade (o que ainda não sabemos). Uma frase-regra citável por capítulo.
+tensão (o que dói) → mecanismo (por que dói) → artefato (o arquivo real) → caso real → honestidade (o que ainda não
+sabemos) → "você consegue" (o que fazer hoje). Uma frase-regra citável por capítulo. A ordem dos dois últimos mudou em
+16/09/2026 (AD-053): a caixa Honestidade fica colada à evidência que ela qualifica, e o capítulo fecha em ação — nunca
+no meio de uma seção, nunca depois do "você consegue".
 
 ## Apêndice (12/09/2026, AD-042)
 Apêndice é consulta, não leitura: quem chega tem uma pergunta e o terminal aberto. Por isso ele **não** segue a
@@ -49,6 +51,17 @@ fase e eis o que falta"), limite da evidência ("um caso não prova o padrão"),
 contabilidade de rodadas de revisão. O fundador removeu a caixa do cap. 80 por esse motivo: era verdadeira e não
 interessava a quem lê para aprender. Se a caixa não sobrevive à pergunta, a informação vai para `docs/`, não para
 o livro.
+**Três regras a mais (16/09/2026, AD-053), tiradas da leitura das 24 caixas como leitor** (parecer em
+`.specs/plans/2026-09-16-revisao-caixas-honestidade.md`):
+- **A caixa boa diz o que o leitor não vai ver rodando** (laboratório × serviço real: "o laboratório não emite
+  traces", "cinco de seis regras ainda `inferred`") **ou o que a evidência não prova e o que provaria** ("uma taxa
+  exigiria grupo sem revisor, falso positivo e defeito escapado"). A caixa ruim diz o que nós ainda não fizemos —
+  isso é bastidor, mesmo quando é verdade.
+- **Uma casa por confissão.** Cada lacuna é confessada num capítulo só — o que ensina o mecanismo —, e os outros
+  remetem em meia frase ou nada: política gerenciada no cap. 4; diff de contrato no CI no cap. 6; *mutation testing*
+  no cap. 7; "a pesquisa não mede o cerco" no cap. 1.
+- **O refrão "quando tivermos, o número entra aqui" só no cap. 1.** Repetido, ele vira placeholder de segunda edição
+  e o leitor sente que comprou um rascunho. Dito uma vez, é a promessa do livro.
 Epígrafe (só na abertura e no "Sobre o autor"): `::: {.epigrafe}` com assinatura em `[— …]{.assinatura}` (sem assinatura no "Sobre o autor", onde o capítulo já identifica o autor); itálico, sem borda, sem rótulo (CSS em `styles/`).
 
 ## Palavras e construções proibidas

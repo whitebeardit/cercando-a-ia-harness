@@ -64,7 +64,7 @@ vêm.
 Open questions:
 
 - **Aberta**: se o modelo de regra de negócio com identificador deve subir para o kit, fechando a lacuna que a
-  caixa de Honestidade declara. Decisão adiada: é mudança no kit, não no livro.
+  prosa que fecha a B.6 declara (AD-053: sem caixa). Decisão adiada: é mudança no kit, não no livro.
 
 ## Requirement Traceability
 
@@ -75,6 +75,6 @@ Open questions:
 | MOD-03 | quatro lacunas impressas | §§ B.2, B.3, B.4, B.5 |
 | MOD-04 | leitura por painel | §§ B.2, B.3, B.4, B.5 |
 | MOD-05 | preencher × deixar | § B.6 |
-| MOD-06 | lacuna do kit | caixa `.honesto` |
+| MOD-06 | lacuna do kit | prosa que fecha a B.6 (AD-053) |
 | MOD-07 | gates | `make check`, `make stats` |
 | MOD-08 | voz de referência | § B.6; `check-apendice` |

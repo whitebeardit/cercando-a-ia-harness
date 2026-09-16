@@ -78,8 +78,9 @@ que fecha a lacuna.**
   (`tools/check-apendice.py` reprova "(E.9)" e afins). A coesão em si não tem métrica — quem julga é a pergunta de
   leitura corrida do `leitor-teste`, com piso 4, e o gate B do `book-reviewer`.
 - **NODE-10** — O apêndice SHALL declarar, **na prosa que fecha a E.1**, quais dos cinco mecanismos são catraca no
-  serviço real e quais ficaram no papel; e SHALL declarar o limite de evidência em caixa `.honesto` (só se passar no
-  critério do guia, AD-042): o que só existe no laboratório, e que `oasdiff` é prescrito e não roda em nenhum dos dois.
+  serviço real e quais ficaram no papel; e SHALL declarar o limite de evidência na prosa que fecha a E.9 (AD-053: sem
+  caixa): o que só existe no laboratório e que a prova de escala é parcial. A confissão do `oasdiff` tem casa única no
+  cap. 6.
   A síntese saiu da caixa `.caso-real` na v4 e o AC acompanhou.
 - **NODE-11** — Zero nome de cliente, pessoa, host, conta ou cifra; `make check` e `make all validate` exit 0; ≤ 11 pp
   reais no PDF (o teto que vale; era 10 até a v3 — a passada de coesão da v4 gastou uma página em ligações e o fundador
@@ -100,7 +101,7 @@ que fecha a lacuna.**
 | NODE-07 | cinco itens numerados; `isolatedModules` | `grep -c '^[1-5]\. ' book/94-*.md` = 5 |
 | NODE-08 | toda seção E.2–E.6 tem ≥ 40 palavras fora de diretiva | leitura + `make stats` |
 | NODE-09 | zero `kit:` na prosa (fora de título e de corpo de painel); `npm i traceability@3.2.3`, MIT, "do autor deste livro", "não cria nem exporta *spans*" | `grep -n 'kit:' build/md/94-*.md` só em títulos `**kit ·` ou dentro de painel; `grep -c 'traceability@3.2.3' book/94-*.md` = 1 |
-| NODE-10 | a prosa da E.1 diz quais dois são catraca e quais três ficaram no papel; a caixa `.honesto` cita `oasdiff` e o que só existe no laboratório | leitura contra `docs/guia-de-estilo.md` |
+| NODE-10 | a prosa da E.1 diz quais dois são catraca e quais três ficaram no papel; a prosa que fecha a E.9 diz o que só existe no laboratório e que a prova é parcial (AD-053) | leitura contra `docs/guia-de-estilo.md` |
 | NODE-11 | gates verdes; páginas reais; voz de referência | `make check` (inclui `check-apendice.py book/94-*.md`); `make stats`; `pdftotext -layout` contando de "Apêndice E" a "Apêndice F" |
 | NODE-12 | zero ponteiro seco no corpo; cada seção abre e fecha dizendo o que o leitor leva; leitura corrida ≥ 4 | `check-apendice.py` (regra 6); leitura do `book-reviewer` (gate B); `leitor-teste.md` |
 
@@ -140,6 +141,6 @@ a ponta sem tropeçar?").
 | NODE-07 | E.8 | grep |
 | NODE-08 | todas | book-reviewer |
 | NODE-09 | todas | book-reviewer |
-| NODE-10 | E.1 + caixa | book-reviewer |
+| NODE-10 | E.1 + prosa que fecha a E.9 (AD-053) | book-reviewer |
 | NODE-12 | todas | `check-apendice.py` (ponteiro), leitor-teste (leitura corrida), book-reviewer (gate B) |
 | NODE-11 | todas | `make check`, `make stats`, `make all validate`, hook de nomes |

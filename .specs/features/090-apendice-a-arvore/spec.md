@@ -58,7 +58,7 @@ regra para problema que ainda não tive.
 
 - Explicar cada mecanismo (é o corpo do livro); o apêndice remete.
 - Os perfis de stack (apêndices E e F) e a checklist por fase (apêndice C).
-- A árvore de um repositório maduro: a caixa de Honestidade declara que ela não existe aqui.
+- A árvore de um repositório maduro: a linha "Limite:" no fim da A.3 declara que ela não existe aqui (AD-053: sem caixa).
 
 ## Assumptions & Open Questions
 
@@ -79,7 +79,7 @@ Open questions:
 | ARV-04 | o que não vem | fim da § A.1 |
 | ARV-05 | ordem | § A.2 |
 | ARV-06 | crescimento | § A.3 |
-| ARV-07 | divergência real | caixa `.honesto` |
+| ARV-07 | divergência real | linha "Limite:" no fim da A.3 (AD-053) |
 | ARV-08 | gates | `make check`, `make stats` |
 | ARV-09 | ação e momento; o que falta | § A.2 (tabela e passo 2); fim da § A.1 |
 | ARV-10 | voz de referência | abertura; `check-apendice` |

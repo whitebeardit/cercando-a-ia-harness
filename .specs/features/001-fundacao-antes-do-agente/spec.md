@@ -63,7 +63,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo cita pesquisa THEN the chapter SHALL dizer, na mesma seção ou em caixa, o que a pesquisa NÃO mede (indivíduos em tarefas ≠ organizações com harness)  <!-- event-driven -->
 4. WHEN o capítulo cita o serviço real THEN the chapter SHALL usar apenas trechos de `assets/des/` (ci.yml, .husky, commitlint) e a caixa `.caso-real` com classe, fonte e sanitização  <!-- event-driven -->
 5. WHEN o capítulo narra o cliente A (caso 1 e 2) THEN the chapter SHALL seguir estritamente as linhas citadas da fonte e marcar o que ainda está em curso  <!-- event-driven -->
-6. IF um critério da fundação não tem medição real nos nossos clientes (linha de base DORA) THEN the chapter SHALL declarar isso numa caixa Honestidade em vez de inventar número  <!-- unwanted-behavior -->
+6. IF um critério da fundação não tem medição real nos nossos clientes (linha de base DORA) THEN the chapter SHALL declarar isso em prosa, logo depois do painel da fase 0, em vez de inventar número — sem caixa própria: a promessa "quando tivermos, entra aqui" fica só na caixa Honestidade da §3.3 (AD-053, 16/09/2026)  <!-- unwanted-behavior -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em inject, evidência, palavras proibidas, nomes, largura, links, figuras e citações com exit 0  <!-- event-driven -->
 
@@ -91,7 +91,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 | FUND-03 | P1: o que a pesquisa não mede | Done | Verified |
 | FUND-04 | P1: serviço real só sanitizado | Done | Verified |
 | FUND-05 | P1: cliente A estrito à fonte; em curso marcado | Done | Verified |
-| FUND-06 | P1: honestidade na linha de base | Done | Verified |
+| FUND-06 | P1: linha de base declarada em prosa, sem caixa própria (AD-053) | Done | Verified |
 | FUND-07 | P1: forma Kindle | Done | Verified |
 | FUND-08 | P1: gates verdes (inclui citações) | Done | Verified |
 

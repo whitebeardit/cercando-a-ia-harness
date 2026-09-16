@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 57,
+  "next_id": 59,
   "lessons": [
     {
       "id": "L-001",
@@ -1012,6 +1012,42 @@
       ],
       "created": "2026-09-14T18:00:00Z",
       "last_seen": "2026-09-14T18:00:00Z"
+    },
+    {
+      "id": "L-057",
+      "key": "spec_precision_gap::caixa honestidade so entra se diz o que o leitor nao vai ver rodando ou o que a evidencia nao prova o que nos ainda nao fizemos e bastidor onze specs exigiam a caixa sem esse crivo e o refrao quando tivermos entra aqui repetido oito vezes lia como rascunho",
+      "text": "Caixa Honestidade só entra se diz o que o leitor não vai ver rodando ou o que a evidência não prova; o que nós ainda não fizemos é bastidor — onze specs exigiam a caixa sem esse crivo, e o refrão 'quando tivermos, entra aqui' repetido oito vezes lia como rascunho.",
+      "signal": "spec_precision_gap",
+      "scope": "book",
+      "status": "candidate",
+      "features": [
+        "000-livro"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "docs/guia-de-estilo.md:44 (book)"
+      ],
+      "created": "2026-09-16T21:59:14Z",
+      "last_seen": "2026-09-16T21:59:14Z"
+    },
+    {
+      "id": "L-058",
+      "key": "gate_fail::aviso de reprodutibilidade nenhum teste confere x se prova rodando no kit fixado antes de reescrever a caixa nunca copiando a caixa anterior o teste do asyncapi existia desde a kit v0 5 2 e a frase falsa sobreviveu a duas reescritas",
+      "text": "Aviso de reprodutibilidade ('nenhum teste confere X') se prova rodando no kit fixado antes de reescrever a caixa, nunca copiando a caixa anterior — o teste do AsyncAPI existia desde a kit--v0.5.2 e a frase falsa sobreviveu a duas reescritas.",
+      "signal": "gate_fail",
+      "scope": "book",
+      "status": "candidate",
+      "features": [
+        "006-contratos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "book/06-contratos.md:239 (book)"
+      ],
+      "created": "2026-09-16T21:59:14Z",
+      "last_seen": "2026-09-16T21:59:14Z"
     }
   ]
 }
