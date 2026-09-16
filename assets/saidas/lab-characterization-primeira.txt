@@ -1,4 +1,4 @@
-$ rm src/__tests__/unit/legacy/__snapshots__/*.snap   # sem baseline (kit @ kit--v0.5.8)
+$ rm src/__tests__/unit/legacy/__snapshots__/*.snap   # sem baseline (kit @ kit--v0.5.9)
 $ npx jest --ci -t characterization
 FAIL unit src/__tests__/unit/legacy/calcula-apto.characterization.unit.test.ts
 ● Legado — calcula-apto (characterization) › congela o comportamento atual da pontuacao de aptidao

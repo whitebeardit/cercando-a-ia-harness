@@ -1189,6 +1189,15 @@ limpo, `check-forma` 0, **316 pp**, capítulos tocados no teto. Rodadas em 002, 
 conferência minha sobre o cap. 10 deu resultado falso por um modificador do zsh (`$t:a`), e só a repetição com `${t}`
 mostrou que o revisor estava certo (L-056).
 
+**Adendo (16/09).** A varredura pelo conceito que a L-055 pede mostrou que o kit #31 era maior do que a linha citada:
+o perfil `templates/profiles/dotnet.md` (o que o leitor cola no `AGENTS.md` dele), o gotcha do exemplo e a coluna de gate
+do README ainda escreviam o gate .NET sem a conferência de formatação — em contradição com o que o F.6 passou a mandar.
+Kit **`kit--v0.5.9`** (`b7ad904`, CI verde no push e na tag; `gate_formata()` confere toda linha `dotnet build … dotnet
+test` nos quatro arquivos que definem o gate, e os da v0.5.8 reprovam em três; #31 fechada, nenhuma issue aberta). Os
+registros de execução em `.specs/` do exemplo ficam como atas de 29/08. Livro em `kit--v0.5.9` (`032747b`, capturas
+`380e697`): bump só de carimbo — o diff das regiões injetadas entre as duas tags mostra apenas os carimbos —, sem revisão
+nova do texto; `make all validate` 0, `check-forma` 0, 316 pp. Snapshot público republicado nesta rodada.
+
 **Data.** 2026-09-14. **Status.** active.
 
 ## Handoff
@@ -1584,11 +1593,11 @@ mostrou que o revisor estava certo (L-056).
   pelo `apply.sh`, a v0.5.6 os manifestos do plugin, com `tools/check-versao.py` no CI; #30 aberta). Texto das três revisões
   (`f4bf8a0`) e da reverificação independente (`bf67237`), capturas (`707c531`), tag inteira no impresso com gate
   (`6138e2b`); rodadas em 004, 012, 013, 015 e 090–095; L-052, L-053. `make all validate` 0, **315 pp**, todos no teto.
-- **Kit v0.5.7 e v0.5.8 ✅ e livro em `kit--v0.5.8` (14/09; AD-052)**: #13, #14, #28, #29, #30 fechadas; revisão e
-  reverificação independentes do bump com correções aplicadas (`5fcf15a`); 316 pp; kit #31 aberta (não afeta o livro).
-  **Snapshot público publicado** (`664288d..c755132`, árvore de `ad7fea1`, verificação LIMPO; catálogo em `kit--v0.5.8` +
-  sha). **Próximo**: Onda 6 (inclui renomear a faixa "ordem padrão" da figura `ordem-entre-servicos` para "para
-  acrescentar") e o kit #31.
+- **Kit v0.5.7–v0.5.9 ✅ e livro em `kit--v0.5.9` (14–16/09; AD-052)**: #13, #14, #28, #29, #30 e #31 fechadas — nenhuma
+  issue aberta no kit; revisão e reverificação independentes do bump com correções aplicadas (`5fcf15a`); a v0.5.9 é bump
+  só de carimbo (`032747b`, `380e697`); 316 pp. **Snapshot público republicado** com o livro em `kit--v0.5.9` (verificação
+  LIMPO; catálogo com `ref` e `sha`). **Próximo**: Onda 6 (inclui renomear a faixa "ordem padrão" da figura
+  `ordem-entre-servicos` para "para acrescentar").
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

@@ -13,8 +13,8 @@
       "source": {
         "source": "github",
         "repo": "whitebeardit/agentic-engineering-kit",
-        "ref": "kit--v0.5.8",
-        "sha": "42d33c24cda57e6e2e1a0c9a8cd3c5fd8e3cab76"
+        "ref": "kit--v0.5.9",
+        "sha": "b7ad904ef6873e33fd55009cc03b16379b0128d3"
       },
       "description": "Kit Whitebeard de engenharia com agentes: card-intake, agentes, hooks, MCP.",
       "license": "MIT"
