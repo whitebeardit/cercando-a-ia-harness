@@ -362,6 +362,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: book/06-contratos.md:239 (book)
 - last seen: 2026-09-16T21:59:14Z
 
+### L-059 - Conclusão negativa ('não existe medição publicada') exige busca declarada pelo tema no arXiv/Scholar com data e escopo registrados na ficha, e reconferência a cada bump — a de 07/09 não achou dois artigos de jan/fev 2026 sobre o próprio artefato do capítulo.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book` · harmful: 0
+- features: 003-agents-md
+- evidence: .specs/features/003-agents-md/spec.md:64 (book)
+- last seen: 2026-09-17T02:06:13Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

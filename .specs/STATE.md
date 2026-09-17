@@ -1251,6 +1251,62 @@ da tabela do Fecho) — **pendente no Handoff**. Reverificação: 16 PASS, 5 PAS
 B). `make check` 0, `check-apendice` 0, `check-forma` 0. **316 → 311 pp** (04: 18→17; 09, 12, 13: −1 cada; D: 6→5;
 03 segue em 18). 24 → 14 caixas; refrão só no cap. 01. Exceção registrada: a caixa do cap. 01 §3.3 fica no meio da
 §3, colada à pesquisa que qualifica — é a âncora do livro. **L-057** (critério da caixa) e **L-058** registradas.
+Commits em `origin/main` (`1a89362`; `97e6f7f` regenera o wrapper Codex do `book-reviewer`, que o `harness-check` do
+snapshot acusou); snapshot público **`a3bbef2`** publicado no mesmo dia, por decisão do fundador ("se foi modificado
+vai ao snapshot sim").
+
+**Data.** 2026-09-16. **Status.** active.
+
+### AD-054 — As duas medições de 2026 sobre `AGENTS.md` entram no cap. 03 e na tabela do Fecho (16/09/2026)
+
+**Contexto.** A AD-053 deixou a caixa Honestidade do cap. 03 dizendo "este capítulo não traz medição — nossa ou
+publicada", ainda uma afirmação de ausência, e a rodada de revisão lembrou dois estudos de 2026 que medem exatamente
+o artefato do capítulo, com resultados opostos: Gloaguen et al. (arXiv 2602.11988v2, oral no ICLR 2026 Workshop
+MemAgents; benchmark CTXbench + SWE-bench Lite: "does not generally improve task success rates, while increasing
+inference cost by over 20% on average"; "context files instructions are well followed, leading to more thorough
+testing and exploration") e Lulla et al. (arXiv 2601.20404v2, short paper no JAWs @ ICSE 2026; 124 PRs de 10
+repositórios, um agente: −28,64 % de tempo mediano, −16,58 % de tokens de saída, "comparable task completion
+behavior", corretude fora do escopo). Um livro cuja marca é disciplina de evidência não pode ignorar, no capítulo do
+`AGENTS.md`, as duas medições publicadas sobre ele. Plano em `.specs/plans/2026-09-16-evidencia-agents-md/plano.md`;
+conferência na fonte em `…/evidence-checker.md` (agente com web; frases literais por busca exata no HTML e no PDF;
+v2 dos dois; "nada posterior encontrado" em 2026-09-16; dois terceiros estudos anotados sem ficha).
+
+**Decisão (do fundador, 16/09: "qual sua recomendação?" → "faça o plano para seguir as recomendações e resolução
+desses pontos").** Fazer a rodada agora, antes da Onda 6; imprimir os percentuais com as ressalvas, como o cap. 01
+faz com o DORA; refletir a medição na tabela do Fecho — que **não tinha linha do `AGENTS.md`**: a spec fixava dez
+linhas e 1 direta; D-16-3 = 11ª linha "Contexto canônico (3)", *direta*, exceção de chave nova restrita a ela,
+contagem 2 diretas / 6 indiretas / 2 analogias / 1 hipótese; plano B (sem a linha) só se o PDF passasse de 3 pp
+depois de compactar.
+
+**Consequências (16/09).** Specs antes do texto: AGMD-06 reescrito; 016 com emenda de 16/09 (AC 2, 3, 4, 8, Assumption,
+Out of Scope); FON-07 em 75/67. Fichas `[Gloaguen et al., 2026]` e `[Lulla et al., 2026]` (classe C, confiança alta,
+`acesso 2026-09-16`, v2 e venue na Citação, workshop/short paper e o que não medem no "O que NÃO diz"); a
+conferência corrigiu quatro erros do meu resumo inicial — Gloaguen é v2 e oral em workshop do ICLR, não preprint sem
+revisão; a frase dos traces é outra; o custo é "mais de 20 %" na média (20 %/23 % por benchmark); Lulla usou um
+agente só e a economia é de tokens **de saída** (entrada e total sobem de leve). H em **75** citadas (67 altas, 8
+médias, 0 baixas; 5 de apoio), data de fecho 16/09; `docs/sumario.md` idem. Texto: caixa do cap. 03 com as duas
+medições, o que nenhuma mede, em que concordam e o experimento do leitor (duas citações na §7); Fecho com a 11ª
+linha e a prosa "Duas linhas são diretas"; cap. 01 §3.3 "as mais próximas são … e as duas medições do arquivo de
+contexto". A 11ª linha empurrou o Fecho para 4 pp (só a frase final na quarta); compactar a célula e as duas
+frases devolveu as **3 pp** — plano B não foi preciso. Cap. 03 segue em 18; **311 pp**. `make check` 0 (o
+`bibliografia.py` confere 75/67 contra o H), `check-forma` 0.
+Rodadas (16/09): `leitor-teste` em 03 e 16; `book-reviewer` em 03+16 (refez a conferência na fonte: os nove
+números e frases do cap. 03 batem; venues e v2 confirmados) e em 01+H (contagens recontadas fora do script:
+80 fichas, 75 citadas, 67/8/0, 5 de apoio) — 01 e H PASS; 03 e 16 PASS WITH FIXES com **dois achados altos**:
+"as duas concordam no mecanismo" não se sustenta em Lulla (lá o mecanismo é "we speculate"), e "duas medições de
+2026" afirmava um censo que a busca não fez — o revisor achou arXiv 2605.10039 (adesão a arquivos de configuração),
+2606.20512 (arquivo de contexto ajustado **melhora** a resolução, 33,0 % × 25,5 %) e **2607.27250** (28/07/2026,
+"Do Context Files Help Coding Agents?", que explica a oposição pela faixa de dificuldade das tarefas de cada agente).
+Correções: a caixa deixou de dizer "duas" e "concordam" — "as medições de 2026 … discordam entre si", "medem coisas
+diferentes, por isso convivem; só o primeiro mediu o mecanismo"; "nem uma nem outra mede o arquivo que este capítulo
+pede: curto, só com o que o agente não adivinha"; ">20 %" restrito ao arquivo gerado por modelo; "e mais de uma
+tarefa" de volta, com o que anotar (resultado, tempo, custo reportado); no Fecho, "medido em benchmark e em pull
+requests reais" no lugar de "resultados opostos", que fazia o leitor duvidar de *direta*; ficha de Gloaguen com a
+significância LLM×Dev (p = 0,038) e o venue conferido só na página do SRI Lab; `guia-do-leitor` em onze linhas;
+cap. 01 "Quase toda essa pesquisa". **L-059**: conclusão negativa exige busca declarada pelo tema, com data e escopo
+na ficha — a busca de 07/09 não achou dois artigos de jan/fev 2026, e a de 16/09, por autor, não achou o de julho.
+**Pendência opcional** (antes da 2ª edição, não da Onda 6): segunda rodada de evidência do cap. 03 com 2607.27250,
+que explica a oposição, e 2606.20512, que mostra o arquivo ajustado melhorando o acerto — hoje só o AGMD-06 os nomeia.
 
 **Data.** 2026-09-16. **Status.** active.
 
@@ -1657,8 +1713,18 @@ B). `make check` 0, `check-apendice` 0, `check-forma` 0. **316 → 311 pp** (04:
   refrão só no cap. 1. Lotes `00275d6`, `d651995`, `5307946`, `a0cee72` + lote 4 (rodadas, correções, esta AD).
   **311 pp** (era 316; 03 segue em 18). Cap. 06 reprovado na rodada 1 e corrigido (L-058). **Pendente**: rodada de
   evidência do cap. 03 — duas medições de 2026 sobre `AGENTS.md` (arXiv 2602.11988 e 2601.20404, resultados opostos)
-  via `evidence-checker`, fichas em `docs/referencias.md`, apêndice H e a linha `AGENTS.md` da tabela do Fecho; decidir
-  se o `book-reviewer` mudado vai ao snapshot público do harness.
+  via `evidence-checker`, fichas em `docs/referencias.md`, apêndice H e a linha `AGENTS.md` da tabela do Fecho.
+  **Snapshot público `a3bbef2` publicado em 16/09** (árvore de `97e6f7f`, fast-forward de `f629fc3`; decisão do
+  fundador: agente modificado vai ao snapshot). A primeira tentativa falhou no `harness-check`: `sync-codex --check`
+  só roda ali, não no `make check`, e pegou o wrapper Codex do `book-reviewer` defasado — regenerado em `97e6f7f`.
+  A pendência do cap. 03 foi fechada na **AD-054** (abaixo).
+- **Rodada de evidência do cap. 03 (16/09; AD-054)** ✅: fichas `[Gloaguen et al., 2026]` e `[Lulla et al., 2026]`
+  (v2, venues, `acesso 2026-09-16`; relatório `.specs/plans/2026-09-16-evidencia-agents-md/evidence-checker.md`);
+  caixa do cap. 03 com as duas medições, sem censo e sem atribuir a Lulla o mecanismo; Fecho com a **11ª linha**
+  "Contexto canônico (3)", *direta* (2 diretas / 6 / 2 / 1; specs 003 e 016 emendadas antes do texto); H em **75**
+  (67/8/0; 5 de apoio); cap. 01 §3.3 "as mais próximas são … e as duas medições do arquivo de contexto"; **311 pp**
+  (03 = 18, Fecho = 3, no teto). Rodadas: 01 e H PASS; 03 e 16 PASS WITH FIXES aplicados + reverificação (03 PASS; 16 PASS depois de "o artefato, não o conteúdo"). L-059. Commit `41d9036`.
+  **Pendência opcional (2ª edição)**: 2607.27250 (explica a oposição) e 2606.20512 (arquivo ajustado melhora o acerto).
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

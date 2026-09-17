@@ -262,7 +262,7 @@ gatilho para cada coisa que decidiu não escalar. (6) A data em que o seu contex
 
 ## Fecho — O que fica quando os nomes passarem
 **Conceito.** Os nomes das práticas trocam como os das ferramentas; o que fica é engenharia anterior a eles. Uma
-tabela de dez linhas diz, por mecanismo, o fundamento mais velho que o termo, o que foi medido e que relação há
+tabela de onze linhas diz, por mecanismo, o fundamento mais velho que o termo, o que foi medido e que relação há
 entre os dois — direta, indireta, analogia ou hipótese nossa.
 **Onde vive.** A tabela do fecho; as fichas em `docs/referencias.md` (Apêndice H).
 **Reproduza.** Aponte na tabela o mecanismo que você já usa; leia o fundamento e a medição; escreva em uma frase o

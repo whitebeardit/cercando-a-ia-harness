@@ -71,7 +71,7 @@ as fontes e erra a própria contagem contradiz o que o capítulo 10 ensina sobre
 | FON-04 | H.4 em tabela Material · Onde está · Licença · O que você pode fazer; H.3 com versões e licenças | leitura contra `LICENSE`, `NOTICE.md` e `tools/node_modules/*/package.json` |
 | FON-05 | tabela A–D e os quatro atributos | leitura contra `tools/check-evidence.py` |
 | FON-06 | "produtos de clientes" | `grep -c 'os produtos dele' book/97-fontes.md` = 1 |
-| FON-07 | 73 citadas / 65 altas / 8 médias / nenhuma baixa / 5 de apoio (13/09, com `[Rehem, 2016]`); três famílias | saída do script; `grep -c '\*\*[0-9]' book/97-fontes.md` só na H.1 |
+| FON-07 | 75 citadas / 67 altas / 8 médias / nenhuma baixa / 5 de apoio (16/09, com `[Gloaguen et al., 2026]` e `[Lulla et al., 2026]`, AD-054; antes 73/65 em 13/09); três famílias | saída do script; `grep -c '\*\*[0-9]' book/97-fontes.md` só na H.1 |
 | FON-08 | gates verdes; páginas medidas; o que sai impresso | `make check`, `make all validate`, `pdftotext` e `pdffonts` do PDF de impressão (nenhum comentário de gerador impresso; famílias declaradas na H.3 = famílias embutidas) |
 | FON-09 | voz de referência | `python3 tools/check-apendice.py book/97-fontes.md` = 0 erro (no `make check`) |
 | FON-10 | parser da tabela, células com escape e marca de apoio | 18 mutantes em cópia fora do repositório (validação, correções da rodada 8) |

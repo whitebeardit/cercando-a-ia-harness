@@ -145,3 +145,7 @@
 **[Hashimoto, 2026]** — Hashimoto, M. "My AI Adoption Journey". Blog, 5 fev. 2026. https://mitchellh.com/writing/my-ai-adoption-journey (acesso 2026-09-09) *(alta)*
 
 **[Rehem, 2016]** — Rehem, A. Tese (Doutorado em Ciência da Computação). Universidade Federal da Bahia, 2016. http://repositorio.ufba.br/ri/handle/ri/23046 (registro no Repositório Institucional da UFBA; endereço informado pelo autor em 2026-09-13) *(média)*
+
+**[Gloaguen et al., 2026]** — Gloaguen, T.; Mündler, N.; Müller, M. N.; Raychev, V.; Vechev, M. "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?". arXiv:2602.11988v2, 12 fev. 2026 (v1), revisto em 23 jun. 2026 (v2, a lida); *oral* no **ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents)** (acesso 2026-09-16) *(alta)*
+
+**[Lulla et al., 2026]** — Lulla, J. L.; Mohsenimofidi, S.; Galster, M.; Zhang, J. M.; Baltes, S.; Treude, C. "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents". arXiv:2601.20404v2, 28 jan. 2026 (v1), revisto em 30 mar. 2026 (v2, a lida); *short paper* de 5 páginas no **Journal Ahead Workshop (JAWs) 2026 @ ICSE 2026** (Rio de Janeiro, fala de 5 min em 13 abr. 2026) (acesso 2026-09-16) *(alta)*

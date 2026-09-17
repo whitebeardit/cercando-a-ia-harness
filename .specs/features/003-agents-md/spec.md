@@ -61,7 +61,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 3. WHEN o capítulo cita o serviço real THEN the chapter SHALL usar apenas trechos de `assets/des/CLAUDE.md` e `assets/des/Agents.md` (sanitizados) em caixa `.caso-real` com classe, fonte e sanitização  <!-- event-driven -->
 4. WHEN o capítulo afirma algo sobre uma ferramenta (nome de arquivo lido, hierarquia, import, rules) THEN the chapter SHALL citar `[Chave, ano]` de `docs/referencias.md` com produto e data  <!-- event-driven -->
 5. WHEN o capítulo narra os casos 11 e 13 THEN the chapter SHALL seguir estritamente as linhas citadas da fonte  <!-- event-driven -->
-6. IF o capítulo não cita medição do efeito de um bom contexto canônico THEN the chapter SHALL dizer isso numa caixa Honestidade, sem afirmar que a medição não existe e sem inventar número — duas avaliações de 2026 (arXiv 2602.11988 e 2601.20404) aguardam rodada de evidência própria (AD-053, 16/09/2026)  <!-- unwanted-behavior -->
+6. The chapter SHALL citar, na caixa Honestidade da §7, duas medições de 2026 do efeito de um arquivo de contexto — `[Gloaguen et al., 2026]` (benchmark: sem ganho na taxa de sucesso, mais custo, instruções seguidas) e `[Lulla et al., 2026]` (124 PRs reais: menos tempo e tokens de saída, corretude fora do escopo) —, dizendo o que cada uma mede, que medem coisas diferentes, que nenhuma das duas mede o arquivo que o capítulo pede (curto, só o que o agente não adivinha) e que só a primeira mediu o mecanismo (adesão às instruções; em Lulla é hipótese dos autores), com números só de confiança alta e ≤ 4 citações na seção; sem afirmar ausência de medição nem que as duas são as únicas — a busca de 16/09 achou outras (arXiv 2605.10039, 2606.20512, 2607.27250), candidatas a rodada futura (AD-054, 16/09/2026; antes, AD-053)  <!-- ubiquitous -->
 7. WHILE lido no Kindle the chapter SHALL não depender de mermaid nem de cor (figura estática com alt; tabelas ≤ 4 colunas)  <!-- state-driven -->
 8. WHEN `make check` roda THEN the chapter SHALL passar em inject, evidência, palavras proibidas, nomes, largura, links, figuras e citações com exit 0  <!-- event-driven -->
 
@@ -89,7 +89,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 | AGMD-03 | P1: serviço real só sanitizado | Done | Verified |
 | AGMD-04 | P1: afirmações sobre ferramentas com fonte + data | Done | Verified |
 | AGMD-05 | P1: casos 11 e 13 estritos à fonte | Done | Verified |
-| AGMD-06 | P1: honestidade sobre medição, sem afirmar ausência (AD-053; rodada de evidência das medições de 2026 pendente) | Done | Verified |
+| AGMD-06 | P1: duas medições de 2026 na caixa Honestidade, com o que cada uma mede, o que nenhuma mede e qual mediu o mecanismo (AD-054) | Done | Verified |
 | AGMD-07 | P1: forma Kindle | Done | Verified |
 | AGMD-08 | P1: gates verdes | Done | Verified |
 

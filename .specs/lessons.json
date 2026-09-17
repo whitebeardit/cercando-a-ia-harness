@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 59,
+  "next_id": 60,
   "lessons": [
     {
       "id": "L-001",
@@ -1048,6 +1048,24 @@
       ],
       "created": "2026-09-16T21:59:14Z",
       "last_seen": "2026-09-16T21:59:14Z"
+    },
+    {
+      "id": "L-059",
+      "key": "spec_precision_gap::conclusao negativa nao existe medicao publicada exige busca declarada pelo tema no arxiv scholar com data e escopo registrados na ficha e reconferencia a cada bump a de 07 09 nao achou dois artigos de jan fev 2026 sobre o proprio artefato do capitulo",
+      "text": "Conclusão negativa ('não existe medição publicada') exige busca declarada pelo tema no arXiv/Scholar com data e escopo registrados na ficha, e reconferência a cada bump — a de 07/09 não achou dois artigos de jan/fev 2026 sobre o próprio artefato do capítulo.",
+      "signal": "spec_precision_gap",
+      "scope": "book",
+      "status": "candidate",
+      "features": [
+        "003-agents-md"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        ".specs/features/003-agents-md/spec.md:64 (book)"
+      ],
+      "created": "2026-09-17T02:06:13Z",
+      "last_seen": "2026-09-17T02:06:13Z"
     }
   ]
 }
