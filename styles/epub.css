@@ -8,7 +8,7 @@ table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid 
 
 figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto}figcaption{font-size:.85em;margin-top:.4em;text-align:left}
 
-.documento{border:1px solid #666;padding:.6em .9em;margin:1.2em 0;font-size:.92em}.documento>p:first-child{font-family:"JetBrains Mono",monospace;font-size:.8em;border-bottom:1px solid #999;padding-bottom:.3em;margin-bottom:.6em}.documento .h{display:block;margin-top:.8em;font-weight:bold}.documento table{font-size:.9em}.documento pre{border:0;padding:0}
+.documento{border:1px solid #666;border-left:4px solid #333;padding:.6em .9em;margin:1.2em 0;font-size:.92em}.documento>p:first-child{font-family:"JetBrains Mono",monospace;font-size:.8em;border-bottom:1px solid #999;padding-bottom:.3em;margin-bottom:.6em}.documento .h{display:block;margin-top:.8em;font-weight:bold}.documento table{font-size:.9em}.documento pre{border:0;padding:0}
 
 .cb{margin-right:.35em}
 

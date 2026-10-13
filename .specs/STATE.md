@@ -1310,6 +1310,174 @@ que explica a oposição, e 2606.20512, que mostra o arquivo ajustado melhorando
 
 **Data.** 2026-09-16. **Status.** active.
 
+### AD-055 — Revisão de voz: as marcas de texto de máquina ganham nome, gate com catraca e piloto (19/09/2026)
+
+**Contexto.** O fundador pediu: "Existem algumas práticas comuns para se detectar textos 100% produzidos por IA. E
+este livro foi feito assim. Revise e veja como melhorar." Medi a prosa dos capítulos 00–16 (43 727 palavras, caixas
+`.caso-real` fora) e li a abertura e o cap. 10 de ponta a ponta. O livro passa limpo na lista proibida e no
+vocabulário clássico de IA; a marca está na sintaxe e no molde: 888 travessões, 20,3 por mil palavras, em 675 das
+2 070 frases (33 %) e 495 das 698 unidades de prosa (71 %); antítese corretiva ("não é X, é Y") de 1,6 a 8,3 por mil,
+o pior no cap. 10; anúncio numerado ("três propriedades…") até 5,4 por mil; "A cena é composta" no parágrafo de
+abertura de 8 capítulos (01–06, 08, 10); `—`+`:`+`;` somados de 41,0 a 60,0 por mil. A AD-042 já tinha visto os ~20
+travessões por mil e concluído que "não diferenciam" — comparou capítulo com apêndice, mesmo autor. Nenhum gate
+nomeava o fenômeno: o gate D do revisor era tom + sanitização, e toda régua quantitativa de prosa valia só para
+`book/9*.md`. Parecer em `.specs/plans/2026-09-19-revisao-voz-marcas-de-maquina.md`.
+
+**Decisão (do fundador, 19/09, por pergunta direta; três respostas, todas a opção recomendada).** (D1) **Autoria
+híbrida com entrevista**: agentes limpam a sintaxe no livro todo; a vitrine (00, 01, 16, 80) recebe material de uma
+entrevista curta de voz, no molde da `entrevista-bio` — roteiro em `docs/autorizacoes/entrevista-voz.md`, doze
+perguntas, respostas pendentes. (D2) **Piloto 00 + 10, depois lotes por Parte**, com a leitura e o "siga" dele antes
+do rollout. (D3) **Catraca por capítulo**: `tools/check-voz.py` entra no `make check`, mas só barra quem está em
+`docs/voz-revisados.txt` (vazio hoje); o resto aparece em `make voz`. O objetivo declarado não é enganar detector
+automático: é o leitor humano não tropeçar no tique e o livro soar como o fundador.
+
+**Lote 0 — regra antes do texto (19/09; zero arquivos de `book/`).** `tools/prosa.py` (a extração de prosa sai de
+`check-apendice.py` sem mudar comportamento: `--report book/*.md` e o gate dos apêndices idênticos antes e depois);
+`tools/check-voz.py` com nove regras — travessão por mil, um par por frase, soma `—`+`:`+`;` (anti-migração),
+antítese corretiva, anúncio numerado, fechos curtos, frase acima de 40 palavras, **piso** de desvio-padrão do tamanho
+de frase (a AD-044 é o registro de um gate que só media excesso e produziu aforismo) e moldes entre capítulos —,
+modos `--report`, `--achados`, `--invariantes <ref>` (citações, números, diretivas, caixas e figuras iguais; é a
+L-040 em script) e `--selftest` com seis mutantes no `make harness-check`; nos apêndices valem só as regras 1, 2, 4
+e 9. Guia de estilo › Marcas de texto de máquina (cada marca, a reescrita que resolve e a que só disfarça; a cena
+composta passa a ser declarada uma vez, no "como ler" da abertura); gate D do `book-reviewer` lê o `--achados`,
+procura tique trocado por tique e confere na fonte toda oração nova do diff; wrapper Codex regenerado; `AGENTS.md`
+(comando, matriz de testes, gotcha); specs 000 (**ABRE-10**) e 010 (**REV-09**) emendadas antes do texto.
+
+**O que o levantamento achou e muda o piloto.** As três frases de cadência "X. Y, não." da abertura são material
+aprovado pelo fundador em 30/08 — duas redigidas por ele na sessão 3, a terceira síntese de um editor externo (GPT)
+que ele adotou (`entrevista-bio.md:340-358, 448-462, 505-528`). Agente não as toca: quantas ficam é a pergunta V4 da
+entrevista. A declaração de autoria por agentes só existe numa célula de tabela do apêndice H
+(`book/97-fontes.md:109`); a recomendação de declarar na abertura é a pergunta V5. As 65 caixas `.caso-real`
+(8 744 palavras) ficam fora da medida e da reescrita — evidência não se reescreve por voz; decisão adiada para
+depois do piloto. Os tetos do script são **alvos iniciais**, recalibrados no piloto aprovado, não em corpus alheio.
+
+**Ordem no roteiro.** Antes da Onda 6/M6b (texto congelado) e do copidesque humano do M6.
+
+**Lote 1, cap. 10 (19/09).** Reescrito só na prosa: travessões 18,3 → 2,6 por mil; `—`+`:`+`;` 45,6 → 16,7;
+antítese 8,3 → 0; anúncio numerado 3,5 → 0; frases acima de 40 palavras 7,0 % → 0,7 %; 11,8 → 11,6 pp;
+`--invariantes HEAD` em 0 diferença nas três passadas. `leitor-teste` (primeira leitura da feature 010 — dívida da spec
+paga): leitura corrida 4/5; pegou dois aforismos **criados pela reescrita**. `book-reviewer`: PASS WITH FIXES (dez
+achados) → **PASS** na reverificação. O achado alto virou regra: o travessão tinha voltado como vírgula + "e" (34 %
+das frases) — regra 9 do `check-voz.py`, teto de 25 %, com mutante. O piso de variação passou de absoluto (dp ≥ 10) a
+relativo (dp ÷ média ≥ 0,50), conferido pelo revisor com quatro medidas (r = 0,78 entre média e desvio; o apêndice
+reprovado na AD-044 mede 0,40). Um defeito de conteúdo **anterior** apareceu por causa da passada e saiu: "o modo que
+pula a confirmação ignora a lista de permissões" contradizia o cap. 4. REV-09 Verified. **L-060**: tirar uma marca
+produz a marca vizinha. O cap. 10 **não** entra em `docs/voz-revisados.txt` antes do "siga" do fundador.
+
+**Leitura do fundador no piloto (19/09).** "Cap 10, achei sem fluidez o texto", citando o bloco "Perfil" do painel do
+`code-reviewer.md`, "sem boa organização e explicação que o leitor entenda". Era o arquivo do agente injetado inteiro,
+com termos que o livro não explica em lugar nenhum. A §3 passou a três trechos, cada um seguido da prosa que o
+explica; o "Perfil" saiu, com uma frase dizendo que existe; duas glosas; figura no fim da seção. Revisor: PASS WITH
+FIXES, aplicados. **Vira regra** — "painel se lê, não se despeja" — no guia › Documentos injetados e no gate B. São 80
+painéis de documento nos caps. 00–16, 17 com mais de 180 palavras: o rollout passa a ler painel a painel. O piso de
+variação foi a 0,45, ancorado no apêndice E reprovado (0,40) e aceito (0,46) na AD-044; o parecer registra por
+extenso que a régua mudou na passada em que o capítulo caiu abaixo dela.
+
+**Segunda leitura do fundador (19/09): "o capítulo 10 parece não ter passado pela revisão de detecção de textos
+feito por IA".** Tinha razão, com o gate em zero erro, `leitor-teste` 4/5 e PASS do revisor. Um detector em contexto
+limpo achou 104 sinais (49 altos), nota 4 de 5: as marcas tinham saído e os moldes ficado — dois-pontos de
+revelação (que nos capítulos de `main` está em 24 % a 45 % das frases e o diagnóstico inicial não isolou),
+máximas, paralelismo, rótulo em negrito, roteiro anunciado, recapitulação. Três passadas e três auditorias: nota
+4 → 3 → 2, altos 49 → 6 → 0. O método que rendeu foi **cortar o veredito em vez de pendurá-lo** e dizer cada ideia uma
+vez; na terceira o detector avisou que a reescrita oscilava e que mais sintaxe piora. Revisor de fatos: um bloqueante
+de forma criado por mim (checklist de saída colapsado, invisível aos gates) e duas frases além da fonte, corrigidos.
+Harness: `check-voz.py` com catorze regras e doze mutantes (dois-pontos de revelação, revelação em aposto, rótulo em
+negrito, pares curtos; teto de frase longa 3 % → 8 %; piso de variação com erro em 0,40 e aviso até 0,45 — terceira
+mudança da régua, registrada no parecer), sub-agente **`detector-de-voz`** no processo, guia e `AGENTS.md`. **L-061**.
+O que sobra no cap. 10 — texto sem dono — só o fundador fornece: V13–V16 da entrevista de voz.
+
+**Cap. 00 com a entrevista de voz (19/09).** O fundador respondeu dez perguntas no mesmo dia (V1, V1b, V2–V7, V13,
+V16; verbatim em `docs/autorizacoes/entrevista-voz.md`). A abertura foi reescrita com a fala dele: os repositórios
+**foram** entregues à IA antes do cerco ("Decidi não fazer isso" estava errada e saiu), o desânimo, o erro de
+memória entre duas bibliotecas que originou o passo determinístico, o inventário, "hook não existia na época"; V4
+(ficam punchline e fecho) e V5 (a abertura declara a autoria por agentes — ABRE-11). Detector 4 → 3; leitor 4/5;
+revisor PASS WITH FIXES duas vezes, pegando sete endurecimentos além da fala, uma ordem de fatos sem fonte e duas
+frases aprovadas que o corte tinha tirado do livro — devolvidos. `--invariantes main` 0 diferença; 6,6 pp. V13 e
+V16 entraram no cap. 10. Regra nova de operação: arquivo citado por linha só recebe acréscimo no fim (uma nota no
+meio de `entrevista-bio.md` quebrou doze ponteiros; o revisor pegou). ABRE-10 e ABRE-11 Verified.
+
+**Fechamento do piloto (20/09).** O fundador aprovou os dois capítulos e decidiu fechar o piloto antes do rollout
+(D7). Respondeu **seis perguntas** (P1–P6) e mais cinco decisões (D4–D8): a conversa do Fibonacci com os dois
+exemplos dele e o desfecho; a inversão levada a CTOs de clientes, com os cinco buracos de processo e
+"automatizaríamos o caos"; o erro mais caro do livro **com o preço** (repassar o livro inteiro, gastar a sessão da
+semana); a resistência dos engenheiros com a boca torta de quem fumou cachimbo e a volta deles; a regra que faltava
+ao revisor (marcas de texto de máquina, entrou com painéis e listas, e só se soube por leitura humana); e a causa e
+o preço do stack errado (variável de ambiente sem gate nem teste no CI; alarmes sumidos por um ou dois dias). Notas
+do detector no piloto: ambos em 2 antes deste material. Sanitização: nome de cliente redigido **na transcrição** a
+pedido dele; produto de observabilidade fora do livro; três fichas novas no inventário. **L-060 a L-065.**
+
+**Terceira leitura do fundador (21/09): a §3 do cap. 10 outra vez.** "Ainda estou achando bastante confusa para um
+leitor que está visualizando agora esse capítulo… não está formatado, não está explicando direito cada trecho do
+código em si… está misturado com a prosa." A regra de 19/09 curou o despejo e não curou a **fronteira**: o painel de
+"quem é o revisor" trazia dois registros num recorte só (bloco `yaml` do front matter e, em seguida, a prosa do
+arquivo na fonte do corpo), dentro de uma caixa que no impresso é igual à `.caso-real` e à `.analogia`; a prosa
+seguinte repetia o painel; as chamadas anunciavam a existência do trecho, não o que ele era. Não desfaz a decisão de
+07/09 (nenhum documento Markdown inteiro sai cru): o front matter já saía como código, e agora sai **sozinho**. A §3
+passou a abrir pelo conceito do arquivo (26 linhas, cabeçalho, instrução, lista), virou quatro painéis com chamada
+que diz o que é cada trecho e prosa que não o repete, e ganhou ponteiro para o apêndice D; a §4 ganhou apresentação
+do painel. `.documento` ganhou filete grosso à esquerda nos três alvos. `make check` exit 0, catraca do cap. 10
+mantida, `--invariantes HEAD` com 9 diferenças, todas de diretiva e pretendidas. Regra no guia (› Documentos
+injetados) e no gate B do revisor. **Fica para os lotes**: três painéis ainda misturam registros, medidos por script
+em `build/md/` — cap. 04 (rule `legacy.md`), cap. 06 (ADR 0003) e apêndice B (`91-modelos.md`, template de ADR).
+**L-069.**
+
+**As duas leituras da §3 nova (21/09).** `leitor-teste`: "agora eu sempre sei se é o arquivo do kit ou o livro
+falando", leveza 4/5, quatro achados menores aplicados (glosa de `model:`, *merge-base* antes do painel, a ressalva
+sobre `Bash` dita duas vezes por mim, e o ponteiro que mandava ao apêndice D, que não tem o arquivo). `detector`
+rodada 8: a §3 **piorou** de 2 para 3 pelo andaime que eu tinha posto — parágrafo sobre o leiaute, quatro chamadas
+de uma linha em intervalos regulares, "São quatro campos." colidindo com outra seção e um passeio pelo arquivo com
+erro de fato. Cinco cortes aplicados. Rodada 9: 3 no piso, 6A/31M (eram 7A/34M), melhor que a 8 em quatro medidas.
+O achado de método: **a correção trocou um molde visível por um molde audível**, e a moldura antes do aforismo do
+coautor apareceu na sexta roupa em nove rodadas, somando `, que é` e dois-pontos. Os quatro cortes de uma linha da
+rodada 9 foram feitos. A frase que o detector queria fora do cap. 10 e que o leitor-teste apontava como o conserto
+da queixa migrou para o "como ler" da abertura, onde a convenção se declara uma vez. **L-071.**
+
+**A epígrafe aberta quatro vezes (21/09).** Conferir a forma impressa da §3 nova revelou o PDF com **578 páginas**
+(eram ~306), o corpo todo em itálico, numa coluna de 2,8 polegadas. `book/00-o-codigo-ficou-barato.md` tinha quatro
+`::: {.epigrafe}` e um `:::`, herdados do reenrolamento de parágrafo em `da1871b` e `43815d0`: o pandoc abriu a div e
+nunca a fechou, e o itálico com `margin-left: 0.9in` da classe valeu do primeiro capítulo ao último. `check-cercas`
+media só cerca colada no texto; `check-forma` acusou 26 páginas ralas sem dizer a causa; `make pdf` não tinha rodado
+depois daquelas duas edições. Epígrafe restaurada e `check-cercas` passa a contar cercas por pilha (abertura sem
+fechamento e fechamento sem abertura reprovam, com mutante conferido). Depois: **315 páginas** e `check-forma` em
+**0 erros**. **L-070.**
+
+**Conferência contra lista de fora (27/09).** A pedido do fundador, li as dicas de IA do second brain: a nota
+`dicas-de-ia/no-ai-slop` (26/09) aponta a skill **no-ai-slop**, de Peter Yang, MIT. Li o `SKILL.md` e o `eval.md`
+no repositório — dezoito famílias contra as oito da nota. Régua feita medindo o próprio livro só acha o que o livro
+já faz; esta era a conferência que faltava. Resultado: sete famílias já medidas pelo `check-voz.py`, uma coberta
+por gate mais duro (atribuição vaga, que a política de evidência barra), **seis medindo zero** no livro e agora em
+catraca na lista proibida (41 expressões pt-BR, todas conferidas em zero antes de entrar), **duas que nenhum gate
+media** e viraram regra — negrito decorativo no meio da frase (piloto em 0,4 e 0,0/mil; cap. 12 em 9,2) e
+metadiscurso interpretativo ("repare no que", "vale notar", "em outras palavras") —, e duas que ficam com o
+`detector-de-voz`, que ganhou as famílias 17 e 18 (gerúndio que finge explicar, revezamento de sinônimos). Catorze
+mutantes no `--selftest`, todos pegos; catraca do piloto mantida. A regra dela sobre o fecho aforístico
+("delete it, don't rewrite it into a better metaphor, do not preserve the rhythm") é a **L-071** escrita por outra
+pessoa em outro idioma, seis dias antes de eu ler o arquivo. **L-072.**
+
+**Paperclip: o `Unauthorized` era o cabeçalho (27/09).** As sessões de 19 e 20/09 registraram "API local respondeu
+`Unauthorized`", e eu repeti isso em 27/09 sem reconferir, até o fundador perguntar por quê. A API quer
+`Authorization: Bearer <chave>`; com `X-API-Key` ela responde 403 ("Board access required"). As rotas são
+`/api/companies/{id}/issues` (o `/api/issues` sem o id diz isso na mensagem de erro). Registrada a continuação em
+**WHI-105**; a AD-055 já estava em **WHI-97** desde 21/09, e eu a dera como ausente sem procurar. **WHI-63 não foi
+tocada**: a listagem corta a descrição em 1 200 caracteres, não há rota de item nem de comentário com esta chave, e
+reescrever o campo às cegas apagaria o que não dá para ler. **L-073.**
+
+**Leitura de um leitor de ponta a ponta (01/10).** O fundador trouxe a review de um leitor que leu o livro inteiro —
+a primeira leitura externa completa desde a Fase 2, e a primeira de alguém sem papel no processo. Cinco observações,
+**todas conferidas no arquivo** antes da resposta. (1) **Navegação**: nenhum dos 17 títulos tinha número, contra 203
+remissões "capítulo N" na prosa; os capítulos 1–16 passam a levar o número no H1, com travessão (decisão do fundador;
+a abertura fica sem número e a única remissão a "capítulo 0" virou "a abertura"). (2) **Glossário**: não havia um
+ponteiro sequer para o apêndice G nos caps. 00–16, e o `check-glossario` corria numa direção só — `mutation score`
+está no cap. 09 sem verbete, e a varredura dos itálicos achou 27 jargões assim; o gate ganhou a volta como aviso
+(`--sem-verbete`) e a abertura ganhou o ponteiro. (3) **"Você consegue"**: existe nos 17, mas em dois estava escondido
+em título composto; caps. 05 e 09 ganharam seção própria. (4) **7 fases**: moravam no cap. 15, o penúltimo; o cap. 01
+ganhou o mapa de uma linha por fase antes do "Você consegue", com o tratamento ficando onde está (decisão do
+fundador). (5) **Prática cedo** — o laboratório só aparece no cap. 07 — fica **em aberto**: é a que mexe na espinha
+do livro. **L-076.**
+
+**Data.** 2026-09-19. **Status.** active — lote 0 e cap. 10 aplicados no branch `revisao-voz-ad-055`; cap. 00 aguarda a
+entrevista (V1–V5); o rollout aguarda a leitura do piloto (V11–V12).
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1724,7 +1892,17 @@ que explica a oposição, e 2606.20512, que mostra o arquivo ajustado melhorando
   "Contexto canônico (3)", *direta* (2 diretas / 6 / 2 / 1; specs 003 e 016 emendadas antes do texto); H em **75**
   (67/8/0; 5 de apoio); cap. 01 §3.3 "as mais próximas são … e as duas medições do arquivo de contexto"; **311 pp**
   (03 = 18, Fecho = 3, no teto). Rodadas: 01 e H PASS; 03 e 16 PASS WITH FIXES aplicados + reverificação (03 PASS; 16 PASS depois de "o artefato, não o conteúdo"). L-059. Commit `41d9036`.
-  **Pendência opcional (2ª edição)**: 2607.27250 (explica a oposição) e 2606.20512 (arquivo ajustado melhora o acerto).
+  Commits `41d9036` + `43c256e`; **snapshot público `5bbd0a0`** (árvore de `43c256e`, fast-forward de `a3bbef2`). **Pendência opcional (2ª edição)**: 2607.27250 (explica a oposição) e 2606.20512 (arquivo ajustado melhora o acerto).
+- **Revisão de voz (19/09; AD-055)** — lote 0 ✅ (regra antes do texto: `tools/prosa.py`, `tools/check-voz.py` no
+  `make check` com catraca em `docs/voz-revisados.txt`, `make voz`, `--selftest` no `harness-check`, guia › Marcas de
+  texto de máquina, gate D do `book-reviewer` + wrapper Codex, `AGENTS.md`, specs 000/010 com ABRE-10/REV-09, parecer
+  `.specs/plans/2026-09-19-revisao-voz-marcas-de-maquina.md`). **Cap. 10** ✅ reescrito, `leitor-teste` 4/5, `book-reviewer` PASS na
+  reverificação (branch `revisao-voz-ad-055`, fora da `main` até o "siga"). **Cap. 00** ✅ reescrito com a entrevista, detector 4 → 3, revisor PASS WITH FIXES
+  aplicados; o fundador respondeu **17 perguntas e 3 decisões** no mesmo dia (V1–V10, V13, V14, V16, V18–V22, D1–D3),
+  e a entrevista corrigiu fato (V1b), arco (V22) e autoria de uma regra (V14) — por isso ela vem **antes** da
+  reescrita de cada capítulo. V6, V7 e V10 esperam o cap. 01; V8, o cap. 16; V20, o cap. 15; V9 virou régua no guia. **Próximo**: leitura e "siga" do fundador sobre o piloto (V11–V12); respostas pendentes V2b, V8–V10,
+  V14, V15, V17–V22; depois, cap. 01 com V6 e V7 já registradas. **Bloqueio do fundador**: responder a entrevista; ler o piloto e dar o
+  "siga" (V11–V12) antes de qualquer lote de rollout. Vem **antes** da Onda 6.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues

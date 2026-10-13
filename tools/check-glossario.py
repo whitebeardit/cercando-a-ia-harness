@@ -73,8 +73,49 @@ def main():
     for e in erros:
         print(f"check-glossario: ERRO — {e}")
     print(f"check-glossario: {len(erros)} erro(s) · G.1 com {n} verbete(s) · G.2 com {len(linhas_g2)} linha(s)")
+    sem_verbete()
     return 1 if erros or n == 0 else 0
 
 
+# A régua acima corre numa direção só: todo verbete aparece na prosa. A volta nunca foi medida — jargão usado na
+# prosa e ausente do G.1 —, e foi o que um leitor de ponta a ponta achou em 01/10/2026: descobriu o glossário no fim
+# do livro e, dos termos que citou, `mutation score` está no cap. 09 e não tem verbete. Aviso, não erro: cada lote da
+# revisão decide se o termo ganha verbete, glosa de meia frase ou sai.
+TERMO_OK = {
+    # palavras-chave EARS e forma canônica, explicadas no cap. 05 e no 08 onde aparecem
+    "WHEN", "WHILE", "WHERE", "IF … THEN", "shall", "the system shall",
+    # nomes de seção de arquivo do método, não jargão de engenharia
+    "Never", "Done when", "Known divergences", "Instrução persistente", "Memória automática",
+    "Fonte versionada", "Comandos", "Armadilhas",
+    # itálico de ênfase, não de termo: o livro usa a mesma marca para as duas coisas
+    "agora", "analogia", "aquele", "certa", "daquele", "deveriam", "indireta", "introduz", "naquele",
+    "por quê", "para a frente", "para trás", "hipótese nossa", "série ativa",
+}
+ITALICO = re.compile(r"(?<![*\w])\*([^*\n]{3,40})\*(?!\*)")
+
+
+def sem_verbete():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from prosa import paragrafos
+    g = (ROOT / "book/96-glossario.md").read_text(encoding="utf-8").lower()
+    achados = {}
+    for f in sorted((ROOT / "book").glob("[01]*.md")):
+        for lin, p in paragrafos(f.read_text(encoding="utf-8")):
+            for m in ITALICO.finditer(p):
+                t = m.group(1).strip().strip(".,;:")
+                if t in TERMO_OK or len(t.split()) > 4 or t.lower() in g:
+                    continue
+                achados.setdefault(t, f"{f.name}:{lin}")
+    if achados:
+        amostra = ", ".join(sorted(achados)[:8])
+        print(f"check-glossario: aviso: {len(achados)} termo(s) em itálico na prosa sem verbete no G.1 "
+              f"({amostra}…) — ver `--sem-verbete`", file=sys.stderr)
+    return achados
+
+
 if __name__ == "__main__":
+    if "--sem-verbete" in sys.argv:
+        for t, onde in sorted(sem_verbete().items()):
+            print(f"{onde}: {t}")
+        sys.exit(0)
     sys.exit(main())

@@ -24,6 +24,7 @@ Uso: python3 tools/check-apendice.py book/90-*.md …      (gate)
      python3 tools/check-apendice.py --report book/*.md   (só as medidas, sem falhar)
 """
 import re, sys, pathlib
+from prosa import RE_CITACAO, RE_CODE, paragrafos, frases   # compartilhado com check-voz.py (AD-055)
 
 MAX_REMISSOES_POR_MIL = 6.0
 MAX_REMISSOES_POR_PARAGRAFO = 1
@@ -37,48 +38,6 @@ RE_PONTEIRO = re.compile(r"\((?:[A-H]\.\d{1,2})\)")
 RE_REMISSAO_CAP = re.compile(
     r"\b(cap[ií]tulos?|apêndices?)\s+(?:\d{1,2}|[A-H])\b(?:\s*(?:,|e)\s*(?:\d{1,2}|[A-H])\b)*", re.I)
 RE_REMISSAO_SEC = re.compile(r"\bseç(?:ão|ões)\s+[A-H]?\.?\d", re.I)
-RE_CITACAO = re.compile(r"\[[^\]\n]+?,\s*\d{4}[a-z]?\]")
-RE_CODE = re.compile(r"`[^`\n]*`")
-ABREV = ["cap.", "caps.", "pp.", "p.", "ex.", "etc.", "sem.", "vs.", "séc."]
-
-
-def paragrafos(texto):
-    """Devolve [(linha_inicial, texto_do_parágrafo)] só com prosa."""
-    t = re.sub(r"\A---.*?\n---\s*\n", "", texto, flags=re.S)
-    off = texto.count("\n") - t.count("\n")
-    # painéis multilinha viram linhas vazias, preservando a contagem
-    t = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), t, flags=re.S)
-    out, atual, ini, em_codigo = [], [], None, False
-    for i, ln in enumerate(t.split("\n"), start=off + 1):
-        s = ln.strip()
-        if s.startswith("```"):
-            em_codigo = not em_codigo
-            s = ""
-        if em_codigo:
-            s = ""
-        if s.startswith(("|", ":::", "#", "![")):
-            s = ""
-        nova_unidade = bool(re.match(r"(\d+\.\s|- |\* )", s))
-        if not s or nova_unidade:
-            if atual:
-                out.append((ini, " ".join(atual)))
-            atual, ini = ([s] if s else []), (i if s else None)
-            continue
-        if not atual:
-            ini = i
-        atual.append(s)
-    if atual:
-        out.append((ini, " ".join(atual)))
-    return out
-
-
-def frases(p):
-    p = RE_CITACAO.sub("", p)
-    p = RE_CODE.sub("X", p)
-    for a in ABREV:
-        p = p.replace(a + " ", a.replace(".", "\x00") + " ")
-    partes = re.split(r"(?<=[.!?:])\s+", p)
-    return [s.replace("\x00", ".") for s in partes if len(re.findall(r"\w+", s)) > 2]
 
 
 def medir(path):

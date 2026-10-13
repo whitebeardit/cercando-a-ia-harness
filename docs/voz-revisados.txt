@@ -1,0 +1,6 @@
+# Catraca do gate de voz (tools/check-voz.py; AD-055, 19/09/2026).
+# Um nome de arquivo de book/ por linha. Quem está aqui já passou pela revisão de voz e é barrado no `make check`
+# se piorar; quem não está só aparece no relatório (`make voz`). Entra na lista depois do PASS do book-reviewer
+# e, no piloto (00 + 10), do "siga" do fundador. Sair da lista é decisão registrada em .specs/STATE.md.
+00-o-codigo-ficou-barato.md
+10-revisor-independente.md

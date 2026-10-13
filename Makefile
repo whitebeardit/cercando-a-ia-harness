@@ -6,7 +6,7 @@ MD := $(wildcard book/*.md)
 PANDOC_COMMON := -f markdown+fenced_divs+yaml_metadata_block+implicit_figures -t html5 --metadata-file=book.yaml --embed-resources --resource-path=. \
   --lua-filter=tools/filters/boxes.lua --syntax-highlighting=monochrome
 
-.PHONY: help check inject epub html docx print pdf all validate chapter des-sync stats clean harness-check _texto
+.PHONY: help check voz inject epub html docx print pdf all validate chapter des-sync stats clean harness-check _texto
 help: ; @grep -E '^[a-z-]+:.*#' Makefile | sed 's/:.*#/ —/'
 # Guarda: os alvos que constroem o livro precisam do texto (book/), que fica no repositório de construção.
 # No harness público não há book/ — em vez de um glob vazio virando erro de shell, uma frase que explica.
@@ -18,6 +18,7 @@ harness-check:                      # o que roda sem o texto: capturas, sintaxe,
 	bash -n tools/*.sh .claude/hooks/*.sh .githooks/*
 	python3 -c "import json; json.load(open('.claude/settings.json')); json.load(open('.claude-plugin/marketplace.json')); print('settings.json e marketplace.json: JSON válido')"
 	python3 tools/sync-codex.py --check
+	python3 tools/check-voz.py --selftest          # mutantes do gate de voz: cada marca tem de ser pega
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)") && echo "hook de nomes: 0 erro(s)"   # mesmas exclusões do alvo check
 check: inject                       # gates determinísticos
 	python3 tools/check-front-matter.py book/*.md   # metadado colapsado vira texto impresso (09/09/2026)
@@ -25,6 +26,7 @@ check: inject                       # gates determinísticos
 	python3 tools/check-evidence.py book/*.md
 	python3 tools/check-forbidden-words.py book/*.md
 	python3 tools/check-apendice.py book/90-*.md book/91-*.md book/92-*.md book/93-*.md book/94-*.md book/95-*.md book/96-*.md book/97-*.md   # voz de referência (AD-042, 12/09/2026); E desde 12/09; F, G e H desde 13/09
+	python3 tools/check-voz.py book/*.md            # marcas de texto de máquina; catraca por capítulo em docs/voz-revisados.txt (AD-055, 19/09/2026)
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files --cached --others --exclude-standard | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)")
 	python3 tools/check-code-width.py build/md/*.md
 	node tools/link-check.mjs build/md
@@ -33,6 +35,8 @@ check: inject                       # gates determinísticos
 	python3 tools/check-glossario.py   # régua do G.1: ≥ 2 ocorrências na prosa (D-G1, 13/09/2026)
 	python3 tools/check-remissoes.py   # "esse termo é do capítulo N" — e está mesmo lá
 	python3 tools/check-citations.py
+voz: _texto                         # relatório das marcas de texto de máquina em todos os arquivos (não falha)
+	python3 tools/check-voz.py --report $(MD)
 inject: _texto                      # resolve diretivas snip/sh/arquivo → build/md/
 	python3 tools/bibliografia.py
 	@mkdir -p build/md

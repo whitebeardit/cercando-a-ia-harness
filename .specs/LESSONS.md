@@ -368,6 +368,108 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: .specs/features/003-agents-md/spec.md:64 (book)
 - last seen: 2026-09-17T02:06:13Z
 
+### L-060 - Tirar uma marca de texto de máquina produz a marca vizinha: no piloto do cap. 10 o aforismo cortado voltou mais comprido (pego pelo leitor-teste), a frase longa partida virou fôlego igual (pego pelo piso de variação) e o travessão voltou como vírgula + 'e' em 34 % das frases (pego só pelo revisor) — gate de voz mede a marca e a saída fácil dela, e toda rodada de voz passa por leitor e revisor mesmo com o script em zero.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,tools/check-voz.py` · harmful: 0
+- features: 010-revisor-independente
+- evidence: .specs/features/010-revisor-independente/validation.md (rodada de voz, AD-055) (book,tools/check-voz.py)
+- last seen: 2026-09-19T16:59:54Z
+
+### L-061 - Script de voz em zero, leitor-teste 4/5 e PASS do revisor não provam que o capítulo deixou de soar máquina: o fundador leu o cap. 10 e disse que parecia não ter passado pela detecção, e um detector em contexto limpo achou 104 sinais — as marcas tinham saído e os moldes ficado (dois-pontos virou ', que é'; frase-veredito virou oração pendurada por 'porque'). Rende cortar o veredito em vez de pendurá-lo e decidir onde cada ideia mora; na terceira passada a reescrita começa a oscilar e o que falta só o autor fornece, por entrevista.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,tools/check-voz.py,.claude/agents/detector-de-voz.md` · harmful: 0
+- features: 010-revisor-independente
+- evidence: .specs/features/010-revisor-independente/leitor-teste-voz.md (três rodadas do detector, AD-055) (book,tools/check-voz.py,.claude/agents/detector-de-voz.md)
+- last seen: 2026-09-19T19:18:17Z
+
+### L-062 - Entrevista com o autor vem ANTES da reescrita do capítulo, não depois: no piloto ela corrigiu um fato do livro (os repositórios foram entregues à IA), o arco de uma seção (não houve virada única) e a autoria de uma regra (um membro do time, não o fundador) — e o próprio fundador disse que era para perguntar antes de sair escrevendo e queimar tokens, porque a rodada de revisão devolvia texto ainda escrito para IA ler.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `book,docs/autorizacoes,.claude/agents` · harmful: 0
+- features: 000-o-codigo-ficou-barato
+- evidence: docs/autorizacoes/entrevista-voz.md (V15, V1b, V22, V14; AD-055) (book,docs/autorizacoes,.claude/agents)
+- last seen: 2026-09-20T16:13:21Z
+
+### L-063 - Comprimir fala de entrevista corta o sujeito antes do objeto: ao encurtar, 'Se eu tenho um processo melhor, eu acelero' virou 'com um processo bom, acelera', e cinco 'você' viraram uma tríade nominal — o fato sobrevive, a pessoa some, e é a pessoa que separa texto de autor de texto de máquina; corte o complemento, o advérbio ou o segundo exemplo, nunca o pronome.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,docs/guia-de-estilo.md` · harmful: 0
+- features: 010-revisor-independente
+- evidence: .specs/features/010-revisor-independente/leitor-teste-voz.md (rodada 6, AD-055) (book,docs/guia-de-estilo.md)
+- last seen: 2026-09-20T20:47:17Z
+
+### L-064 - Fala nova do autor reabre decisão já tomada: a D3 (19/09) fixou 'nós' no cap. 10 e, no dia seguinte, o material da V17 entrou em primeira pessoa do singular — com a spec emendada prescrevendo a frase assim, o que transformou o deslize em regra. Ao trazer entrevista nova, releia as decisões do mesmo bloco antes de emendar a spec, e confira a qual episódio pertence cada medida da fala (a caixa nova tinha emprestado 'centenas de arquivos' de um PR rejeitado para o PR que passou).
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `book,.specs/features` · harmful: 0
+- features: 010-revisor-independente
+- evidence: .specs/features/010-revisor-independente/validation.md (verificação da V17, AD-055) (book,.specs/features)
+- last seen: 2026-09-20T20:49:04Z
+
+### L-065 - Pergunta de entrevista sem o trecho do livro ao lado se perde: depois de muitas rodadas o autor não reconstrói de memória de onde veio a dúvida. Toda pergunta vai num arquivo com o trecho como está hoje no livro (extraído do arquivo, não parafraseado), a razão em duas linhas e então a pergunta — foi o que o fundador pediu e aprovou em 20/09.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `docs/autorizacoes,book` · harmful: 0
+- features: 000-o-codigo-ficou-barato
+- evidence: docs/autorizacoes/entrevista-voz.md (D8, 20/09/2026) (docs/autorizacoes,book)
+- last seen: 2026-09-20T21:48:34Z
+
+### L-066 - Fala de entrevista pode trocar a etiqueta de autorizacao de uma caixa: o caso do PR grande entrou como autorizacao=propria e, perguntado, o autor respondeu que era de cliente e que aconteceu em mais de um — atributo de evidencia se confirma com ele, nunca se infere do enredo; e quando a instrucao dele sobre nome de cliente for ambigua ('nao podemos cortar os nomes'), nada entra em lugar nenhum ate a confirmacao.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `book,docs/autorizacoes` · harmful: 0
+- features: 010-revisor-independente
+- evidence: docs/autorizacoes/entrevista-voz.md › D11-D12 (AD-055) (book,docs/autorizacoes)
+- last seen: 2026-09-21T02:25:49Z
+
+### L-067 - Isentar um bloco do gate por causa do conteudo isenta tambem a forma: as caixas .caso-real ficaram fora da medida de voz porque fato e fonte nao se reescrevem, e acabaram com 21,9 travessoes por mil enquanto a prosa revisada ia a zero — ilhas de texto de maquina dentro do artefato de prova, vistas pelo fundador e nao pelos tres leitores. Isencao de gate vale para o fato, nunca para a sintaxe; o que nao se barra, mede-se no relatorio.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,tools/check-voz.py` · harmful: 0
+- features: 000-o-codigo-ficou-barato
+- evidence: docs/guia-de-estilo.md › A caixa de caso real também se lê (AD-055) (book,tools/check-voz.py)
+- last seen: 2026-09-21T02:53:29Z
+
+### L-068 - Nem todo texto sobre o capitulo e tique: introducao que diz ao leitor o que ele vai encontrar, e ponte que retoma o capitulo anterior, servem ao leitor e ficam; o que sai e a avaliacao de estrutura ('falta por nele...', 'este capitulo fecha X com duas coisas'), que fala do capitulo como quem o revisa. Eu tinha juntado as duas coisas e ia cortar quatro introducoes legitimas no rollout - a distincao e do fundador.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `book,docs/guia-de-estilo.md,.claude/agents` · harmful: 0
+- features: 010-revisor-independente
+- evidence: docs/guia-de-estilo.md › Introdução de capítulo não é tique (21/09/2026) (book,docs/guia-de-estilo.md,.claude/agents)
+- last seen: 2026-09-21T09:34:36Z
+
+### L-069 - Painel renderizado curou o muro de Markdown cru e criou o defeito oposto: a prosa de um arquivo de agente sai na fonte do corpo, dentro de caixa igual as outras, e o leitor perde a fronteira entre o arquivo e o livro. O fundador leu a secao 3 do cap. 10 assim mesmo depois da regra 'painel se le, nao se despeja'. Um painel, um registro: front matter sai sozinho (vira bloco de codigo), instrucao, lista e formato em recortes proprios; a frase antes diz o que e o trecho, a de depois nao o repete; o arquivo inteiro ganha ponteiro para o anexo.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,docs/guia-de-estilo.md,styles` · harmful: 0
+- features: 010-revisor-independente
+- evidence: docs/guia-de-estilo.md › Documentos injetados (21/09/2026) (book,docs/guia-de-estilo.md,styles)
+- last seen: 2026-09-21T17:13:05Z
+
+### L-070 - Cerca de div aberta e nunca fechada nao reprova em gate nenhum e o estrago so aparece no PDF: a epigrafe do cap. 00 saiu do reenrolamento de paragrafo com quatro aberturas e um fechamento, o pandoc engoliu o livro inteiro dentro da div, e o impresso saiu em italico numa coluna de 2,8 polegadas com 578 paginas no lugar de 315. O check-forma acusou 26 paginas ralas sem saber a causa, e o check-cercas so media cerca colada no texto. Toda cerca agora e contada por pilha; e nenhum capitulo se declara pronto sem make pdf rodado depois da ultima edicao de prosa.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `book,tools/check-cercas.py` · harmful: 0
+- features: 000-o-codigo-ficou-barato
+- evidence: tools/check-cercas.py (balanco de cercas, 21/09/2026) (book,tools/check-cercas.py)
+- last seen: 2026-09-21T17:28:46Z
+
+### L-071 - Se um corte pede substituicao, o que devia sair era a frase inteira, nao a moldura: comprimir uma avaliacao de estrutura promove-a a maxima. O detector pediu para cortar o paragrafo que explicava o leiaute da secao 3; ele foi comprimido em doze palavras e virou a frase mais citavel do trecho. Na mesma passada, tirar 'Sao quatro campos.' deixou o desfile campo a campo intacto, e absorver duas frases de apresentacao comprou fluidez com as duas ultimas frases curtas da secao — molde visivel trocado por molde audivel. Convencao do livro inteiro se declara uma vez, no 'como ler' da abertura, como ja se faz com a cena composta.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `book,docs/guia-de-estilo.md` · harmful: 0
+- features: 010-revisor-independente
+- evidence: .specs/features/010-revisor-independente/leitor-teste-voz.md (rodada 9, AD-055) (book,docs/guia-de-estilo.md)
+- last seen: 2026-09-21T17:42:29Z
+
+### L-072 - Regua feita medindo o proprio livro so descobre o que o livro ja faz: conferida contra uma lista externa (no-ai-slop, de Peter Yang, registrada no vault em dicas-de-ia/no-ai-slop), apareceram duas familias que nenhum gate media — negrito decorativo no meio da frase (piloto aprovado em 0,4 e 0,0 por mil; cap. 12 em 9,2) e metadiscurso interpretativo. Seis outras familias mediam zero e viraram catraca na lista proibida, que e o uso certo de uma lista externa: guardar o que ainda nao aconteceu. Antes de declarar uma regua pronta, confira-a contra uma lista que outra gente escreveu.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `tools/check-voz.py,tools/check-forbidden-words.py,docs/guia-de-estilo.md` · harmful: 0
+- features: 010-revisor-independente
+- evidence: docs/guia-de-estilo.md › Conferencia externa (27/09/2026) (tools/check-voz.py,tools/check-forbidden-words.py,docs/guia-de-estilo.md)
+- last seen: 2026-09-27T17:59:47Z
+
+### L-073 - Bloqueio herdado de sessao anterior e uma alegacao, nao um fato: tres sessoes escreveram 'Paperclip sem registro (Unauthorized)' e eu repeti a terceira sem testar, depois de o fundador ja ter dito que tinha resolvido. A causa era o cabecalho — a API quer Authorization: Bearer, e com X-API-Key responde 403 — e o registro da AD-055 ja existia havia seis dias. Antes de repetir um bloqueio que veio do historico, reconfira; e nunca reescreva um campo que a API devolve truncado, porque o que nao da para ler e o que se apaga.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `.specs/STATE.md,AGENTS.md` · harmful: 0
+- features: 000-livro
+- evidence: .specs/STATE.md › AD-055 (27/09/2026), WHI-105 (.specs/STATE.md,AGENTS.md)
+- last seen: 2026-09-27T18:13:37Z
+
+### L-074 - O detector de voz roda antes de a PERGUNTA ser escrita, nao so antes da reescrita: no cap. 01 eu escrevi seis perguntas lendo o capitulo sozinho, e o relatorio dele apontou tres enderecos de maior retorno dos quais DOIS nao estavam la — a cena de quando se percebeu que nao havia linha de base (o paragrafo que ele elege como um dos dois mais humanos do capitulo, contado de fora) e a decisao de nao ensaiar o restore. Quem escreve as perguntas e quem escreveu o texto, e enxerga o que quis dizer; a leitura em contexto limpo e que diz onde falta gente. Ordem do lote: detector -> perguntas a partir do relatorio -> respostas verbatim -> reescrita.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `AGENTS.md,docs/autorizacoes` · harmful: 0
+- features: 001-fundacao-antes-do-agente
+- evidence: .specs/features/001-fundacao-antes-do-agente/leitor-teste-voz.md (rodada 1, 27/09/2026) (AGENTS.md,docs/autorizacoes)
+- last seen: 2026-09-27T18:57:07Z
+
+### L-075 - Artefato que o fundador precisa reabrir nao mora em build/ nem no scratchpad: as onze perguntas da entrevista existiam so como PDF numa pasta ignorada pelo git, com a fonte Markdown num diretorio temporario que foi apagado, e em 01/10 ele perguntou onde estavam. Fonte de pergunta e de resposta vai versionada em docs/autorizacoes/ (fora do snapshot publico e isenta do hook de nomes), e o PDF vira saida descartavel de um script (tools/perguntas-pdf.sh). Regra geral: se o artefato tem de sobreviver a sessao, ele tem de estar no git.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `docs/autorizacoes,tools` · harmful: 0
+- features: 001-fundacao-antes-do-agente
+- evidence: docs/autorizacoes/perguntas-cap01-e-cap10.md (01/10/2026) (docs/autorizacoes,tools)
+- last seen: 2026-10-01T22:29:53Z
+
+### L-076 - Gate que corre numa direcao so deixa passar a volta: o check-glossario media que todo verbete do G.1 aparece na prosa, e nunca que todo jargao da prosa tem verbete. Um leitor de ponta a ponta achou o buraco em 01/10/2026 — descobriu o glossario no fim do livro, e dos termos que citou um (mutation score, cap. 09) nao tem verbete nenhum. A varredura dos italicos achou 27 termos de jargao sem entrada. Ao escrever um gate de cobertura, pergunte qual das duas direcoes ele mede e escreva a outra no mesmo dia, nem que seja como aviso.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `tools/check-glossario.py,book` · harmful: 0
+- features: 096-apendice-g-glossario
+- evidence: tools/check-glossario.py › sem_verbete() (01/10/2026) (tools/check-glossario.py,book)
+- last seen: 2026-10-01T22:35:42Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
