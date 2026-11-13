@@ -41,6 +41,7 @@ def snip(text, start, end, include_end=False):
         seg = lines[i0:(i1 + 1 if include_end else i1)]
     else: seg = lines[i0:]
     while seg and not seg[-1].strip(): seg.pop()
+    snip.linha = i0 + 1  # onde o trecho começa no arquivo: vira âncora #Lx-Ly do link do e-book
     return "\n".join(seg)
 def mono(s):  # emoji colorido → glifo P&B: o Kindle e a impressão não têm cor semântica (vale em painel de doc e de terminal)
     return (s.replace("✅", "✓").replace("❌", "✗").replace("⚠️", "!").replace("⚠", "!")
@@ -86,6 +87,26 @@ def render_doc(body):
     return "\n".join(out).strip()
 def altura(body):  # linhas impressas, não linhas de origem: um bullet longo quebra em 2–3 linhas na coluna de 5,5"
     return sum(max(1, -(-len(l) // 72)) for l in body.splitlines())
+# E-book com menos código (AD-056, 12/11/2026, decisão do fundador): no EPUB, painel de código ou de terminal
+# longo vira um link para o arquivo; o impresso não muda. O endereço é whitebeard.dev/book, que redireciona para
+# o GitHub (regras em docs/ebook-links.md). Só tem link o que é público: o kit, na tag fixada, e o harness.
+# O serviço real (des:) e as saídas dele (des-*.txt) não estão em repositório público e ficam no e-book.
+LINK_BASE = "https://whitebeard.dev/book"
+PRIVADO_NO_HARNESS = ("assets/des/", "assets/saidas/des-", "book/", "assets/figuras/", "assets/capa/", "docs/anexos/")
+def link_publico(src, ini=None, n=None):
+    ancora = f"#L{ini}-L{ini + n - 1}" if ini and n else ""
+    if ancora and src.endswith(".md"): ancora = "?plain=1" + ancora  # o GitHub renderiza .md e ignora #L sem plain
+    if src.startswith("kit:"):
+        return f"{LINK_BASE}/kit/{M['kit_ref']}/{src[4:]}{ancora}"
+    if src.startswith("des:") or src.startswith(PRIVADO_NO_HARNESS):
+        return None
+    return f"{LINK_BASE}/harness/{src}{ancora}"
+def attrs_ebook(src, body, kv, ini=None):
+    """Atributos que o filtro tools/filters/ebook-codigo.lua lê. `ebook: inline` na diretiva mantém o painel
+    no e-book (quando a linha é a lição)."""
+    n = len(body.splitlines()); url = link_publico(src, ini, n)
+    if not url or kv.get("ebook") == "inline": return f' linhas="{n}"'
+    return f' linhas="{n}" link="{url}"'
 PREFIXOS_TITULO = ("kit", "laboratório", "este livro", "serviço real")
 def titulo(t):
     """`{ref}` no título vira a tag fixada em book.yaml; tag ESCRITA À MÃO diferente dela reprova.
@@ -126,11 +147,13 @@ def render(kind, first, kv):
         # `render: doc` num arquivo que não é markdown, e o painel saía como parágrafo corrido,
         # com aspas curvas no lugar das retas: código que não compila se o leitor copiar.
         livre = "\n<!-- largura: livre -->" if kv.get("largura", "") == "livre" else ""
-        return f"::: {{.codigo{longo}}}\n**{title}**\n{livre}\n```{lang}\n{body}\n```\n:::\n"
+        ebook = attrs_ebook(first, body, kv, snip.linha)
+        return f"::: {{.codigo{longo}{ebook}}}\n**{title}**\n{livre}\n```{lang}\n{body}\n```\n:::\n"
     if kind == "sh":
         text, _ = read_source(first); title = titulo(kv.get("title", "terminal"))
         longo = " .longo" if altura(text) > 25 else ""
-        return f"::: {{.terminal{longo}}}\n**{title}**\n\n```\n{mono(text.rstrip())}\n```\n:::\n"
+        ebook = attrs_ebook(first, text.rstrip(), kv)
+        return f"::: {{.terminal{longo}{ebook}}}\n**{title}**\n\n```\n{mono(text.rstrip())}\n```\n:::\n"
     if kind == "arquivo":
         return (f"::: {{.arquivo}}\n**`{first}`** — casa **{kv.get('casa','REPO')}**  \n"
                 f"Quem lê: {kv.get('quem','—')} · Quando: {kv.get('quando','—')}\n:::\n")

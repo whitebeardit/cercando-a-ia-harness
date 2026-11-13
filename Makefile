@@ -35,6 +35,7 @@ check: inject                       # gates determinísticos
 	python3 tools/check-glossario.py   # régua do G.1: ≥ 2 ocorrências na prosa (D-G1, 13/09/2026)
 	python3 tools/check-remissoes.py   # "esse termo é do capítulo N" — e está mesmo lá
 	python3 tools/check-citations.py
+	python3 tools/check-ebook-links.py # link do e-book só para arquivo do snapshot público (AD-056, 12/11/2026)
 voz: _texto                         # relatório das marcas de texto de máquina em todos os arquivos (não falha)
 	python3 tools/check-voz.py --report $(MD)
 inject: _texto                      # resolve diretivas snip/sh/arquivo → build/md/
@@ -44,7 +45,7 @@ inject: _texto                      # resolve diretivas snip/sh/arquivo → buil
 epub: inject                        # Kindle
 	$(PANDOC) build/md/*.md -f markdown+fenced_divs+yaml_metadata_block+implicit_figures -t epub3 --metadata-file=book.yaml \
 	  --resource-path=. --css=styles/epub.css --toc --toc-depth=2 --split-level=1 --syntax-highlighting=monochrome \
-	  --lua-filter=tools/filters/boxes.lua --lua-filter=tools/filters/wide-tables.lua \
+	  --lua-filter=tools/filters/boxes.lua --lua-filter=tools/filters/wide-tables.lua --lua-filter=tools/filters/ebook-codigo.lua \
 	  $(if $(wildcard assets/capa/ebook.jpg),--epub-cover-image=assets/capa/ebook.jpg,) -o build/cercando-a-ia.epub
 html: inject                        # site / artifact
 	@mkdir -p build/site

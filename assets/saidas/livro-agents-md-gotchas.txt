@@ -1,4 +1,4 @@
-$ sed -n '/^## Gotchas/,/^## Onde/p' AGENTS.md | head -n -1   # cercando-a-ia-livro @ b8827ec
+$ git show b8827ec:AGENTS.md | sed -n '/^## Gotchas/,/^## Onde/p' | head -n -1   # cercando-a-ia-livro, 09/09/2026
 ## Gotchas
 - Kindle não renderiza mermaid nem cor semântica: figuras estáticas em `assets/figuras/` (SVG impresso, PNG Kindle); tabelas com ≥ 5 colunas viram lista no EPUB (`wide-tables.lua`).
 - Figuras: diagrama nasce de `.mmd` (tema neutro, P&B, `mmdc --scale 3`); ilustração gerada por IA só entra vetorizada (`node tools/trace-figure.mjs`), sem texto dentro da imagem e com proveniência em `assets/figuras/README.md`. PNG ≥ 1650 px (300 DPI em 5,5"); o PDF troca `.png` → `.svg` (`print-svg.lua`). Gate: `tools/check-figures.py`.

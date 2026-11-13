@@ -71,7 +71,7 @@ Seen once or not yet corroborated. Tracked, not trusted.
 ### L-010 - Procedência escrita à mão envelhece em silêncio: quem carimba a ref de um artefato injetado é a ferramenta que injeta, nunca o autor no título; e uma captura tem de declarar o commit que CONTÉM o conteúdo capturado, não o HEAD do momento da captura. Dezesseis arquivos afirmavam uma versão do kit enquanto injetavam de outra, e a captura publicada não reproduzia no commit que ela mesma anunciava.
 - signal: `gate_fail` · recurrence: 1 feature(s) · scope: `tools` · harmful: 0
 - features: 013-kit-como-plugin
-- evidence: assets/saidas/livro-marketplace.txt:1 + book/*.md title: (16 arquivos) (tools)
+- evidence: assets/saidas/livro-marketplace.txt:1 + book/*.md title: (16 arquivos) (tools) · recontado em 13/11/2026 em c800aa3^: 11 capitulos e 29 paineis com a versao no titulo; 16 e o total de arquivos de book/ que o commit tocou (L-078)
 - last seen: 2026-08-31T12:07:24Z
 
 ### L-011 - Para provar que um artefato instalável nunca foi instalado, meça a assinatura do CONTEÚDO, não o nome do arquivo: a instalação costuma renomear (aqui, AGENTS.root.md vira AGENTS.md no destino). E o verbo da conclusão tem de caber na medição — 'versiona' se afere com git ls-files, não com a presença do arquivo no disco; contagem por profundidade de busca é artefato do comando, não fato.
@@ -469,6 +469,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - features: 096-apendice-g-glossario
 - evidence: tools/check-glossario.py › sem_verbete() (01/10/2026) (tools/check-glossario.py,book)
 - last seen: 2026-10-01T22:35:42Z
+
+### L-077 - Contagem tirada do git log nesta maquina passa pelo hook do rtk, que trunca a saida: em 02/11 o registro do editor contou 36 commits de setembro, todos Opus 5, quando eram 260 (161 Fable 5.1, 98 Opus 5, 1 Fable 5), e o fecho do livro afirmou uma troca de modelo em outubro que nao houve. Quantidade tirada do git (commits, datas, autoria) se conta com rtk proxy git log, e o numero vai para o registro com o comando. E o add do scripts/lessons.py do tlc, rodado em 12/11 para registrar esta licao, podou 73 licoes do arquivo (window_days); restaurado da HEAD e reaplicado a mao: depois de qualquer add, grep -c '^### L-' .specs/LESSONS.md tem de subir de um.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `git log,rtk,STATE.md,entrevista-voz.md,scripts/lessons.py` · harmful: 0
+- features: 016-o-que-fica-quando-os-nomes-passarem
+- evidence: book/16:75-76; validation.md rodada 6 e reverificacao (12/11/2026) (git log,rtk,STATE.md,entrevista-voz.md,scripts/lessons.py)
+- last seen: 2026-11-12T19:00:00Z
+
+### L-078 - Numero herdado de uma licao ou de uma regra nao e contagem: em 12/11/2026 tres fatos entraram na primeira pessoa do fundador, no cap. 02, vindos de registro secundario e sem recontagem no git — dezesseis arquivos com a versao errada no titulo (eram 11 capitulos e 29 paineis; 16 era o total de arquivos que o commit tocou, copiado da L-010), duas sessoes seguidas anotando na STATE.md (a nota estava no plano de uma revisao, e de uma segunda sessao nao ha artefato) e um desde entao que errava a data em tres dias. O revisor conferiu no git e reprovou. Texto em primeira pessoa de uma pessoa real so leva o que o artefato primario mostra (git show, git grep na ref, a mensagem do commit), com o comando no registro; licao, regra e nota de estado apontam onde procurar e nao sao a fonte. E reescrita que acrescenta caso real mede o teto de paginas da spec antes de pedir revisao: as tres passagens levaram o capitulo de 17,6 a 18,3.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `book/02,entrevista-voz.md,LESSONS.md,git` · harmful: 0
+- features: 002-onde-cada-coisa-vive
+- evidence: book/02 (passagens das secoes 1, 2 e 7); validation.md da feature 002, rodada 8 (12/11/2026); entrevista-voz.md Bloco J item 7 (book/02,entrevista-voz.md,LESSONS.md,git)
+- last seen: 2026-11-13T12:00:00Z
 
 ## Quarantined (failed when applied - ignore)
 

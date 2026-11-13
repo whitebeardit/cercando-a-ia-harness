@@ -13,6 +13,28 @@
 > 2 diretas, 6 indiretas, 2 analogias, 1 hipótese; a exceção à regra "nenhuma chave nova" é restrita a essa linha.
 > Plano B, se o PDF passar de 3 pp depois de compactar: sem a linha, a medição fica no cap. 03 e no cap. 01 §3.3.
 
+> Emenda de 12/11/2026 (reescrita de voz do lote 2, AD-055; respostas do fundador no Bloco J de
+> `docs/autorizacoes/entrevista-voz.md`, 02–07/11/2026; rodada 6 do revisor): (1) a frase final termina em "resultado."
+> — a cauda "quando os nomes passarem, são as condições que ficam" foi vetada pelo fundador (pergunta 3), e a
+> *Assumption* que a previa caduca; (2) AC 1 sem a remissão ao cap. 0 §7 (corrigida em 15/10 por apontar o que a
+> abertura não faz); a remissão ao cap. 0 fica em "Sem os nomes", sobre 2024 e 2025; (3) AC 8 aponta o primeiro
+> parágrafo de "O loop que mantém a tabela honesta"; (4) AC novo: as seções "Minha aposta" e "O que me preocupa" e a
+> definição pessoal de harness em "Sem os nomes" vêm em primeira pessoa, classe D, cada fala com fonte no Bloco J ou
+> na V8, e a frase verbatim da "Regra prática" listada em `docs/autorizacoes/verbatim-fundador.txt`; (5) **teto de
+> páginas: decisão pendente do fundador** — o capítulo ocupa cerca de 5 pp (pp. 240–244 de 318) contra 3; o conteúdo
+> novo foi pedido por ele, e o plano B (tirar a linha do contexto canônico) não chega a 3 pp.
+
+> Emenda de 12/11/2026, segunda (decisão do fundador no mesmo dia, verbatim no Bloco J: "Aceito 5."): o teto de
+> páginas do AC 9 passa de 3 para **5**. As emendas anteriores que dizem "o teto de 3 pp continua" e o plano B da
+> linha do contexto canônico caducam. A seção "O que me preocupa" ganha a imagem do recém-formado, sem a pessoa
+> (3b, decidida pelo editor por delegação); a frase dos modelos passa a apontar a mensagem dos commits.
+
+> Emenda de 12/11/2026, terceira (rodada 7 do revisor): (1) o AC 8 passa a apontar a **seção** "O loop que mantém a
+> tabela honesta" — a frase de que nenhuma medição mede o cerco completo ganhou parágrafo próprio, para não colar
+> nas duas linhas com dono e data; (2) a *Assumption* de voz ("primeira do plural") vale para o que não é fala do
+> fundador: a emenda (4) da primeira emenda de 12/11 e o guia de estilo › Voz dizem onde entra a primeira do
+> singular.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Medium · Fecho do livro (depois do cap. 15, antes de "Sobre o autor")
 
 ## Problem Statement
@@ -47,7 +69,7 @@ neles. E diz o que mantém a tabela honesta: a cada modelo novo, uma linha é re
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
 | Posição e parte | arquivo `book/16-…`, `part: "Fecho"`, `number: 16` | o build ordena por nome; não há página de parte (conferido no PDF) | y — plano aprovado 09/09 |
-| Voz | primeira do plural; nenhuma seção numerada | como a Abertura; é fecho, não método | y |
+| Voz | primeira do plural; nenhuma seção numerada; primeira do singular nas falas do fundador (emenda de 12/11/2026, item 4) | como a Abertura; é fecho, não método | y |
 | A tabela | 4 colunas × 11 linhas (10 até 16/09; a 11ª é o contexto canônico, AD-054); a coluna *Relação* usa só direta / indireta / analogia / hipótese nossa | ≤ 4 colunas no EPUB; a classificação é a do brief, mantida | y |
 | Frase final | retoma a frase-regra do cap. 0 e acrescenta "quando os nomes passarem, são as condições que ficam" | a redação final é do fundador; a spec fixa que existe e que retoma | y — reversível na revisão |
 | Contagens de capítulos em outros arquivos | atualizadas onde contam o livro inteiro (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`); `book/15:306` não muda | regra *Never*: contar no arquivo antes de escrever | y |
@@ -71,7 +93,7 @@ neles. E diz o que mantém a tabela honesta: a cada modelo novo, uma linha é re
 6. The chapter SHALL fechar com o loop do cap. 15 §7 como o que mantém a tabela honesta (a cada modelo novo, reavaliar a linha: medir, e tirar o componente só se o modelo o dispensar; manter também é resultado) e com a frase final do livro, que retoma a frase-regra do cap. 0  <!-- ubiquitous -->
 7. IF o fecho afirmar uma quantidade sobre o livro (capítulos, linhas, fontes) THEN the chapter SHALL tê-la contado no arquivo antes de escrever, com o `grep` registrado na nota do autor  <!-- unwanted -->
 8. The chapter SHALL dizer, em prosa no parágrafo "Uma tabela como essa envelhece…", que nenhuma medição mede o cerco completo e que as diretas medem andaime em benchmark e o arquivo de contexto — remissão ao cap. 1 §3.4 e ao cap. 3 — sem caixa Honestidade: a caixa de uma linha repetia a do cap. 1 (AD-053; AD-054, 16/09/2026)  <!-- ubiquitous -->
-9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 3 páginas impressas no PDF, ≤ 4 citações em prosa por bloco (a tabela é estrutural), e o Fecho entre o cap. 15 e "Sobre o autor" no PDF e no sumário do EPUB  <!-- event-driven -->
+9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 5 páginas impressas no PDF (teto de 3 até 12/11/2026; emenda do fundador), ≤ 4 citações em prosa por bloco (a tabela é estrutural), e o Fecho entre o cap. 15 e "Sobre o autor" no PDF e no sumário do EPUB  <!-- event-driven -->
 10. WHEN o fecho entra THEN `docs/sumario.md`, `docs/guia-do-leitor.md`, `book/15:364` ("depois daqui são apêndices"), `book/00:187` ("cinco movimentos") e as contagens de capítulos (`book/90:16`, `book/92:137`, `book/96:16`, `book/97:76`) SHALL ser atualizados, e a coluna "Caps." das fichas citadas SHALL ganhar `16`  <!-- event-driven -->
 
 **Independent Test**: um leitor que terminou o livro aponta, na tabela, o mecanismo que já usa, lê o fundamento e a medição, e diz em uma frase o que manteria se a ferramenta trocasse de nome amanhã.

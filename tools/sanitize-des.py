@@ -68,6 +68,14 @@ def reverse_map(path, mapping):
         if ok: return c
     return path
 rows = re.findall(r"^\|\s*`([^`]+)`", pathlib.Path(a.manifest).read_text(encoding="utf-8"), re.M)
+# a árvore lista o nome real de cada arquivo; os que o livro cita entram com o nome sanitizado do manifesto — sem isto
+# o runbook saía como <host> na árvore de docs/ enquanto o arquivo em si tinha nome legível (14/10/2026, detector cap. 02)
+basemap = {}
+for spec in rows:
+    p = spec.split(" (")[0].strip()
+    if p.endswith("/"): continue
+    s = reverse_map(p, mapping)
+    if s != p: basemap[s.split("/")[-1]] = p.split("/")[-1]
 out_dir = pathlib.Path(a.out); out_dir.mkdir(parents=True, exist_ok=True); bad = 0; done = 0
 for spec in rows:
     path = spec.split(" (")[0].strip()
@@ -78,7 +86,8 @@ for spec in rows:
         entries = []
         for l in r.stdout.splitlines():
             meta_, name = l.split("\t", 1); kind = meta_.split()[1]
-            entries.append(name.split("/")[-1] + ("/" if kind == "tree" else ""))
+            base = name.split("/")[-1]
+            entries.append(basemap.get(base, base) + ("/" if kind == "tree" else ""))
         body = "\n".join(sorted(entries, key=lambda x: (not x.endswith("/"), x.lower())))
         target = out_dir / (sanitize(path).strip("/").replace("/", "_") + ".tree.txt")
     else:

@@ -268,7 +268,7 @@ entre os dois — direta, indireta, analogia ou hipótese nossa.
 **Reproduza.** Aponte na tabela o mecanismo que você já usa; leia o fundamento e a medição; escreva em uma frase o
 que manteria se a ferramenta trocasse de nome amanhã. Depois, o loop do cap. 15: a cada modelo novo, tire um
 componente e meça.
-**Leia.** O fecho inteiro — são três páginas.
+**Leia.** O fecho inteiro.
 
 ## Apêndices
 

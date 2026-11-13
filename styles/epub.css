@@ -2,7 +2,7 @@
 body{line-height:1.5}
 h1{font-size:1.6em;margin-top:1.5em}h2{font-size:1.3em;margin-top:1.4em}h3{font-size:1.1em}
 code,pre{font-family:monospace;font-size:.9em}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;padding:.6em;margin:1em 0}
-.caso-real,.tech,.analogia,.honesto,.arquivo,.codigo,.terminal{border:1px solid #666;padding:.6em .9em;margin:1.2em 0}
+.caso-real,.tech,.analogia,.honesto,.arquivo,.codigo,.terminal,.link-codigo{border:1px solid #666;padding:.6em .9em;margin:1.2em 0}
 .caso-real>p:first-child,.tech>p:first-child,.analogia>p:first-child,.honesto>p:first-child{margin-top:0}
 table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #999;padding:.3em .4em;vertical-align:top}
 

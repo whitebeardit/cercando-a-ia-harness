@@ -4,3 +4,5 @@
 # e, no piloto (00 + 10), do "siga" do fundador. Sair da lista é decisão registrada em .specs/STATE.md.
 00-o-codigo-ficou-barato.md
 10-revisor-independente.md
+02-onde-cada-coisa-vive.md
+16-o-que-fica-quando-os-nomes-passarem.md

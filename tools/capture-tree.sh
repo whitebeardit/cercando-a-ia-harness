@@ -16,7 +16,9 @@ sha_de() {  # $1 = arquivo versionado que a captura vai ler
 KIT=$(python3 tools/kitpath.py); REF=$(grep -A3 '^kit:' book.yaml | grep ref | sed 's/.*ref: *"\?\([^"]*\)"\?.*/\1/')
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 # AGENTS.md deste livro (seção Gotchas) — o livro é o terceiro exemplo do cap. 03
-{ echo "\$ sed -n '/^## Gotchas/,/^## Onde/p' AGENTS.md | head -n -1   # cercando-a-ia-livro @ $(git rev-parse --short HEAD)"; sed -n '/^## Gotchas/,/^## Onde/p' AGENTS.md | head -n -1; } > assets/saidas/livro-agents-md-gotchas.txt
+# D15 (12/11/2026): o AGENTS.md virou índice e os gotchas foram para .claude/rules/. O cap. 03 mostra a seção "na
+# revisão em que este capítulo foi construído", então a captura lê essa revisão (b8827ec, 09/09/2026), não o HEAD.
+{ echo "\$ git show b8827ec:AGENTS.md | sed -n '/^## Gotchas/,/^## Onde/p' | head -n -1   # cercando-a-ia-livro, 09/09/2026"; git show b8827ec:AGENTS.md | sed -n '/^## Gotchas/,/^## Onde/p' | head -n -1; } > assets/saidas/livro-agents-md-gotchas.txt
 echo "livro-agents-md-gotchas.txt: $(wc -l < assets/saidas/livro-agents-md-gotchas.txt) linhas"
 # Intake real do cap. 02 deste livro (tabela DoR, 8 primeiras linhas) — o livro é o terceiro exemplo do cap. 08
 { echo "\$ sed -n '1,8p' .specs/features/002-onde-cada-coisa-vive/context.md   # cercando-a-ia-livro @ $(git rev-parse --short HEAD)"; sed -n '1,8p' .specs/features/002-onde-cada-coisa-vive/context.md; } > assets/saidas/livro-intake-cap02.txt

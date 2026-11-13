@@ -1478,6 +1478,25 @@ do livro. **L-076.**
 **Data.** 2026-09-19. **Status.** active — lote 0 e cap. 10 aplicados no branch `revisao-voz-ad-055`; cap. 00 aguarda a
 entrevista (V1–V5); o rollout aguarda a leitura do piloto (V11–V12).
 
+### AD-056 — E-book com menos código: painel longo vira link para o GitHub, só no EPUB (12/11/2026)
+
+**Contexto.** O fundador propôs uma leitura mais leve no e-book, "com a teoria e menos código", trocando o código por
+um link para `whitebeard.dev/book`. Medi: 146 painéis, 99 documentos renderizados e 47 de código, mais 23 de
+terminal. Recomendação do editor, aceita: o documento é o assunto do livro e fica; o código e a saída longos viram
+link; o impresso não muda. **Decisões do fundador (12/11):** "Só o e-book, redirecionamento para o GitHub."
+
+**Decisão.** `tools/inject.py` marca cada painel de código e de terminal com `linhas` e, se a fonte é pública,
+`link` (kit na tag fixada com âncora `#La-Lb`; harness em `main`; `.md` com `?plain=1`). `tools/filters/ebook-codigo.lua`,
+só no alvo `epub`, troca painel com mais de 8 linhas e com link pelo título e uma frase com o link "Abrir em
+whitebeard.dev/book". Serviço real (`des:`, `des-*.txt`) fica no e-book; `| ebook: inline` segura um painel. Gate
+`tools/check-ebook-links.py` no `make check` (link do harness só para arquivo da branch `publico`; mutante
+reprova). Regras do nginx em `docs/ebook-links.md` (`/book` dava 404 em 12/11). Build de 12/11: 43 painéis viram
+link, 12 ficam por curtos, 15 por serem do serviço real; epubcheck 0/0/0.
+
+**Limites.** Os 21 links do harness dão 404 até o lançamento (repositório privado, AD-024); os do kit já funcionam.
+A prosa não foi tocada: frase que remete "ao painel abaixo" passa a remeter ao cartão com o título e o link — a
+conferir capítulo a capítulo nos lotes de voz. O redirecionamento depende do fundador aplicar as regras no servidor.
+
 ## Handoff
 
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
@@ -1903,6 +1922,89 @@ entrevista (V1–V5); o rollout aguarda a leitura do piloto (V11–V12).
   reescrita de cada capítulo. V6, V7 e V10 esperam o cap. 01; V8, o cap. 16; V20, o cap. 15; V9 virou régua no guia. **Próximo**: leitura e "siga" do fundador sobre o piloto (V11–V12); respostas pendentes V2b, V8–V10,
   V14, V15, V17–V22; depois, cap. 01 com V6 e V7 já registradas. **Bloqueio do fundador**: responder a entrevista; ler o piloto e dar o
   "siga" (V11–V12) antes de qualquer lote de rollout. Vem **antes** da Onda 6.
+- **12/10/2026 — "siga" do fundador: `revisao-voz-ad-055` na `main` e snapshot republicado (AD-055)**. Entrevista do
+  cap. 01 fechada (onze perguntas, `docs/autorizacoes/entrevista-voz.md` › Bloco G, commit `0d0c0f4`). Fast-forward
+  da `main` (61 commits) depois de `make check`, `make all validate` (epubcheck 0/0/0, `check-forma` 0) e
+  `make harness-check`, todos exit 0; **snapshot público `4d4ea38`** (árvore de `0d0c0f4`, fast-forward, 145
+  arquivos, `book/` e a entrevista fora). **Próximo**: reescrita do cap. 01 com o Bloco G, numa branch nova, pelo
+  fundador com outro modelo; a caixa do caso 18 envelheceu (o restore foi ensaiado no início de setembro).
+- **14/10/2026 — `detector-de-voz` rodada 1 nos 15 capítulos sem revisão de voz (AD-055)**: 02–09, 11–16 e 80, cada
+  um como está, antes de entrevista; relatórios em `.specs/features/<cap>/leitor-teste-voz.md`. Notas: **5/5 nos caps.
+  16 e 02**, 4/5 nos outros treze. Achados altos por mil palavras de prosa: 14 (15,9), 08 (15,8), 15 (14,6),
+  16 (14,4), 05 (13,2), 80 (12,6), 02 e 12 (12,4), 13 (11,6), 06 e 11 (10,5), 09 (10,3), 03 (9,8), 04 (9,2),
+  07 (8,3). Sinal comum: fecho de parágrafo em "X, não Y" (principal em 12 dos 15) e prosa que reconta o painel
+  (07, 11, 12, 13, 14); "A cena é composta" abre sete capítulos (01–06, 08) e é a pergunta de maior retorno em todos.
+  Diagnóstico igual nos quinze: uma passada de sintaxe **só de corte** ainda rende, a segunda não; o resto é cena e
+  juízo do fundador — cada relatório traz as 2–4 perguntas de maior retorno (≈ 45 no lote). Checagem cruzada:
+  nenhuma citação de um relatório veio de outro capítulo (os agentes dividiram o scratchpad). **Fora de voz, apontado
+  pelos detectores e ainda não conferido**: contagens sobre o próprio livro (02 "cinco lugares" × tabela de nove;
+  06 "quatro linhas" × painel; 08 "dez itens" × onze; 09 "vinte e sete specs" × 28; 11 "três perguntas" × duas;
+  15 "três palavras" × duas); 12 painel da L346 termina num "Nunca" vazio (`end:` corta); 04 L119 × L327–328 sobre o
+  Cursor; 07 "sprint 2"/`<pessoa>` × painel v0.5.9; 08 RN-ENR-006 na tabela errada; 09 "meses depois" × julho;
+  02 runbook virou `<host>`. **Próximo**: o fundador revê os relatórios e corrige com outro modelo, numa sessão nova;
+  pela ordem do lote, perguntas (formato D8) antes de qualquer reescrita. **Pendência registrada** (pedido do
+  fundador, 14/10): analisar esses achados e, se for o caso, corrigir — Paperclip **WHI-125** (`todo`).
+- **15/10/2026 — WHI-125, passo 1: os achados fora de voz conferidos na fonte e corrigidos** (branch
+  `revisao-voz-lote-2`, "vamos começar" do fundador em 14/10). Dos 32 itens que os quinze relatórios apontaram fora
+  da voz, **27 se confirmaram e foram corrigidos**, nenhum sem abrir a fonte (kit na tag, `assets/des/`, clone do
+  serviço, `.specs/`): as seis contagens sobre o próprio livro (02 sete lugares; 06 quatro regras; 08 onze itens, com
+  "campos inferidos" na lista; 09 vinte e sete specs **datadas** em setembro de 2026, hoje são 28; 11 duas perguntas e
+  uma conta, igual à figura e à legenda; 15 duas palavras em três sentidos); três painéis que cortavam o que a prosa
+  comentava (12 `trace-finder` até o fim, com o "Nunca"; 12 runbook até "By pattern"; 02 `AGENTS.root.md` até a ordem
+  padrão); prosa envelhecida pelo bump (04 Cursor nega antes de escrever; 07 dono é papel e datas são absolutas, no
+  texto e na caixa lab-05); atribuição errada (12 "guardas do agente" eram lições do serviço real; 06 caixa
+  Honestidade trocava o revisor pelo teste do consumidor; 08 "card real" era card do laboratório; 08 regra da
+  entrada não confiável não estava nos painéis; 02 "registrar, não consertar" não está na fonte; 16 remissão à abertura
+  que a abertura não faz); datas (09 "meses depois" eram um dia: STATUS 19/07, plano 20/07, repositório nascido em
+  18/07); 12 ordem dos identificadores igual ao painel; 11 "uma pergunta por alarme" × procedimento; 11 achado de zero
+  séries está na tabela, fora do painel, e o relatório não traz comando; 11 fixture "inventada" coincide em ordem de
+  grandeza com o caso 3; 14 "duas coisas… a outra" eram três, regência de "ser dono", §4 × §8 com dois repositórios;
+  09 grafia "falso-verde"; 02 cartão `docs/generated/` com crase dentro de code span. **Ferramenta**:
+  `tools/sanitize-des.py` passa a nomear na árvore os arquivos que o manifesto cita (o runbook saía como `<host>` em
+  `docs.tree.txt`); só a árvore foi regerada (`--only docs/`). Gates: `make check`, `make print pdf`, `check-forma`
+  em zero. **Ficam para depois** (5): 07 "o único mecanismo deste capítulo que o laboratório não tem" (contagem
+  sobre o capítulo, revisor); 14 "ainda 'a definir' em parte do primeiro" (caso 37, `evidence-checker`); 80 l. 14–15,
+  18–19, 56–57 e 84–86 (opinião sem fonte na entrevista-bio e texto do rascunho externo — perguntas ao fundador);
+  07 prosa dentro da caixa svc-07 (decisão do autor); a rampa do laboratório promete `error` em 2026-10-01 e a tag
+  pinada ainda está em `warn` (pergunta para o bump do kit). "falso verde" no cap. 10 (aprovado) ficou como está.
+  **Próximo**: passo 2 — perguntas D8 ao fundador a partir dos relatórios, começando por 16 e 02 (nota 5).
+- **15/10/2026 — WHI-125, passo 2 iniciado: perguntas 1–7 (caps. 16 e 02) em
+  `docs/autorizacoes/perguntas-lote-2.md`**, formato D8, PDF em `build/perguntas-lote-2.pdf` (`tools/perguntas-pdf.sh`).
+  Antes delas, uma **decisão prévia (D13)** que vale para sete capítulos: "A cena é composta" abre 01–06 e 08 — cena
+  do fundador em cada um, aviso único no cap. 00, ou misto. Cap. 16: a V8 (19/09) tem material que o capítulo não usa;
+   "fizemos a pergunta de riscar os nomes… Fica" é veredito sem cena e sem registro de exercício (pergunta 1; o
+   fato do git está corrigido no bullet seguinte); aposta datada que o livro cobra do leitor e não faz (2);
+  cauda da frase-regra e o receio da V8 fora do fecho (3). Cap. 02: cena de abertura (4), os três números redondos do
+  §4 (5), "só mais um wiki" e "uma hora" sem quem (6), a casa que ele defende (7, opcional). **Próximo**: respostas do
+  fundador (verbatim em `entrevista-voz.md`, Bloco J); depois, perguntas dos outros treze capítulos no mesmo arquivo,
+  na ordem da densidade (14, 08, 15, 05, 80, 12, 13, 06, 11, 09, 03, 04, 07); reescrita só depois das respostas.
+- **15/10/2026 — WHI-125, passo 2: propostas de resposta enviadas ao fundador por outro canal**:
+  `docs/autorizacoes/perguntas-lote-2-propostas.md` (PDF `build/perguntas-lote-2-propostas.pdf`, 7 pp) traz, para a D13 e
+  as perguntas 1–7, o trecho do livro como está, o porquê e **uma proposta de resposta na voz dele, escrita pelo editor a
+  partir do registrado** (entrevista de bio, entrevista de voz, vault: agente financeiro do Paperclip de 07–08/2026,
+  sincronização do second brain de 01/08, revisão dos sete agentes de 01/08; git do livro, do kit e do serviço real).
+  **Nada ali é fala do fundador**: só o que ele disser entra no Bloco J; o arquivo diz isso no cabeçalho e marca com
+  [colchetes] o que só ele sabe. **Correção de fato (pergunta 1)**: *harness engineering* está no cap. 02 §2 desde
+  09/09/2026 (`84bbdea`), com [Hashimoto, 2026], e no Fecho; a versão da manhã dizia que tinha saído no mesmo dia — o
+  grep não viu a quebra de linha entre as duas palavras (lição: `-S` do git e grep por palavra, não por frase). Medido
+  para a pergunta 5: contexto do serviço real 153 → 165 linhas (18/07 → hoje), template do kit 51 → 55, `AGENTS.md` do
+  livro 52 → 126 (29/08 → hoje); nenhum arquivo cortado de 200 para 20. **Próximo**: respostas dele (verbatim, Bloco J);
+  depois, perguntas dos outros treze capítulos; reescrita só depois.
+- **24/10/2026 — WHI-125, passo 2: primeira resposta do fundador (pergunta 7, cap. 02) registrada verbatim** em
+  `docs/autorizacoes/entrevista-voz.md` › **Bloco J** (a letra H já existia — D4–D5 de 20/09; os ponteiros "Bloco H" de
+  15/10 foram corrigidos para J aqui, nas perguntas e nas propostas). Ele defende REPO, VAULT **e ORG**; a mais difícil é
+  a ORG ("canônica… não poder ter conflito com outras da ORG… governança do que entra"); REPO e VAULT são as mais fáceis
+  e entregam valor mais rápido; GERADO "para não termos dúvidas", com ferramentas determinísticas. **Derruba a proposta
+  do editor (VAULT) e contradiz o cap. 02 §8** ("a menor e a mais fácil de esquecer"): a §8 cresce com o juízo dele, o
+  §9 começa por REPO e VAULT, a §7 ganha a razão (dúvida zero → determinístico). Nada aplicado ao texto. **Pendente**:
+  D13 e perguntas 1–6; 7b respondida no mesmo dia ("se algo aplicado a tudo, ou a um conjunto de repositórios já é um forte indício de
+  ir para ORG"; ele nota que já está escrito — está, no §2 e no §3; a palavra que o §8 ganha é *aplicado*). **D14 (mesmo dia)**: ele pediu a crítica do editor sobre como
+  distinguir ORG e a adotou inteira ("faço dela minhas. Concordo 100%"): alcance é sinal, não critério; a regra do §2
+  vira **duas perguntas na ordem** (quem quebra se mudar → REPO/VAULT/GERADO; quem pode tirar → REPO ou ORG), o §8 cresce
+  com a razão da governança (custo em autonomia, conflito binário) e perde "quase nunca muda"; legenda da figura
+  `quatro-casas.png`, frase da parede (§3/§10) e "Quatro casas, uma pergunta" (§10) a decidir na reescrita; exemplos
+  AWS/GitHub só com fonte. A crítica é texto do editor adotado: entra como ideia, nunca entre aspas como fala dele. Depois, perguntas dos outros treze
+  capítulos; reescrita do cap. 02 só com D13 e 4–6 respondidas.
 - **Next step (plano v2, AD-037)**: lombada para **306 pp** (contagem de 11/09, depois do apêndice C); seguir `.specs/plans/2026-09-09-plano-v2-ondas.md` — **Ondas 2 e 3 fechadas** (Fecho em `cc06602`);
   **Ondas 4 e 5 fechadas** (kit `kit--v0.5.2`; livro no bump); em curso: **Onda 1** (caps. 13, 14 e 15 ✅ 10/09; apêndices A ✅ 10/09, B ✅ 11/09 (`562a3aa`) D ✅ 11/09 (`4e0d59d`) e C ✅ 11/09 (`f0f3ece`); faltam os apêndices E–H) conforme as revisões do GPT chegarem em `~/…/cercando-a-ia_versaoGPT/review/capituloNN_GPT.md` — mesmo ciclo dos pareceres `2026-09-10-revisao-externa-gpt-cap-13.md` e `-cap-14.md` (contra-verificar na fonte → parecer → "siga" do fundador → aplicar → `book-reviewer` → registros) — a **Onda 6** (passada tipográfica, lombada para a contagem final, caps. 3/4/7 acima do limite) só começa com o texto congelado, portanto depois da Onda 1; Onda 1 (caps.
   13–15 e apêndices) conforme as revisões do GPT chegarem; Onda 3 (Fecho) depois da 2; Onda 4 (kit v0.5.2, issues
@@ -1935,3 +2037,103 @@ entrevista (V1–V5); o rollout aguarda a leitura do piloto (V11–V12).
   para as linhas seguintes, e `poppler-utils` + `imagemagick` + `pillow` ausentes. A tag do kit vem do `book.yaml`.
 - **Branch**: main (livro); main (kit, tag `kit--v0.5.3`, público)
 - **Roadmap**: `docs/roadmap.md` (M5 ✅ 03/09; M6/M6b dependem do fundador)
+- **02/11/2026 — WHI-125, passo 2: lote 2 (caps. 16 e 02) fechado em perguntas, na sessão do Claude Code** (verbatim
+  em `entrevista-voz.md` › Bloco J, `aprovado=2026-11-02`). **D13**: misto — cena do fundador nos caps. 01 (V6), 02
+  (pergunta 4) e 06 (NFC-e, confirmação pendente na entrevista do cap. 06); "A cena é composta" sai dos sete; caps.
+  03, 04, 05 e 08 ficam com a cena composta sem a frase. **Cap. 02**: abertura = agente financeiro da Whitebeard,
+  01/08/2026, valor em aberto lido como inadimplência quando era atraso de entrega nosso, percebido por ele lendo o
+  relatório (4); fato no VAULT (ficha do cliente) e mecanismo no REPO (`recebiveis_condicionados_a_entrega` antes do
+  teste de data) — conferido no vault, e foi o que aconteceu (4b); **D15**: o `AGENTS.md` deste livro vira índice +
+  `.claude/rules/*.md` com `paths:`; o texto diz o fato (linhas antes/depois) e a fonte da documentação, "manter o
+  contexto" só com captura do `/context`, "seguir mais rigorosamente" só como hipótese nomeada; os três números
+  redondos saem (5); §6 ganha a réplica dele ("não é que ninguém lê; o agente vai precisar ler de algum lugar"), em
+  primeira pessoa, **sem atribuição organizacional** (regra de 30/08 da bio: nem "a maior fintech"); §9 usa os sete
+  agentes do Paperclip (um dia, três fatos defasados) e "uma hora" sai (6, 6b). **Cap. 16**: "fizemos a pergunta"
+  fica como reflexão (registro `.specs/plans/2026-09-09-fundamentacao-harness-loop.md`) e ganha a prova do "Fica"
+  (dois nomes, duas páginas) (1); a definição dele ("tudo que não for o modelo é harness; o próprio Claude Code é
+  um") entra no Fecho › "Sem os nomes", em primeira pessoa, ao lado da operacional do cap. 02 (1b, lugar decidido
+  pelo editor; conferir verbete do 96); aposta = contexto canônico cai primeiro, placa vs catraca segundo, régua =
+  placar do cap. 10, quem mede = ele, **data 30/09/2027** (escolhida pelo editor a pedido dele); "por hábito" e "não
+  medi" saem; no lugar, o git: [corrigido em 12/11: o livro alterna Fable e Opus desde setembro; a "troca em outubro" saiu de um `git log` truncado pelo rtk, L-077] troca de modelo em outubro (Opus 5 → Opus 5.5 12/10 → Fable 5.1 15/10), cerco
+  mantido, rodada do detector 14/10 e 27 correções 15/10, sem "melhorou" (2, 2b); última frase do livro termina em
+  "resultado.", cauda sai; o receio entra com a origem dele — curso gratuito para recém-formados, ex-alunos sem base
+  para criticar a saída; o caso de pessoa privada só entra sem a relação com ele e sem o detalhe (regra no Bloco J); "mais burras, entre
+  aspas" é fala dele; cap. 80 não menciona o curso (uma linha lá) (3). **Próximo**: (a) D15 como tarefa própria
+  (passo 3): quebrar o `AGENTS.md`, contar linhas, capturar `/context`, `make saidas` (cap. 03 l. 186 injeta a
+  captura dos Gotchas), `make harness-check`; (b) reescrita dos caps. 16 e 02 pela ordem do lote (`check-voz
+  --invariantes` → `make check` → `leitor-teste` → `detector-de-voz` → `book-reviewer` → `make all`); (c) perguntas
+  dos outros treze (14, 08, 15, 05, 80, 12, 13, 06, 11, 09, 03, 04, 07). Branch `revisao-voz-lote-2`.
+- **07/11/2026 — WHI-125, passo 2: critério da alternância de modelos (2b, cap. 16) do fundador, verbatim no Bloco J**
+  (`aprovado=2026-11-07`): "quanto mais a atividade depende de script e menos de interpretação, mais barato o modelo;
+  medir custo por atividade concluída, não por requisição". Ele perguntou onde caberia como voz dele; recomendação
+  confirmada: cap. 16, ao lado da aposta, em primeira pessoa, como opinião com dono, nunca como medição (cap. 11 não
+  tem caso de custo de agente); fato de classe A no repositório — `.claude/agents/` com dois agentes em `opus`
+  (revisor, detector) e dois em `sonnet` (evidence-checker, leitor-teste; este é interpretação, ressalva no texto) e
+  o risco do roadmap "relançar com `sonnet`". Secundários: caps. 15 e 03, nos lotes deles. **Próximo**: inalterado
+  (D15 → reescrita 16 e 02 → perguntas dos treze).
+- **12/11/2026 — AD-056: e-book com menos código** (decisão do fundador: só o EPUB, redirecionamento para o GitHub).
+  Painel de código ou de terminal com mais de 8 linhas e fonte pública vira link no EPUB; impresso igual. 43 viram
+  link, 27 ficam (12 curtos, 15 do serviço real). Gate novo no `make check`. **Depende do fundador**: aplicar as
+  regras do nginx de `docs/ebook-links.md` em whitebeard.dev. Próximo passo do lote inalterado.
+- **12/11/2026 — WHI-125, passo 3 (D15): o `AGENTS.md` deste livro virou índice.** Os 21 gotchas foram para seis
+  arquivos em `.claude/rules/` com `paths:` (`paineis`, `forma`, `voz`, `evidencia`, `kit-e-capturas`, `specs`), sem
+  reescrita; o processo do lote de voz foi para `voz.md`; o índice tem uma tabela "ao tocar em → leia", porque Codex e
+  Cursor não leem `.claude/rules/`. Conferido por script: nenhuma linha perdida, o resto do arquivo igual. **Medido
+  (palavras carregadas por sessão, `AGENTS.md` + `CLAUDE.md` + rules casadas):** antes 2 809 em toda sessão (130
+  linhas); depois 1 468 numa sessão que não toca `book/` nem `.specs/` (85 linhas) e 2 880 numa sessão que edita um
+  capítulo (índice + quatro rules) — **editar capítulo não ficou mais barato**, ficou 71 palavras mais caro (cabeçalhos
+  e tabela). O cap. 02 diz isso assim; "manter o contexto" só com a captura do `/context` antes e depois (tokens),
+  que é comando interativo e fica com o fundador; "seguir mais rigorosamente" só como hipótese nomeada. A captura
+  `livro-agents-md-gotchas.txt` do cap. 03 passou a ler `git show b8827ec:AGENTS.md` (a revisão de 09/09 que ela já
+  mostrava; conteúdo idêntico, só a linha do comando mudou), porque o `AGENTS.md` do `HEAD` não tem mais a seção;
+  `make saidas` inteiro **não** foi rodado (recarimbaria capturas de capítulos aprovados). Gates: `make check`,
+  `make harness-check`, `make all validate` exit 0; epubcheck 0/0/0; 316 pp. **Próximo**: reescrita dos caps. 16 e
+  02 pela ordem do lote.
+- **12/11/2026 — WHI-125, passo 4: caps. 16 e 02 reescritos pela ordem do lote (AD-055).** Reescrita com o Bloco J
+  (`check-voz --invariantes` só com as diferenças intencionais) → `make check` → `leitor-teste` (16: 3/5 entendi, 2/5
+  replico; 02: 4/5 e 3/5) → `detector-de-voz` rodada 2 (16: 31 → 30 achados, altos 14 → 4, nota 5 → 3; 02: 103 → 75,
+  altos 39 → 12, nota 5 → 3) → passada só de corte → `book-reviewer` (16 rodada 6, reprovado por um bloqueante; 02
+  rodada 7, PASS WITH FIXES) → correções → reverificação. **Cap. 02 `approved` e em `docs/voz-revisados.txt`**:
+  abertura com a cena do agente financeiro (01/08), duas perguntas da D14, D15 no §4 com o painel do índice e os
+  números contados, réplica do "é só mais um wiki", §8 com a fala dele separada da D14, caso 45 novo (oito agentes,
+  seis fatos defasados), figura `quatro-casas` com a segunda pergunta no nó ORG, §10 removido. **Cap. 16
+  `in-review`**: texto PASS WITH FIXES; fica só pelo AC 9 (≈ 5 pp contra 3). **Erros achados pelo revisor e
+  corrigidos**: a cronologia dos modelos (o registro do editor de 02/11 saiu de `git log` truncado pelo rtk — o livro
+  alterna Fable e Opus desde setembro; Bloco J e esta STATE anotados) e o `lessons.py add` do tlc, que podou 73 lições
+  (restauradas da `HEAD`; L-077 à mão). `make all validate` 0, epubcheck 0/0/0, 318 pp, `harness-check` 0,
+  `validate_state` 0. **Depende do fundador**: (1) teto de páginas do cap. 16 (5 pp ou corte); (2) perguntas do
+  detector, cap. 16 — que problema concreto apareceu ao alternar modelos; recém-formado (3b) entra ou não; (3)
+  perguntas do detector, cap. 02 — modelo novo que não resolveu erro de contexto (§1); algo só no `CLAUDE.md` global
+  que fez falta (caixa técnica); arquivo gerado editado à mão (§7). **Pendências do editor**: republicar o snapshot
+  depois do merge (o cap. 02 aponta `.claude/rules/` no harness público, que ainda não as tem); cap. 03 l. 199 diz
+  que o Claude Code "não lê `AGENTS.md`" e a documentação de 12/11/2026 diz que lê quando não há `CLAUDE.md` (lote do
+  cap. 03); linha do curso no cap. 80 (lote do 80). **Próximo**: perguntas D8 dos outros treze.
+- **13/11/2026 — WHI-125, passo 4 (continuação): respostas do fundador, rodadas novas no Fable 5.2, cap. 16
+  aprovado.** Respostas dele em 12/11: aceita cinco páginas no cap. 16 (AC 9 da spec emendado); pede nova revisão,
+  agora com o Fable 5.2; a imagem do recém-formado fica a critério do editor (entrou sem a relação com ele e sem o
+  detalhe); as pendências do editor são para resolver; e as três passagens do cap. 02 que pediam um caso dele são para
+  escrever "como se fosse eu", a partir do que o repositório registra. Essas três passagens (seções 1, 2 e 7) são
+  **texto de editor sob delegação, não fala dele**: estão no Bloco J, itens 4, 6 e 7, não vão para o arquivo de
+  verbatim, e ele pode trocá-las ao ler. **Rodadas, todas em sub-agente de contexto limpo que declarou
+  `claude-fable-5-2`**: `detector-de-voz` rodadas 3 e 4 (nota 3 de 5 nos dois capítulos); `book-reviewer` no cap. 16,
+  rodada 7, PASS WITH FIXES; no cap. 02, rodada 8, **reprovado por quatro bloqueantes**, e rodada 9, PASS WITH FIXES
+  sem bloqueante. **Os quatro bloqueantes eram meus**: três fatos nas passagens em primeira pessoa, escritos a partir
+  de lição e de regra em vez do git (a nota de 19/09 estava num plano, e não em duas sessões seguidas; o aviso dele
+  dizia que tinha resolvido por outro canal; eram onze capítulos com a versão errada no título, e não dezesseis
+  arquivos), e o teto de 18 páginas da spec, que eu não tinha medido antes de pedir a revisão. Correção: fatos
+  refeitos contra `git show` e `git grep` sem filtro, comandos no Bloco J (7); quatro cortes registrados em `tasks.md`
+  (4 590 palavras, 17,91 pp); L-078; a regra dos painéis agora diz "11 capítulos". **Laterais resolvidos**: caps. 03
+  (l. 199) e 14 (l. 75 e passo 1 do "Você consegue") dizem o que a página do Claude Code diz em 2026 — por padrão ele
+  só lê o `AGENTS.md` sozinho quando não há `CLAUDE.md`; cap. 80 ganhou a linha do curso gratuito (PASS); remissão de
+  "egresso" no glossário passou a (1, 15); o guia do leitor deixou de dizer quantas páginas o fecho tem. **Cap. 16**:
+  `approved` e em `docs/voz-revisados.txt`, num segundo commit, porque a frase "o Fable 5.2 em novembro" só fica
+  verdadeira quando existe um commit que o diga na mensagem (condição C-1 da rodada 7); no PDF ele ocupa as páginas
+  242 a 245. Gates: `make check`, `make all validate`, `make harness-check` exit 0; epubcheck sem erro nem aviso;
+  `check-forma` 0 erro; 320 pp; `validate_spec` 0 nas duas features. **Depende do fundador**: ler as três passagens do
+  cap. 02 e confirmar o aviso de 21/09; perguntas do detector — cap. 02: quem achou o cabeçalho errado e se a troca de
+  modelo pesou; se continua usando o filtro; se já viu regra de ORG travar um time (a seção 8 só tem raciocínio); quem
+  viu a versão errada no título; onde mora o caso 45. Cap. 16: que problema concreto apareceu ao alternar modelos; se
+  o leitor-teste está no modelo menor de propósito; por que só duas linhas da tabela têm dono e data. A folga do cap.
+  02 é de umas trinta palavras: resposta que entrar se paga com corte. **Pendências do editor**: registro no sistema
+  de tarefas (o acesso à chave foi negado nesta sessão; o texto do cartão foi entregue ao fundador); snapshot público.
+  **Próximo**: perguntas D8 dos outros treze, quando ele pedir.
