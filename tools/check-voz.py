@@ -122,7 +122,9 @@ _NUM = r"(?:duas|dois|três|quatro|cinco|seis|sete)"
 _COISA = (r"(?:coisas|propriedades|frases|perguntas|razões|motivos|caminhos|fios|movimentos|lugares|camadas|sinais|"
           r"passos|decisões|lições|partes|formas|tipos|condições|peças|ideias|contas|provas|sensações|dimensões|"
           r"efeitos|mecanismos|momentos|níveis|consequências|causas|problemas)")
-RE_ANUNCIO = re.compile(r"\b" + _NUM + r"\s+" + _COISA + r"\b", re.I)
+# Predicativo não anuncia: "podia ser três coisas diferentes" diz o que a variável era, não promete uma lista
+# (27/11/2026, cap. 80, achado R3 do book-reviewer). O lookbehind tira só o número que vem logo depois de "ser".
+RE_ANUNCIO = re.compile(r"(?<!\bser\s)\b" + _NUM + r"\s+" + _COISA + r"\b", re.I)
 RE_ORDINAL = re.compile(r"^(?:[\"“(*_]*)(?:[AO]\s+)?(?:primeir[oa]|segund[oa]|terceir[oa]|quart[oa])\b[^.!?]{0,30}?(?::|,|\s+é\b)", re.I)
 
 RE_REVELACAO = re.compile(r":\s+(?![\"“])")
@@ -452,6 +454,10 @@ def selftest():
     ruins = [x for x in m["achados"]]
     if ruins or any(m["moldes"].values()):
         print(f"selftest: o parágrafo limpo acusou {ruins}"); falhas += 1
+    predicativo = ("Passei uma madrugada de incidente lendo um código em que a variável se chamava data e podia ser três "
+                   "coisas diferentes, e ninguém do time sabia dizer qual delas estava ali naquela hora.")
+    if any(a[1] == "anúncio numerado" for a in medir_texto(predicativo)["achados"]):
+        print("selftest: 'podia ser três coisas' foi lido como anúncio numerado"); falhas += 1
     for nome, texto in MUTANTES.items():
         m = medir_texto((texto + "\n\n") * (MAX_FECHOS_CURTOS + 1 if nome == "fecho curto" else 1))
         pegou = {

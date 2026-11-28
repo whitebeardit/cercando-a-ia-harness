@@ -482,6 +482,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: book/02 (passagens das secoes 1, 2 e 7); validation.md da feature 002, rodada 8 (12/11/2026); entrevista-voz.md Bloco J item 7 (book/02,entrevista-voz.md,LESSONS.md,git)
 - last seen: 2026-11-13T12:00:00Z
 
+### L-079 - Passada de corte apaga frase que uma revisao anterior pediu: em 25/11/2026, no lote de voz do cap. 11, o corte dos paragrafos de fecho depois de painel levou junto a ponte "pre-condicao" (pedida na revisao de 09/09) e uma oracao da caixa Honestidade. Antes de cortar, procurar a frase no validation.md da feature; na mesma rodada, "tres decisoes de desenho" foi escrito sem contar no plano (eram oito) e um relato marcado "inventado: tudo" entrou com um "Prossiga" que nao era confirmacao do fato
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `book/11,validation.md,entrevista-voz.md` · harmful: 0
+- features: 011-ruido-para-sinal
+- evidence: validation.md da feature 011, rodada de 25/11/2026 (1 bloqueante e 4 altas); entrevista-voz.md Bloco J itens 93 e 94 (book/11,validation.md,entrevista-voz.md)
+- last seen: 2026-11-26T12:00:00Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

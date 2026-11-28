@@ -99,3 +99,12 @@ escrito em primeira pessoa do singular; e é o lugar onde a bio pode citar o que
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
 - [ ] `make all` exit 0; epubcheck 0 erros; ≤ 4 páginas; 80 depois do 12 e antes dos apêndices.
 - [ ] Nenhum fato fora da entrevista; nome proibido ausente; números com `aprovado=`.
+
+## Nota de 27/11/2026 — o "hoje" do texto do nome (lote de voz, AD-055)
+
+O objetivo 3 pede "nenhum dêitico que envelhece ('hoje')". No lote de voz o texto da seção "O nome" voltou à forma
+escrita pelo autor em 30/08 (entrevista-bio, P1), que traz "inteligência artificial como conhecemos hoje". O revisor
+apontou a contradição (R1) e o autor decidiu em 27/11/2026: "Fica." (`entrevista-voz.md`, Bloco J, item 99). A
+exceção vale só para essa frase da seção 3, verbatim de 30/08. Leitura do editor, não palavra do autor: ali "hoje" é
+o tempo de quem lê, e não uma data do livro. Outro "hoje" que aparecer no capítulo volta a ser decidido por ele. A
+epígrafe segue sem o "Hoje," (D-80-2).

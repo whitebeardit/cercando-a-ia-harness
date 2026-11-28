@@ -12,7 +12,7 @@
 
 O card cruza três serviços. A spec vai para qual repositório? Quem decide em que ordem eles se movem? E o que
 impede isso de virar uma reunião semanal de alinhamento — que é a forma que a coordenação assume quando ninguém
-escreveu a regra. O livro já prometeu a resposta duas vezes: o cap. 06 fechou dizendo "o contrato como código, no
+escreveu a regra. (Emenda de 15/11/2026: a cena da reunião saiu do capítulo, porque o autor não a confirmou; no lugar entrou o relato dele sobre a mudança de contrato fora de ordem que quebrou produção.) O livro já prometeu a resposta duas vezes: o cap. 06 fechou dizendo "o contrato como código, no
 repositório dono", e o cap. 08 pôs "quem é dono do contrato?" na Definition of Ready. Este capítulo cumpre a
 promessa: mostra a ordem, o dono, o analisador que descobre os consumidores, e o critério que autoriza uma onda a
 avançar — além do que acontece quando a regra existe num repositório e não nos outros.
@@ -46,7 +46,7 @@ avançar — além do que acontece quando a regra existe num repositório e não
 | Caso 16 | não volta como caixa; no máximo remissão | publicado inteiro no cap. 06 | y |
 | Segundo repositório do cliente | **descrito, não mostrado** | o sanitizador cobre um repositório só; declarado na Honestidade | y |
 | Contagem de repositórios | **dez** versionam um `AGENTS.md`, três têm `.claude/`, **dois** têm o arquivo que configura o bloqueio versionado (recontagem de 10/09/2026, com worktree e URL de remoto normalizada; a de 31/08 dava oito/dois/um) | recontado no artefato com `git ls-files` e estável de `-maxdepth 4` até sem limite (L-007 e L-011); as contagens anteriores eram artefato do parâmetro de busca | y |
-| Números | nenhum novo em `numeros.md` | contagens operacionais próprias; nenhum valor comercial (regra de 31/08) | y |
+| Números | um novo em `numeros.md` em 15/11/2026 (carência de 90 dias, relato do autor, seção 5) | contagens operacionais próprias; nenhum valor comercial (regra de 31/08) | y |
 
 **Open questions:** none - all resolved or logged above.
 
@@ -80,7 +80,7 @@ avançar — além do que acontece quando a regra existe num repositório e não
 4. WHEN o capítulo apresenta o analisador de impacto THEN the chapter SHALL mostrar a ordem das fontes que ele consulta (o mapa antes do código) e a guarda que recusa inventar consumidor  <!-- event-driven -->
 5. The chapter SHALL narrar duas ondas de naturezas diferentes — adoção entre times (caso 37) e produção por vertical (caso 28) — e dizer explicitamente o que as separa  <!-- ubiquitous -->
 6. IF uma regra vale para mais de um repositório THEN the chapter SHALL mostrar o caminho de promoção (decisão leve → ADR quando cruza serviços; lição → kit) e o caso real de uma regra que **ainda não subiu**  <!-- unwanted-behavior -->
-7. The chapter SHALL declarar, com medição e não com adjetivo, que o template do diretório-pai nunca foi instanciado — provado pela **assinatura do conteúdo**, porque a instalação renomeia o arquivo — e que, dos dez repositórios que versionam um `AGENTS.md` (recontagem de 10/09/2026), só dois versionam o arquivo que configura o bloqueio  <!-- ubiquitous -->
+7. The chapter SHALL declarar, com medição e não com adjetivo, que o template do diretório-pai não tinha instância em 10/09/2026 e ganhou uma em 15/11/2026 (kit e livro), ainda sem mudança que tenha passado por ela — provado pela **assinatura do conteúdo**, porque a instalação renomeia o arquivo — e que, dos quatorze repositórios que versionam um `AGENTS.md` (recontagem de 15/11/2026), só três versionam o arquivo que configura o bloqueio  <!-- ubiquitous -->
 8. The chapter SHALL manter zero nomes de cliente, de produto e de pessoa, e nenhum valor comercial  <!-- ubiquitous -->
 9. WHEN `make check` e `make all validate` rodam THEN the chapter SHALL passar com exit 0, ≤ 16 páginas, sem repetir trecho já publicado dos caps. 02, 06, 08 e 13  <!-- event-driven -->
 
@@ -108,7 +108,7 @@ segunda onda a começar — tudo antes de abrir o primeiro PR.
 | GOV-04 | P1: o analisador de impacto e a guarda do "não encontrei" | Verified | Verified |
 | GOV-05 | P1: duas ondas de naturezas diferentes, com o que as separa | Verified | Verified |
 | GOV-06 | P1: promoção de regra, e a regra que ainda não subiu | Verified | Verified |
-| GOV-07 | P1: a ausência medida (template nunca instanciado; um só com enforcement versionado) | Verified | Verified |
+| GOV-07 | P1: a medição (template instanciado uma vez em 15/11/2026, sem uso; três com enforcement versionado) | Verified | Verified |
 | GOV-08 | P1: zero nomes e zero valor comercial | Verified | Verified |
 | GOV-09 | P1: gates verdes, forma e não-repetição | Verified | Verified |
 
@@ -121,4 +121,4 @@ segunda onda a começar — tudo antes de abrir o primeiro PR.
 
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`; `leitor-teste.md` com placar.
 - [ ] `make chapter N=14` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas.
-- [ ] Nenhuma diretiva repete faixa publicada; grep de nomes vazio; nenhuma linha nova em `numeros.md`.
+- [ ] Nenhuma diretiva repete faixa publicada; grep de nomes vazio; nenhuma linha nova em `numeros.md` além da de 15/11/2026 (90 dias, relato do autor).

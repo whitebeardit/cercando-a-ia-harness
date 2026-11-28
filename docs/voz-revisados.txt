@@ -6,3 +6,17 @@
 10-revisor-independente.md
 02-onde-cada-coisa-vive.md
 16-o-que-fica-quando-os-nomes-passarem.md
+01-fundacao-antes-do-agente.md
+14-governanca-multi-repo.md
+08-definition-of-ready.md
+15-quando-nao-escalar.md
+13-kit-como-plugin.md
+09-do-plano-ao-verifier.md
+03-agents-md.md
+04-hooks-permissoes-rules.md
+05-regra-com-id.md
+06-contratos.md
+11-ruido-para-sinal.md
+12-busca-por-traceid.md
+07-testes-sensores.md
+80-sobre-o-autor.md

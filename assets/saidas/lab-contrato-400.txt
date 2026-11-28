@@ -1,4 +1,4 @@
-$ npm run build && node tools/lab-contrato-400.cjs   # kit @ kit--v0.5.9
+$ npm run build && node tools/lab-contrato-400.cjs   # kit @ kit--v0.6.1
 HTTP 400
 {
   "erro": "BadRequestError",

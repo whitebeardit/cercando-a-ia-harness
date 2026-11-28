@@ -1,5 +1,9 @@
 # Capítulo 15 — Quando (não) escalar Specification
 
+> **Nota de 22/11/2026 (Bloco J, item 83)**: o critério de tamanho passa de 16 para **17 páginas no PDF**, por
+> decisão do autor, depois do parágrafo da seção 7 sobre a palestra (`[Tan, 2026]`, `[Tan, 2026b]`). Os critérios
+> aprovados não foram reescritos.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · **Último capítulo do livro**
 
 ## Problem Statement
@@ -72,7 +76,7 @@ escreve — a que autoriza **não** avançar. E fecha o livro pagando duas prome
 2. The chapter SHALL apresentar as sete fases com o critério de saída de cada uma, e **nenhuma linha da tabela pode trazer critério que não esteja em `kit:docs/fases-checklist.md` (ref pinada) ou na tabela de fases do vault**; a tabela SHALL declarar a própria natureza (resumo do roteiro; o executável é o artefato)  <!-- ubiquitous -->
 3. The chapter SHALL nomear o que quase todo roteiro não tem — o **critério de entrada** (quem decide, com que dado) — usando o caso 27 como contraexemplo: tem fases, entregáveis, critérios de aceite e plano de verificação, e não anda  <!-- ubiquitous -->
 4. WHEN o capítulo trata do portão THEN the chapter SHALL mostrar a saída que autoriza **não avançar**, escrita antes de começar, e SHALL distinguir *parado* de *parado por decisão, com nome e data*  <!-- event-driven -->
-5. The chapter SHALL pagar as duas promessas dos caps. 02 e 04, medindo a lacuna da fase 5 por comando na ref pinada, e SHALL registrar que o critério de saída dessa fase **não é aferível** porque a linha de base nunca foi medida  <!-- ubiquitous -->
+5. The chapter SHALL pagar as duas promessas dos caps. 02 e 04, medindo a lacuna da fase 5 por comando na ref pinada, e SHALL registrar que o critério de saída dessa fase **não era aferível** porque a linha de base nunca tinha sido medida (emenda de 20/11/2026, revisão de voz: a primeira rodada foi medida em 19/11/2026 no serviço real e entra na seção 4, com o que ficou sem medir)  <!-- ubiquitous -->
 6. IF uma decisão é de não escalar THEN the chapter SHALL exigir o gatilho escrito que a reabre — um evento, com a data de releitura que confere se ele disparou — e SHALL mostrar o avesso: desligar sem registrar data nem motivo  <!-- unwanted-behavior -->
 7. The chapter SHALL mostrar que um critério de saída só vale o que valer o sensor que o avalia, nas três camadas (canal de escrita, de leitura e de entrada), e SHALL declarar que essas histórias geraram conserto, não contenção  <!-- ubiquitous -->
 8. The chapter SHALL manter zero nomes de cliente, produto e pessoa, zero e-mails e **zero valores de contrato** — as fontes dos casos 40 e 41 são densas neles  <!-- ubiquitous -->
@@ -113,4 +117,4 @@ escreve — a que autoriza **não** avançar. E fecha o livro pagando duas prome
 
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`; `leitor-teste.md` com placar; **`evidence-checker` rodado sobre as §§ 2 e 6 antes do revisor**.
 - [ ] `make chapter N=15` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas.
-- [ ] Nenhuma linha nova em `numeros.md`; grep de nomes e de valores vazio; a captura reproduz na ref pinada.
+- [ ] Número novo só com linha em `numeros.md` (emenda de 20/11/2026: a linha de base e os casos do Bloco J que trazem número, itens 40, 43 e 45, têm linha com data na coluna "Aprovado em"); grep de nomes e de valores de contrato vazio; a captura reproduz na ref pinada.

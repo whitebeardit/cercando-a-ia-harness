@@ -111,3 +111,14 @@ How we know the feature is successful:
 - [ ] `validation.md` do `book-reviewer` com PASS e `reviewer` ≠ `author`.
 - [ ] `make chapter N=07` e `make all` exit 0; epubcheck 0 erros; ≤ 16 páginas no PDF.
 - [ ] Zero identificadores; nenhum mecanismo afirmado sem `arquivo:linha` (L-004); saídas do laboratório reais (L-001).
+
+## Nota de 27/11/2026 — critérios 4 e 6 depois do lote de voz (AD-055)
+
+O lote de revisão de voz cortou os vereditos em negrito do capítulo. As quatro regras do critério 4 continuam no
+texto como conteúdo, sem a redação literal pedida acima: "sensor tem nome" na abertura da seção 2 e na frase para
+levar; a suíte que fica vermelha e verde na caixa do caso `svc-07`; "congele antes de mexer" e o baseline aprovado
+por humano na frase para levar; "cobertura é piso" na seção 4 e na lista do "Você consegue". No critério 6, a caixa
+Honestidade passou a dizer que o *mutation testing* com ferramenta não aparece em caso nosso (as mutações do cap. 9
+foram escolhidas à mão), que a dependência de ordem vem do serviço real e que o laboratório não tem piso de
+cobertura. Conferido pelo `book-reviewer` na rodada de 27/11/2026 (`validation.md`).
+

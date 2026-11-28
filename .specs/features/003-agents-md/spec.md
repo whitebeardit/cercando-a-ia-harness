@@ -1,5 +1,9 @@
 # Capítulo 03 — AGENTS.md: o que o agente não adivinha Specification
 
+> **Nota de 22/11/2026 (lote de voz; Bloco J, itens 84 e 85)**: o capítulo foi reescrito com cinco relatos do autor e
+> ficou em cerca de 18,6 páginas na estimativa do `make stats`. O autor aceitou o tamanho nessa data. Os critérios
+> aprovados não foram reescritos.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Fecha a Parte I
 
 ## Problem Statement

@@ -1,8 +1,8 @@
 $ mkdir alvo && cd alvo   # um diretório vazio; o clone vai para ../kit, ao lado, e o git recusa se ../kit já tiver conteúdo
-$ git clone -q --branch kit--v0.5.9 https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa
-$ git -C ../kit rev-parse --short HEAD   # o commit para o qual a tag resolveu em 16/09/2026
-b7ad904
-$ bash ../kit/apply.sh .   # perfil padrão (Claude Code) · kit @ kit--v0.5.9
+$ git clone -q --branch kit--v0.6.1 https://github.com/whitebeardit/agentic-engineering-kit ../kit   # a tag que o livro fixa
+$ git -C ../kit rev-parse --short HEAD   # o commit para o qual a tag resolveu em 22/11/2026
+96b3417
+$ bash ../kit/apply.sh .   # perfil padrão (Claude Code) · kit @ kit--v0.6.1
 kit → .
   + criado    ./AGENTS.md
   + criado    ./docs/definition-of-ready.md

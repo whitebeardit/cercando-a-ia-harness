@@ -1,3 +1,3 @@
-$ sed -n '15,16p' .claude/settings.json   # cercando-a-ia-livro @ b8827ec
+$ sed -n '15,16p' .claude/settings.json   # cercando-a-ia-livro @ 7fb69b2
   "extraKnownMarketplaces": { "cercando-a-ia": { "source": { "source": "github", "repo": "whitebeardit/cercando-a-ia-harness" } } },
   "enabledPlugins": { "kit@cercando-a-ia": true, "tlc@cercando-a-ia": true }

@@ -1,5 +1,9 @@
 # Capítulo 05 — Regra de negócio com ID rastreável Specification
 
+> **Nota de 23/11/2026 (lote de voz; Bloco J, item 89)**: o capítulo foi reescrito com relatos do autor e ocupa
+> entre 17 e 18 páginas no PDF (16,1 na estimativa do `make stats`). O autor aceitou o tamanho nessa data
+> ("Aceito o tamanho."), sem cortar os casos 20 e 22. Os critérios aprovados não foram reescritos.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Segundo da Parte II
 
 ## Problem Statement

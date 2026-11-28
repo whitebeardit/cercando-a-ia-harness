@@ -1,4 +1,4 @@
-$ python3 <tlc>/scripts/validate_spec.py spec.md            # tlc-spec-driven 3.3.0, spec do laboratório
+$ python3 <tlc>/scripts/validate_spec.py spec.md            # tlc-spec-driven 4.1.0, spec do laboratório
 validate_spec: 0 error(s), 0 warning(s) in spec.md
 
 # o critério 1 vira "O sistema deve fazer a coisa certa quando der." — sem WHEN, sem SHALL:

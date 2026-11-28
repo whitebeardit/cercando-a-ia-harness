@@ -99,7 +99,7 @@ echo "livro-arvore-referencia.txt: $(wc -l < assets/saidas/livro-arvore-referenc
 } > assets/saidas/livro-fase-5.txt
 echo "livro-fase-5.txt: $(wc -l < assets/saidas/livro-fase-5.txt) linhas"
 
-# o template do diretório-pai nunca foi instanciado; e o contexto viajou mais que o enforcement — cap. 14
+# o template do diretório-pai e a instância dele (criada em 15/11/2026); e o contexto viajou mais que o enforcement — cap. 14
 # (contagens e o caminho do próprio kit: nenhum nome de cliente sai daqui)
 # P-2: o comando impresso é o comando executado, com acentos. P-3: "versionado" se afere com git ls-files, não com a
 # presença do arquivo. P-9: a medição lê a árvore de trabalho, então carimba a data, não um commit.

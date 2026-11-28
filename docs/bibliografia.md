@@ -86,7 +86,7 @@
 
 **[OpenAPI 3.1, 2026]** — OpenAPI Initiative. "Upgrading from OpenAPI 3.0 to 3.1" — learn.openapis.org/upgrading/v3.0-to-v3.1.html (acesso 2026-08-30) *(média-alta)*
 
-**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) *(alta)*
+**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: **4.1.0 desde 2026-11-21**, relida em 2026-11-22; antes, 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) *(alta)*
 
 **[W3C Trace Context, 2021]** — W3C. "Trace Context" — W3C Recommendation, 23 nov. 2021. https://www.w3.org/TR/2021/REC-trace-context-1-20211123/ (o link "latest", https://www.w3.org/TR/trace-context/, ainda aponta para este REC — `specStatus: REC` conferido no HTML, acesso 2026-08-30) · Trace Context Level 2 continua em rascunho: Candidate Recommendation Draft de 28 mar. 2024, https://www.w3.org/TR/trace-context-2/ (`specStatus: CRD` conferido no HTML, acesso 2026-08-30; frases do bit `sampled` reconferidas em 2026-09-11 por `curl | grep` no link "latest") — ainda não é Recommendation *(alta)*
 
@@ -126,6 +126,10 @@
 
 **[Jia e Harman, 2011]** — Jia, Y.; Harman, M. "An Analysis and Survey of the Development of Mutation Testing". *IEEE Transactions on Software Engineering*, 37(5), 2011, pp. 649–678. doi 10.1109/TSE.2010.62 (acesso 2026-09-08) *(alta)*
 
+**[Tan, 2026]** — Tan, L. *pstack guide* — guia do plugin `pstack` (skills para agentes de código), em `docs/guide/` da pasta `pstack/` do repositório `cursor/plugins`; licença MIT, copyright 2026 em nome da autora. https://github.com/cursor/plugins/tree/main/pstack/docs/guide (lido em 2026-11-22 pela API do GitHub, só leitura; último commit da pasta `pstack/`: `0b46ec3`, de 2026-11-19) *(alta)*
+
+**[Tan, 2026b]** — Tan, L. Palestra sobre confiança em agentes de código, transmitida ao vivo em 2026 (evento e data originais não localizados). Vista em republicação de terceiro no YouTube, https://youtu.be/PaPpyQocMww (55 min 31 s; título e descrição da republicação trazem rótulos que não batem com a fala e não foram usados). Transcrição automática com marcação de tempo feita pelo fundador em 2026-11-22; trechos lidos pelo editor na mesma data *(média)*
+
 **[Kamoi et al., 2024]** — Kamoi, R.; Zhang, Y.; Zhang, N.; Han, J.; Zhang, R. "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs". *TACL*, 2024. doi 10.1162/tacl_a_00713 (acesso 2026-09-08) *(alta)*
 
 **[Cihan et al., 2025]** — Cihan, U.; İçöz, A.; Haratian, V.; Tüzün, E. "Evaluating Large Language Models for Code Review". arXiv:2505.20206, 26/05/2025 (preprint; acesso 2026-09-09) *(alta)*
@@ -149,3 +153,7 @@
 **[Gloaguen et al., 2026]** — Gloaguen, T.; Mündler, N.; Müller, M. N.; Raychev, V.; Vechev, M. "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?". arXiv:2602.11988v2, 12 fev. 2026 (v1), revisto em 23 jun. 2026 (v2, a lida); *oral* no **ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents)** (acesso 2026-09-16) *(alta)*
 
 **[Lulla et al., 2026]** — Lulla, J. L.; Mohsenimofidi, S.; Galster, M.; Zhang, J. M.; Baltes, S.; Treude, C. "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents". arXiv:2601.20404v2, 28 jan. 2026 (v1), revisto em 30 mar. 2026 (v2, a lida); *short paper* de 5 páginas no **Journal Ahead Workshop (JAWs) 2026 @ ICSE 2026** (Rio de Janeiro, fala de 5 min em 13 abr. 2026) (acesso 2026-09-16) *(alta)*
+
+**[Fowler, 2011]** — Fowler, M. "Tolerant Reader". martinfowler.com (bliki), 9 May 2011. https://martinfowler.com/bliki/TolerantReader.html (acesso 2026-11-15) *(alta)*
+
+**[Mattis, 2025]** — Mattis, C. "I didn't think this would actually work". Postagem no LinkedIn com duas capturas de tela, 2025-09-23. https://www.linkedin.com/posts/cameron-mattis_i-didnt-think-this-would-actually-work-activity-7376238154787364864-ni45 (acesso 2026-11-16). Reproduzida em Agarwal, R. "Can humans outsmart AI? This New York job seeker's clever trick says yes", *Business Standard*, 2025-09-24 *(alta)*

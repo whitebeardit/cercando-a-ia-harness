@@ -15,7 +15,10 @@ bl = [l.strip() for l in (ROOT/".private/blocklist.txt").read_text(encoding="utf
 REGEX = [(r"\b\d{12}\b", "<conta>"), (r"arn:aws:[A-Za-z0-9:/_.-]+", "<arn>"), (r"[a-z0-9.-]+\.amazonaws\.com", "<host-aws>"),
          (r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "<ip>"), (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", "<email>"),
          (r"https?://github\.com/[A-Za-z0-9_.-]+/", "https://github.com/<org>/"),
-         (r"\b[a-z0-9-]+(\.[a-z0-9-]+)*\.com\.br\b", "<host>"), (r"\b[a-z0-9-]+\.(internal|local)\b", "<host>")]
+         (r"\b[a-z0-9-]+(\.[a-z0-9-]+)*\.com\.br\b", "<host>"), (r"\b[a-z0-9-]+\.(internal|local)\b", "<host>"),
+         # ferramenta interna citada ao lado do Tempo num comentário de shell ("Tempo/<SIGLA>"): fica só o Tempo. A
+         # regra não escreve a sigla, porque este script vai no snapshot público (27/11/2026, cap. 12, lote de voz).
+         (r"\bTempo/[A-Z]{4,}\b", "Tempo")]
 def documento_valido(n):
     """CPF (11) / CNPJ (14) com dígitos verificadores corretos. Número com FORMA de documento e dígitos válidos não vai
     para cópia sanitizada: pode ser de alguém, mesmo quando o original o chama de teste (AD-036, 09/09/2026)."""

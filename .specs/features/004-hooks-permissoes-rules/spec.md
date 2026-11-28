@@ -1,5 +1,9 @@
 # Capítulo 04 — Hooks, permissões e rules: placa vs catraca Specification
 
+> **Nota de 22/11/2026 (lote de voz; Bloco J, itens 86 a 88)**: o capítulo foi reescrito com relatos do autor e
+> ficou em cerca de 18 páginas na estimativa do `make stats`. O autor aceitou o tamanho nessa data. Os critérios
+> aprovados não foram reescritos.
+
 **Intake**: `context.md` (DoR completo) · **Tamanho**: Large · Abre a Parte II (Garantias)
 
 ## Problem Statement

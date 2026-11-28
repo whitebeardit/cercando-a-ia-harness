@@ -1,11 +1,11 @@
-$ sed -n '11,21p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ 032747b
+$ sed -n '11,21p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ 7fb69b2
     {
       "name": "kit",
       "source": {
         "source": "github",
         "repo": "whitebeardit/agentic-engineering-kit",
-        "ref": "kit--v0.5.9",
-        "sha": "b7ad904ef6873e33fd55009cc03b16379b0128d3"
+        "ref": "kit--v0.6.1",
+        "sha": "96b34177f3699f0bf96467ad698c3f9b9d3976d0"
       },
       "description": "Kit Whitebeard de engenharia com agentes: card-intake, agentes, hooks, MCP.",
       "license": "MIT"

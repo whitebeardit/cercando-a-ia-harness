@@ -4,7 +4,7 @@
 Sênior e experiente, sem arrogância. Escreve quem já quebrou e reconstruiu sistemas; não quem vende. Concreto antes de
 abstrato; mecanismo antes de conselho; caso real antes de princípio. Primeira pessoa do plural para a Whitebeard ("nós"),
 primeira do singular só na abertura, no "Sobre o autor" e, desde a revisão de voz (AD-055), onde o capítulo traz fala ou
-caso do fundador com fonte em `docs/autorizacoes/entrevista-voz.md` (em 12/11/2026: fecho e capítulo 2).
+caso do fundador com fonte em `docs/autorizacoes/entrevista-voz.md` (em 20/11/2026: fecho e capítulos 1, 2, 8, 9, 13, 14 e 15).
 
 ## Estrutura de capítulo
 tensão (o que dói) → mecanismo (por que dói) → artefato (o arquivo real) → caso real → honestidade (o que ainda não

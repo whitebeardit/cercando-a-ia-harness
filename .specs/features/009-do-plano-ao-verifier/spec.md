@@ -1,3 +1,9 @@
+> **Nota de 22/11/2026 (bump para `kit--v0.6.0`, tlc-spec-driven 4.1.0; AD-057; Bloco J, itens 78 e 79)**: os
+> critérios abaixo que falam de `validation.md` do Verifier, de três mutações e de sensor de discriminação valem hoje
+> para `proofs.md` e `verification.md`, para as treze e dezoito mutações do laboratório e para a mutação pedida pelo
+> kit. O critério de tamanho passa de 16 para **17 páginas no PDF**, por decisão do autor em 22/11/2026. Os critérios
+> aprovados não foram reescritos; o registro do que vale está em `validation.md` (rodadas 6 e 7).
+>
 > **Nota de 08/09/2026 (revisão externa contra-verificada, plano `2026-09-08-revisao-externa-gpt-cap-09.md`)**: este
 > documento é do intake/design original (laboratório .NET: ORD-231, `orders-sample`, CANC-0n, RN-ORD-012, `kit--v0.2.0`).
 > O capítulo foi rebaseado em 30/08 para o laboratório Node/TS (`kit--v0.5.1`, feature ENR-042, critérios ING-01..07) e,

@@ -77,6 +77,9 @@ Lote de revisão de voz (AD-055): ordem própria, que começa pelo `detector-de-
   `| termo | … | … (N) |` e tabela com capítulo puro `| arquivo | … | N |` — mas **não** a prosa corrida, que
   é onde os últimos dois bloqueantes moravam.
 - Editar `build/` ou `assets/des/` à mão. `git push --force`. `--no-verify`.
+- Montar por partes, num comando de shell, um texto que o hook de comandos barra (o nome da flag acima, por exemplo).
+  Isso é contornar o hook. Texto que cita a flag se escreve com a ferramenta de edição de arquivo, onde o hook de
+  comandos não se aplica; se ainda assim algo barrar, pare e pergunte (AD-058, 22/11/2026).
 
 ## Como retomar (sessão nova)
 
