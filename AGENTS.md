@@ -9,6 +9,7 @@ o livro ensina: cada capítulo é uma feature em `.specs/`, tem Definition of Re
 - Tudo (EPUB + HTML + DOCX + PDF de impressão, ≈ 90 s): `make all` · só e-book: `make epub` · validar: `make validate` (epubcheck + pdffonts)
 - Trechos do serviço real (sanitizados): `make des-sync` — regera `assets/des/` a partir de `book.yaml › des.ref` via `tools/sanitize-des.py`
 - Estatísticas (páginas estimadas por capítulo): `make stats`
+- Roteiro de narração de um capítulo (audiolivro): `make audio N=04` — reprova se painel ou tabela ficar sem fala; regras em `docs/audio-roteiro.md`
 - Marcas de texto de máquina, todos os arquivos (não falha): `make voz` · achados de um capítulo: `python3 tools/check-voz.py --achados book/NN-*.md`
 - Gate de forma no artefato renderizado (roda dentro do `make pdf`): `python3 tools/check-forma.py`
 - Ferramentas: `pandoc` está em `~/.local/bin` (sem sudo); `epubcheck.jar` em `tools/bin/`; Chrome do sistema é usado pelo `print-pdf.mjs`.

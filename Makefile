@@ -6,7 +6,7 @@ MD := $(wildcard book/*.md)
 PANDOC_COMMON := -f markdown+fenced_divs+yaml_metadata_block+implicit_figures -t html5 --metadata-file=book.yaml --embed-resources --resource-path=. \
   --lua-filter=tools/filters/boxes.lua --syntax-highlighting=monochrome
 
-.PHONY: help check voz inject epub html docx print pdf all validate chapter des-sync stats clean harness-check _texto
+.PHONY: help check voz inject epub html docx print pdf all validate chapter des-sync stats clean harness-check audio _texto
 help: ; @grep -E '^[a-z-]+:.*#' Makefile | sed 's/:.*#/ —/'
 # Guarda: os alvos que constroem o livro precisam do texto (book/), que fica no repositório de construção.
 # No harness público não há book/ — em vez de um glob vazio virando erro de shell, uma frase que explica.
@@ -72,6 +72,8 @@ validate:                           # epubcheck + fontes embutidas
 chapter: _texto                     # make chapter N=02 → build/chapter-02.html
 	@mkdir -p build/md; python3 tools/inject.py --check book/$(N)-*.md -o build/md
 	$(PANDOC) build/md/$(N)-*.md $(PANDOC_COMMON) -s --css=../styles/site.css -o build/chapter-$(N).html && echo "build/chapter-$(N).html"
+audio: inject                       # make audio N=04 → build/audio/04-*.txt, o roteiro de narração (reprova se faltar fala ou troca); sem N, todos
+	@if [ -n "$(N)" ]; then python3 tools/roteiro-audio.py $(N); else python3 tools/roteiro-audio.py --todos; fi
 des-sync: _texto                    # regera assets/des/ (sanitizado) a partir de book.yaml › des
 	python3 tools/sanitize-des.py --map .private/des-map.json --manifest docs/mapa-des-livro.md --out assets/des
 saidas:                             # recaptura saídas reais (árvore do laboratório) na ref pinada do kit

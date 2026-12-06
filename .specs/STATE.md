@@ -1552,6 +1552,14 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
   separada do texto e as fontes do livro; tabelas com faixa de título; caixa, painel e código podem partir entre
   páginas (decisão dele sobre o M6b). 315 pp. O texto das figuras não mudou; nenhum revisor releu o redesenho, e o
   fundador ainda não viu os 17. Sobra na fila do `check-forma`: 1 página acima de 44 % e 8 entre 56 % e 72 %.
+- **Audiolivro do livro completo (06/12/2026, branch `audio-roteiro-cap04`)**: decisão do fundador, antes do KDP, com
+  o cap. 04 de prova. `make audio N=04` gera o roteiro de narração (`tools/roteiro-audio.py`, `audio/04.yaml`,
+  `audio/pronuncia.yaml`); regras em `docs/audio-roteiro.md` (documento, e não rule por caminho: o cap. 02 conta seis rules e injeta a tabela do `AGENTS.md`). Falas e trocas são proposta do editor, à espera da
+  validação dele. Depois do "Está" dele ao 04 e da crítica de um ouvinte independente (40 achados), os 18 arquivos
+  do áudio (prefácio, caps. 01 a 16 e sobre o autor) têm roteiro: `make audio` sem N roda todos; 156 falas e 575
+  trocas; cerca de 76,7 mil palavras, umas oito horas e meia. Apêndices fora (decisão dele). Em aberto: ele ouvir
+  (prova em voz sintetizada, com o serviço que ele indicar), quem narra, loja, e os pontos de fidelidade listados
+  em `docs/autorizacoes/entrevista-voz.md` (108).
 - **Texto justificado (06/12/2026, branch `texto-justificado`)**: decisão do fundador. Prosa do impresso justificada e
   hifenizada pelo build (`tools/hifeniza.mjs`, pacote `hyphen`); 315 pp. Título de seção preso ao começo do texto dele e ilustração da analogia do cap. 02 com
   altura limitada (pedidos de 06/12). Fila do `check-forma`: 4 páginas acima de 44 % (13, 69, 172, 190) e 9 entre

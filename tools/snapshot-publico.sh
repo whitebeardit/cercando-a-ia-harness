@@ -30,7 +30,7 @@ EMAIL=$(git config --get publico.email || true); NOME=$(git config --get publico
 # a spec (EARS, sem prosa), o STATE e as LESSONS ficam. Nominais: docs/autorizacoes, salvo o README e a allowlist
 # (identificadores autorizados — o hook de nomes precisa dela); os números aprovados são de incidentes do cliente.
 # CI: constrói o livro, então precisa do texto. Planos de sessão: rascunho.
-PRIVADOS_PREFIXOS=(book/ assets/figuras/ assets/capa/ assets/des/ docs/anexos/ .github/workflows/ .specs/plans/)
+PRIVADOS_PREFIXOS=(book/ audio/ assets/figuras/ assets/capa/ assets/des/ docs/anexos/ .github/workflows/ .specs/plans/)   # audio/: falas do roteiro de narração são texto do livro (06/12/2026)
 AUTORIZACOES_PUBLICAS=(README.md allowlist.txt)
 PRIVADOS_ARQUIVOS=(docs/mapa-des-livro.md docs/inventario-casos.md docs/sumario.md docs/glossario-bruto.md)
 PRIVADOS_GLOBS=('assets/saidas/des-*.txt' '.specs/features/*/context.md' '.specs/features/*/design.md'
