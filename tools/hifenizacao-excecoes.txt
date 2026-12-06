@@ -1,0 +1,9 @@
+# Palavras que o dicionário de padrões quebra errado. Uma por linha, já separada por hífen.
+# Prefixos que formam sílaba própria antes de vogal ou de l/r (sub-, trans-, super-, inter-).
+sub-li-nhar
+sub-li-nha-do
+sub-or-di-na-do
+sub-or-di-na-da
+sub-agen-te
+sub-agen-tes
+trans-a-tlân-ti-co

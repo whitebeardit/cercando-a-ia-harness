@@ -32,3 +32,14 @@ td,th{min-width:4.5em}thead{display:table-header-group;break-after:avoid}tr{brea
 
 .epigrafe{margin:14pt 0 22pt 0.9in;font-style:italic;font-size:11pt;line-height:1.5}.epigrafe .assinatura{display:block;font-style:normal;font-size:9pt;margin-top:6pt;text-align:right}
 .tag,code.tag,.documento code.tag,td code.tag{white-space:nowrap}
+
+/* Prosa justificada (decisão do fundador, 06/12/2026): os pontos de quebra vêm de tools/hifeniza.mjs, por isso
+   hyphens:manual no body. Tabela, painel, código, legenda, epígrafe e sumário ficam alinhados à esquerda. */
+p,li,dd{text-align:justify}
+td,th,td p,th p,td li,figcaption,.documento p,.documento li,.documento dd,.codigo p,.terminal p,.arquivo p,.epigrafe,.epigrafe p,nav#TOC li,nav#TOC p{text-align:left}
+/* título de seção com o começo do texto dele (tools/print-pdf.mjs monta o grupo) */
+.junto{break-inside:avoid}.junto.segue{break-after:avoid}.junto>h2:first-child,.junto>h3:first-child{margin-top:1.6em}
+/* ilustração dentro de caixa de analogia: altura limitada para a caixa caber no resto da página (pedido do fundador, 06/12/2026, pp. 29 e 30) */
+.analogia figure img{width:auto;max-width:100%;max-height:2.25in;display:block;margin:0 auto}
+/* primeira coluna em negrito precisa de mais largura mínima: "GERADO" partia em duas linhas (06/12/2026) */
+tbody td:first-child{min-width:6em}

@@ -18,6 +18,7 @@ harness-check:                      # o que roda sem o texto: capturas, sintaxe,
 	bash -n tools/*.sh .claude/hooks/*.sh .githooks/*
 	python3 -c "import json; json.load(open('.claude/settings.json')); json.load(open('.claude-plugin/marketplace.json')); print('settings.json e marketplace.json: JSON válido')"
 	python3 tools/sync-codex.py --check
+	@if [ -d tools/node_modules/hyphen ]; then node tools/hifeniza.mjs --selftest; else echo "hifeniza --selftest: pulado (rode npm ci em tools/)"; fi   # hifenização do impresso: palavras com quebra esperada e um mutante (06/12/2026)
 	python3 tools/check-voz.py --selftest          # mutantes do gate de voz: cada marca tem de ser pega
 	bash .claude/hooks/check-forbidden-names.sh --files $$(git ls-files | grep -v -E "^(\.private/|build/|tools/node_modules/|assets/figuras/candidatas/|assets/fonts/|tools/bin/|docs/autorizacoes/)") && echo "hook de nomes: 0 erro(s)"   # mesmas exclusões do alvo check
 check: inject                       # gates determinísticos
@@ -57,7 +58,12 @@ print: inject                       # HTML paginável (Paged.js)
 	$(PANDOC) build/md/*.md $(PANDOC_COMMON) -s --template=styles/print.html --css=../../styles/print.css --toc --toc-depth=1 \
 	  --lua-filter=tools/filters/print-svg.lua --lua-filter=tools/filters/tag-inteira.lua -M print-svg=true -o build/print/book.html
 pdf: print                          # PDF de impressão (KDP paperback)
-	node tools/print-pdf.mjs build/print/book.html build/cercando-a-ia-print.pdf
+	@# O Chrome do sistema às vezes fecha no meio da paginação ("Target closed" em poucos segundos, com o mesmo conteúdo
+	@# que passa na tentativa seguinte; 06/12/2026): até quatro tentativas. Queda que se repete nas quatro é defeito de
+	@# conteúdo (célula ou bloco que não cabe numa página, forma.md).
+	@n=1; until node tools/print-pdf.mjs build/print/book.html build/cercando-a-ia-print.pdf; do \
+	  if [ $$n -ge 4 ]; then echo "pdf: o Chrome fechou em 4 tentativas seguidas" >&2; exit 1; fi; \
+	  n=$$((n+1)); echo "pdf: tentativa $$n"; done
 	python3 tools/check-forma.py    # gate de forma: caixa, painel e página no que foi RENDERIZADO
 all: check epub html docx pdf       # tudo
 validate:                           # epubcheck + fontes embutidas

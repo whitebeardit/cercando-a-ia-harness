@@ -1552,6 +1552,10 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
   separada do texto e as fontes do livro; tabelas com faixa de título; caixa, painel e código podem partir entre
   páginas (decisão dele sobre o M6b). 315 pp. O texto das figuras não mudou; nenhum revisor releu o redesenho, e o
   fundador ainda não viu os 17. Sobra na fila do `check-forma`: 1 página acima de 44 % e 8 entre 56 % e 72 %.
+- **Texto justificado (06/12/2026, branch `texto-justificado`)**: decisão do fundador. Prosa do impresso justificada e
+  hifenizada pelo build (`tools/hifeniza.mjs`, pacote `hyphen`); 315 pp. Título de seção preso ao começo do texto dele e ilustração da analogia do cap. 02 com
+  altura limitada (pedidos de 06/12). Fila do `check-forma`: 4 páginas acima de 44 % (13, 69, 172, 190) e 9 entre
+  56 % e 72 %. O e-book não muda.
 - **Sem revisores externos (04/12/2026)**: decisão do fundador, em `docs/roadmap.md`. **M6 fechado (05/12/2026)**:
   decisão dele, registrada em `docs/autorizacoes/`. O que falta para
   publicar: a passada tipográfica (M6b), o KDP (M7) e o snapshot do harness.
