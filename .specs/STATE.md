@@ -1535,6 +1535,31 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
 
 ## Handoff
 
+- **POR ONDE RETOMAR (estado em 06/12/2026, fim da sessão)**. A `main` está em `c8d4a3e` mais o PR deste handoff.
+  Entraram em 05 e 06/12 os PRs 9 a 15: releitura final, diagramas e tabelas refeitos, caixas que partem entre
+  páginas, texto justificado e hifenizado, título de seção preso ao texto, capa impressa com lombada para 315 pp, e o
+  roteiro de narração do livro inteiro menos os apêndices (`make audio`). Snapshot público do harness publicado em
+  `7886196` (árvore de `c8d4a3e`, sem `book/` nem `audio/`). Nada pendente de commit; a branch `versao-enxuta` está
+  no `origin` como cópia, sem PR.
+  **Próximos passos, na ordem** (o áudio vem antes do KDP, por decisão do fundador):
+  1. *Prova em voz do cap. 04.* Recomendação dada: Google Cloud Text-to-Speech, vozes Chirp 3 HD (pt-BR; 1 milhão de
+     caracteres grátis por mês, o livro tem cerca de 430 mil). Depende dele: criar o projeto no Google Cloud, ativar
+     a API, passar uma chave restrita e dizer sim ao envio do texto do capítulo. Alternativa paga: ElevenLabs.
+  2. *Decisão dele: voz sintetizada ou narração humana, e a loja.* O roteiro só serve onde se ENVIA o áudio pronto
+     (Google Play Livros, Kobo, Spotify com voz sintetizada declarada; Audible exige narração humana). Não serve na
+     narração automática do Google Play nem na voz virtual do KDP, que leem o e-book. Lojas brasileiras (Ubook,
+     Tocalivros, Storytel, Skeelo) não foram levantadas; ele ainda não respondeu se quer.
+  3. *Depois de ele ouvir*: ajustar falas e trocas (tudo em `audio/` é proposta do editor); crítica de ouvinte
+     independente nos 17 arquivos além do 04 (só o 04 passou); gerar o áudio do livro; PDF de apoio do ouvinte
+     (diagramas, endereço do kit, apêndices), que ainda não existe; conferir na política de cada loja a regra de voz
+     sintetizada antes de subir.
+  4. *KDP (M7)*: conta e dados fiscais, ISBN, capa impressa conferida na calculadora do KDP (peça pronta em
+     `assets/capa/capa-completa.png`, 4488 × 3075 px), previsualizadores, cópia de prova, preço e categorias.
+  5. *Datado*: C6 (amostrador do cap. 11) só se o livro sair depois de 01/01/2027.
+  **Regras de trabalho que valem**: push, PR e merge só com o sim dele; snapshot público depois de cada merge que
+  mexe em ferramenta; não começar o piloto da enxuta; texto na voz dele é proposta registrada em
+  `docs/autorizacoes/entrevista-voz.md`.
+
 - **Lote de atualização de fontes (04 e 05/12/2026, feature 102)**: fechado na `main` pelos PRs 3, 4, 5, 7 e o do
   bump para a `kit--v0.6.2`. A releitura por revisor independente (PR 7) aprovou com correções; o ponto B6 entrou no
   cap. 10 (`[Lin et al., 2026]`); A12 (cap. 04) e C4 (cap. 15) entraram com o bump; a proteção de branch do serviço

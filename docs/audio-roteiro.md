@@ -26,6 +26,14 @@ Decisão do fundador em 06/12/2026: o livro completo sai em áudio antes do KDP,
   `docs/autorizacoes/entrevista-voz.md`.
 - **Apêndices não entram no áudio** (decisão dele, 06/12/2026): ficam no PDF de apoio do ouvinte. O roteiro cobre o
   prefácio, os capítulos 01 a 16 e o fecho.
+- **Onde o roteiro serve** (levantado em 06/12/2026 nas páginas de ajuda das lojas; reler antes de subir): só em loja
+  que recebe o arquivo de áudio pronto. Google Play Livros (campo "voz sintetizada" no envio), Kobo (narrador
+  declarado como voz sintetizada) e Spotify (opção de narração digital; Brasil não confirmado) aceitam voz
+  sintetizada. A Audible exige narração humana. Narração automática do Google Play e voz virtual do KDP partem do
+  e-book e leriam código e tabela: não servem.
+- **Prova em voz**: recomendação dada a ele, Google Cloud Text-to-Speech com vozes Chirp 3 HD (pt-BR na lista; 1
+  milhão de caracteres grátis por mês na tabela oficial de preços; o livro tem cerca de 430 mil). Falta ele criar o
+  projeto, passar a chave e autorizar o envio do texto.
 - Em aberto, decisão dele: quem narra e em que loja sai. Ele quer ouvir uma prova em voz sintetizada e disse que
   indica o serviço depois (06/12/2026). Mandar o texto
   a um serviço de voz de fora é publicar o texto fora: só com o sim dele.
