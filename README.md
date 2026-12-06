@@ -12,7 +12,7 @@ Três lugares, três papéis:
 |---|---|---|
 | O livro | o texto: o porquê de cada mecanismo, os casos reais, o "você consegue" de cada capítulo | ler |
 | Este repositório (`cercando-a-ia-harness`) | hooks, permissões, agentes, skills, gates, specs, capturas — o método aplicado a um projeto real, o próprio livro | ver funcionando e copiar |
-| O kit (`whitebeardit/agentic-engineering-kit`, MIT) | os modelos, hooks, agentes, skills e dois laboratórios que o livro imprime, na tag `kit--v0.5.3` | instalar no seu repositório |
+| O kit (`whitebeardit/agentic-engineering-kit`, MIT) | os modelos, hooks, agentes, skills e dois laboratórios que o livro imprime, na tag `kit--v0.6.2` | instalar no seu repositório |
 
 ## Comece em 5 minutos
 
@@ -32,8 +32,8 @@ de intake). Ele **não** traz o que viaja no repositório — permissões, hooks
 instalador do kit, num diretório vazio ou no seu repositório (apêndice A):
 
 ```bash
-git clone -q --branch kit--v0.5.3 https://github.com/whitebeardit/agentic-engineering-kit ../kit
-bash ../kit/apply.sh .        # doze arquivos; rode duas vezes: a segunda só pode dizer "= mantido"
+git clone -q --branch kit--v0.6.2 https://github.com/whitebeardit/agentic-engineering-kit ../kit
+bash ../kit/apply.sh .        # treze arquivos; rode duas vezes: a segunda só pode dizer "= mantido"
 ```
 
 O kit publica também um catálogo próprio (`whitebeard-kit`, no README dele) com os mesmos nomes de plugin. Os dois

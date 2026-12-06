@@ -1,4 +1,4 @@
-$ tree -a --dirsfirst -L 3 -I '<node_modules, dist, .ts, .js…>' enrichment-lab   # kit @ kit--v0.6.1
+$ tree -a --dirsfirst -L 3 -I '<node_modules, dist, .ts, .js…>' enrichment-lab   # kit @ kit--v0.6.2
 enrichment-lab
 ├── .claude
 │   ├── hooks

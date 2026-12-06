@@ -22,7 +22,7 @@ operacionais da própria Whitebeard já registradas no vault (três canais, cinc
 
 ## Autorização
 `autorizacao=anon` (padrão — cliente não nomeado, descrição genérica), `verbal` (acordo verbal registrado; trechos
-sanitizados permitidos; **formalizar antes da revisão externa**), `escrita` (documento em `docs/autorizacoes/<cliente>.md`),
+sanitizados permitidos; decisão do fundador de 05/12/2026 em `docs/autorizacoes/`), `escrita` (documento em `docs/autorizacoes/<cliente>.md`),
 `propria` (experiência profissional do próprio autor, sem cliente Whitebeard: relato registrado e aprovado em
 `docs/autorizacoes/entrevista-bio.md`; regra — nenhuma atribuição organizacional no texto, exceto a
 linha de carreira da bio (cap. 80), onde o empregador aparece só como perífrase, conforme a sessão 2 da entrevista).

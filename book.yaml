@@ -12,7 +12,7 @@ trim: "7in x 10in"  # AD-002
 kit:
   repo: "https://github.com/whitebeardit/agentic-engineering-kit"
   path: ".private/kit.path"   # caminho do clone fica fora do git (arquivo gitignorado com uma linha; ou KIT_PATH)
-  ref: "kit--v0.6.1"
+  ref: "kit--v0.6.2"
 des:
   name: "serviço de enriquecimento de dados"   # nome anônimo do fio condutor (AD-010)
   path: ".private/des.path"   # caminho do clone fica fora do git (arquivo gitignored com uma linha)

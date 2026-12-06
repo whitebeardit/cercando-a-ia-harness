@@ -1535,6 +1535,28 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
 
 ## Handoff
 
+- **Lote de atualização de fontes (04 e 05/12/2026, feature 102)**: fechado na `main` pelos PRs 3, 4, 5, 7 e o do
+  bump para a `kit--v0.6.2`. A releitura por revisor independente (PR 7) aprovou com correções; o ponto B6 entrou no
+  cap. 10 (`[Lin et al., 2026]`); A12 (cap. 04) e C4 (cap. 15) entraram com o bump; a proteção de branch do serviço
+  real foi relida na plataforma em 05/12 e continua ausente (caps. 01 e 15 dizem a data). 329 pp, apêndice H com 88
+  citadas. **Fecho de 05/12 (segunda parte)**: um quinto revisor, de contexto limpo, releu A12, C4, as frases da
+  releitura do serviço real, o passo 5 do cap. 09, o `README.md` e o guia do leitor, e aprovou com correções (seis
+  achados, cinco corrigidos; registro no `validation.md` da feature 102). O `README.md` e o `docs/guia-do-leitor.md`
+  citam a `kit--v0.6.2`. As três pendências do fundador foram respondidas (item 106 da entrevista de voz): as duas
+  frases da §6 do cap. 04 ficam, o exemplo do passo 5 do cap. 09 saiu e a caixa Honestidade do cap. 04 fica no fim da
+  seção 8. **Datado**: C6 (amostrador do cap. 11) volta depois de 01/01/2027. **Não feito**: snapshot público do
+  harness na tag nova (só com o sim dele); as listas "Onde vive" do guia do leitor não foram regeradas (isso é passo
+  do snapshot).
+- **Forma (05/12/2026, branch `figuras-e-forma`)**: os 17 diagramas refeitos a pedido do fundador, de mermaid para
+  `assets/figuras/<nome>.fig.html` + `styles/figuras.css` (`node tools/build-figures.mjs`), com faixa de título
+  separada do texto e as fontes do livro; tabelas com faixa de título; caixa, painel e código podem partir entre
+  páginas (decisão dele sobre o M6b). 315 pp. O texto das figuras não mudou; nenhum revisor releu o redesenho, e o
+  fundador ainda não viu os 17. Sobra na fila do `check-forma`: 1 página acima de 44 % e 8 entre 56 % e 72 %.
+- **Sem revisores externos (04/12/2026)**: decisão do fundador, em `docs/roadmap.md`. **M6 fechado (05/12/2026)**:
+  decisão dele, registrada em `docs/autorizacoes/`. O que falta para
+  publicar: a passada tipográfica (M6b), o KDP (M7) e o snapshot do harness.
+- **Versão enxuta**: branch `versao-enxuta`, local; estado em `docs/enxuta/ledger.md`. A escrita do piloto espera a
+  palavra do fundador.
 - **Feature**: o **corpo e os apêndices do livro estão escritos e revisados**. 264 pp no impresso (06/09, sem a caixa do H), epubcheck 0/0/0,
   dez checadores em zero, `check-forma` só com avisos (M6b).
 - **Phase / Task**: M5 concluído. Falta só o registro externo do marco (vault, Paperclip) e o snapshot público.

@@ -1,0 +1,110 @@
+/* Diagramas do livro: um vocabulário só. Cartão = faixa de título (cinza) + corpo + nota em itálico.
+   P&B; 740 px de largura = 5,5" na mancha, então 15 px aqui saem a ~8 pt no impresso. Fontes: as do livro.
+   Uso: assets/figuras/<nome>.fig.html (só o miolo) → node tools/build-figures.mjs → .svg (texto em curvas) e .png. */
+@font-face{font-family:"Source Serif 4";src:url("../assets/fonts/SourceSerif4.ttf");font-weight:200 900}
+@font-face{font-family:"Source Serif 4";src:url("../assets/fonts/SourceSerif4-Italic.ttf");font-weight:200 900;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/JetBrainsMono.ttf");font-weight:100 800}
+@font-face{font-family:"Audiowide";src:url("../assets/fonts/Audiowide-Regular.ttf")}
+html,body{margin:0;padding:0;background:#fff}
+.fig{width:740px;padding:6px 4px;font:15px/1.27 "Source Serif 4",serif;color:#000;background:#fff;box-sizing:border-box}
+.fig *{box-sizing:border-box}
+.fig code{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:12.6px;letter-spacing:-.01em}
+.fig b{font-weight:700}
+
+/* linhas e colunas */
+.r{display:flex;align-items:stretch}
+.r.c{align-items:center}
+.col{display:flex;flex-direction:column;flex:1 1 0;min-width:0}
+.g8{gap:8px}.g12{gap:12px}.mt{margin-top:12px}
+
+/* cartão */
+.k{flex:1 1 0;min-width:0;border:1.3px solid #000;background:#fff;display:flex;flex-direction:column}
+.k>.h{padding:5px 9px 5px;border-bottom:1.3px solid #000;background:#e4e4e4;font-weight:700;font-size:15.5px;
+  line-height:1.15;display:flex;gap:7px;align-items:center}
+.k>.h small{font-weight:400;font-size:13.5px}
+.k>.b{padding:6px 9px 6px}
+.k>.b+.b{padding-top:0}
+.k>.f{margin:auto 9px 0;padding:4px 0 6px;border-top:.7px solid #000;font-style:italic;font-size:14px;line-height:1.22}
+.k>.b ul{margin:0;padding:0;list-style:none}
+.k>.b li{padding-left:19px;text-indent:-19px;line-height:1.5}
+.k>.b li>i{display:inline-block;width:19px;text-indent:0;font-style:normal;font-weight:700}
+.n{flex:none;width:19px;height:19px;border-radius:50%;background:#000;color:#fff;font:700 11.5px/19px "JetBrains Mono";
+  text-align:center}
+/* variantes: o que só avisa (tracejado), o que barra (faixa preta), o nó-chave (todo preto), a decisão (borda dupla) */
+.k.av{border-style:dashed}.k.av>.h{border-bottom-style:dashed;background:#fff}
+.k.fo{border-width:2.6px}.k.fo>.h{background:#000;color:#fff;border-bottom:0}.k.fo>.h .n{background:#fff;color:#000}
+.k.pr{background:#000;color:#fff;border-color:#000}.k.pr>.h{background:#000;color:#fff;border-bottom:.7px solid #fff}
+.k.pr>.f{border-top-color:#fff}.k.pr .n{background:#fff;color:#000}
+.k.de{border:4.2px double #000}.k.de>.h{background:#fff}
+.k.de>.h::before{content:"";flex:none;width:11px;height:11px;background:#000;transform:rotate(45deg);margin:0 3px 0 2px}
+.k.au{border-style:dashed;border-width:2px}.k.au>.h{background:#fff;border-bottom-style:dashed}
+.big{font-size:21px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+.cap{font:10.5px/1.2 "Audiowide";letter-spacing:.1em;text-transform:uppercase}
+
+/* setas */
+.a{flex:0 0 26px;align-self:center;height:0;border-top:1.6px solid #000;position:relative}
+.a::after{content:"";position:absolute;right:-1px;top:-5.6px;border-left:8.5px solid #000;border-top:4.8px solid transparent;
+  border-bottom:4.8px solid transparent}
+.a.d{border-top-style:dashed}
+.a.l{flex-basis:96px}
+.a>span{position:absolute;left:0;right:9px;bottom:5px;text-align:center;font-style:italic;font-size:13px;line-height:1.12}
+.a>span.u{bottom:auto;top:6px}
+.ln{flex:0 0 14px;align-self:center;height:0;border-top:1.6px solid #000}
+.v{width:0;height:20px;border-left:1.6px solid #000;position:relative;margin:0 auto}
+.v::after{content:"";position:absolute;left:-5.6px;bottom:-1px;border-top:8.5px solid #000;border-left:4.8px solid transparent;
+  border-right:4.8px solid transparent}
+.v.d{border-left-style:dashed}
+
+/* leque: uma origem, vários destinos (espinha à esquerda) · funil: vários para um (espinha à direita) */
+.fan,.fun{display:flex;flex-direction:column;flex:1 1 0;min-width:0}
+.fan>.t{position:relative;padding:5px 0 5px 26px;display:flex}
+.fan>.t::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.6px solid #000}
+.fan>.t:first-child::before{top:50%}.fan>.t:last-child::before{bottom:50%}
+.fan>.t>.s{position:absolute;left:0;top:50%;width:25px;height:0;border-top:1.6px solid #000}
+.fan>.t>.s::after{content:"";position:absolute;right:-1px;top:-5.6px;border-left:8.5px solid #000;border-top:4.8px solid transparent;
+  border-bottom:4.8px solid transparent}
+.fun>.t{position:relative;padding:5px 16px 5px 0;display:flex}
+.fun>.t::before{content:"";position:absolute;right:0;top:0;bottom:0;border-right:1.6px solid #000}
+.fun>.t:first-child::before{top:50%}.fun>.t:last-child::before{bottom:50%}
+.fun>.t::after{content:"";position:absolute;right:0;top:50%;width:16px;border-top:1.6px solid #000}
+
+/* faixa (grupo com título) */
+.lane{position:relative;border:.9px solid #000;border-radius:7px;padding:19px 10px 11px;margin-top:9px}
+.lane>.t{position:absolute;top:-8px;left:12px;background:#fff;padding:0 7px;font:10.5px/1.4 "Audiowide";letter-spacing:.1em;
+  text-transform:uppercase;white-space:nowrap}
+.lane>.t b{font-weight:400}
+.lane>.t small{font:italic 13px "Source Serif 4";letter-spacing:0;text-transform:none}
+
+/* retorno tracejado por baixo de uma linha: margens dizem de onde sai e aonde chega */
+.back{position:relative;height:24px;border:1.6px dashed #000;border-top:0;margin-top:0}
+.back::before{content:"";position:absolute;left:-5.7px;top:-1px;border-bottom:8.5px solid #000;border-left:4.8px solid transparent;
+  border-right:4.8px solid transparent}
+.back>span{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;padding:0 7px;font-style:italic;
+  font-size:13px;white-space:nowrap}
+.fan>.t>.s>.lb{position:absolute;left:0;right:9px;bottom:4px;text-align:center;font-style:italic;font-size:13px;line-height:1.1;white-space:nowrap}
+.k>.h:last-child{border-bottom:0;flex:1}
+.fig code.w{white-space:normal;overflow-wrap:anywhere}
+/* cartão deitado: título à esquerda, texto à direita */
+.kr{flex:1;display:flex;border:1.3px solid #000;background:#fff}
+.kr>.h{flex:0 0 172px;background:#e4e4e4;border-right:1.3px solid #000;font-weight:700;font-size:15.5px;padding:5px 9px}
+.kr>.b{flex:1;padding:5px 9px;font-style:italic}
+/* leque com rótulo na seta */
+.fan.lb>.t{padding-left:100px}.fan.lb>.t>.s{width:99px}
+/* junção à direita num item de leque (leque que volta a se fechar) */
+.fan>.t.jn{padding-right:16px}
+.fan>.t>.j{position:absolute;right:0;top:0;bottom:0;border-right:1.6px solid #000}
+.fan>.t:first-child>.j{top:50%}.fan>.t:last-child>.j{bottom:50%}
+.fan>.t>.j::before{content:"";position:absolute;right:0;top:0;width:16px;border-top:1.6px solid #000}
+.fan>.t:last-child>.j::before{top:auto;bottom:0}
+/* retorno por cima */
+.back.top{border:1.6px dashed #000;border-bottom:0}
+.back.top::before{top:auto;bottom:-1px;border-bottom:0;border-top:8.5px solid #000}
+.back.top>span{bottom:auto;top:-10px}
+/* descida tracejada que vira à esquerda e chega num cartão */
+.dn{position:relative;border:1.6px dashed #000;border-top:0;border-left:0}
+.dn::before{content:"";position:absolute;left:-1px;bottom:-5.7px;border-right:8.5px solid #000;border-top:4.8px solid transparent;
+  border-bottom:4.8px solid transparent}
+.dn>span{position:absolute;right:8px;top:2px;font-style:italic;font-size:13px;white-space:nowrap}
+.sp{flex:1 1 0}
+.v>span{position:absolute;left:9px;top:3px;font-style:italic;font-size:13px;white-space:nowrap}
+.k>.h code{font-size:12.2px}

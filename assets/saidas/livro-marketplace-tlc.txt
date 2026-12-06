@@ -1,4 +1,4 @@
-$ sed -n '22,35p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ 7fb69b2
+$ sed -n '22,35p' .claude-plugin/marketplace.json   # cercando-a-ia-livro @ 053c983
     {
       "name": "tlc",
       "source": {

@@ -4,11 +4,11 @@
 
 **[DORA, 2024]** — DORA. *Accelerate State of DevOps Report 2024*. Google Cloud, out. 2024. https://dora.dev/research/2024/dora-report/ · Harvey, N.; DeBellis, D. "Highlights from the 10th DORA report", Google Cloud Blog, 22/10/2024, https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report · https://dora.dev/ai/gen-ai-report/report/ (acesso 2026-08-29) *(alta)*
 
-**[DORA, 2025]** — DORA. *State of AI-assisted Software Development 2025*. Google Cloud, set. 2025. https://dora.dev/dora-report-2025/ *(alta: frase; reconferida em 2026-09-07 · baixa: 7 capacidades)*
+**[DORA, 2025]** — DORA. *State of AI-assisted Software Development 2025*. Google Cloud, set. 2025. https://dora.dev/dora-report-2025/ · anúncio do relatório: https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report (reconferido 2026-12-04 em texto bruto: "Unlike last year, we observe a positive relationship between AI adoption on both software delivery throughput and product performance. However, AI adoption does continue to have a negative relationship with software delivery stability.") *(alta: frase; reconferida em 2026-09-07 · baixa: 7 capacidades)*
 
 **[DORA metrics, 2026]** — Harvey, N. "DORA's software delivery performance metrics" — DORA Guides. https://dora.dev/guides/dora-metrics/ (atualizado 2026-01-05; acesso 2026-09-10) · DORA. "History of DORA metrics". https://dora.dev/insights/dora-metrics-history/ (acesso 2026-09-10) *(alta)*
 
-**[DORA tensions, 2026]** — Baolin, J.; Harvey, N. "Balancing AI tensions: Moving from AI adoption to effective SDLC use" — DORA, 10 mar. 2026. https://dora.dev/insights/balancing-ai-tensions/ (acesso 2026-09-10) *(alta)*
+**[DORA tensions, 2026]** — Baolin, J.; Harvey, N. "Balancing AI tensions: Moving from AI adoption to effective SDLC use" — DORA, 10 mar. 2026. https://dora.dev/insights/balancing-ai-tensions/ (acesso 2026-09-10) · reconferido 2026-12-04 em texto bruto: a página traz "lines of code accepted" e não traz "acceptance rate" *(alta)*
 
 **[METR, 2025]** — METR. "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity". jul. 2025. arXiv:2507.09089 *(alta)*
 
@@ -44,7 +44,7 @@
 
 **[AGENTS.md, 2026]** — agents.md — página oficial do formato. https://agents.md/ (acesso 2026-08-29; reconferido 2026-09-07, sem mudança); Linux Foundation, "Formation of the Agentic AI Foundation (AAIF)", 09/12/2025 *(alta: formato, governança · média: data)*
 
-**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29; reconferido 2026-09-06, 2026-09-10 e 2026-11-12: "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence. Move instructions that matter for only part of the codebase into path-scoped rules"; a página passou a dizer "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it." e "Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later." — texto baixado cru em 2026-11-12 de https://code.claude.com/docs/en/memory.md; cap. 03, tabela de ferramentas, e cap. 14 §2 corrigidos no mesmo dia); "Commands" — https://code.claude.com/docs/en/commands e "Explore the context window" — https://code.claude.com/docs/en/context-window (acesso 2026-09-11) *(alta)*
+**[Claude Code docs, 2026]** — Anthropic. "How Claude remembers your project" — Claude Code Docs. https://code.claude.com/docs/en/memory (acesso 2026-08-29; reconferido 2026-09-06, 2026-09-10 e 2026-11-12: "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence. Move instructions that matter for only part of the codebase into path-scoped rules"; a página passou a dizer "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it." e "Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later." — texto baixado cru em 2026-11-12 de https://code.claude.com/docs/en/memory.md; cap. 03, tabela de ferramentas, e cap. 14 §2 corrigidos no mesmo dia); "Commands" — https://code.claude.com/docs/en/commands e "Explore the context window" — https://code.claude.com/docs/en/context-window (acesso 2026-09-11) · reconferido 2026-12-04 em texto bruto: "Because `CLAUDE.local.md` counts, adding one … stops Claude from reading `AGENTS.md` for you"; valor `claude-md-and-agents-md` de **Project instructions** lê os dois *(alta)*
 
 **[Codex docs, 2026]** — OpenAI. "Custom instructions with AGENTS.md" — documentação do Codex. https://learn.chatgpt.com/docs/agent-configuration/agents-md (acesso 2026-09-10; a URL developers.openai.com/codex/guides/agents-md redireciona para esta) *(alta)*
 
@@ -54,21 +54,21 @@
 
 **[Gemini CLI docs, 2026]** — Google. "Provide context with GEMINI.md files" — Gemini CLI docs. https://geminicli.com/docs/cli/gemini-md/ (acesso 2026-08-29; reconferido 2026-09-07) *(alta)*
 
-**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-11) *(alta)*
+**[Claude Code hooks, 2026]** — Anthropic. "Hooks reference" — Claude Code Docs. https://code.claude.com/docs/en/hooks (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-11) · reconferido 2026-12-04 em texto bruto: campo `onFailure` ("continue" ou "block"), "Requires Claude Code v2.1.295 or later" *(alta)*
 
 **[Claude Code monitoring, 2026]** — Anthropic. "Monitoring" — Claude Code Docs. https://code.claude.com/docs/en/monitoring-usage (acesso 2026-09-11; `.md` lido por `curl | grep`) *(alta)*
 
-**[Claude Code permissions, 2026]** — Anthropic. "Configure permissions" e "Choose a permission mode" — Claude Code Docs. https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/permission-modes · Agent SDK "Permissions" https://code.claude.com/docs/en/agent-sdk/permissions (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.260 (acesso 2026-09-07) *(alta)*
+**[Claude Code permissions, 2026]** — Anthropic. "Configure permissions" e "Choose a permission mode" — Claude Code Docs. https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/permission-modes · Agent SDK "Permissions" https://code.claude.com/docs/en/agent-sdk/permissions (acesso 2026-08-30; reconferido 2026-09-07) · CHANGELOG do Claude Code, entrada 2.1.260 (acesso 2026-09-07) · reconferido 2026-12-04 em texto bruto: "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions."; "`permissions.allow` rules in settings files do not pre-approve protected-path writes."; "In Bash, some commands can still read or change a denied file" *(alta)*
 
-**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-10) · "Configure server-managed settings" https://code.claude.com/docs/en/server-managed-settings (acesso 2026-09-10) · CHANGELOG do Claude Code, entrada 2.1.259 — https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (acesso 2026-09-07) *(alta: caminhos, precedência, entrega · média: detalhe das chaves)*
+**[Claude Code managed, 2026]** — Anthropic. "Deploy managed settings" — Claude Code Docs. https://code.claude.com/docs/en/managed-settings (acesso 2026-08-30; reconferido 2026-09-07 e 2026-09-10) · "Configure server-managed settings" https://code.claude.com/docs/en/server-managed-settings (acesso 2026-09-10) · CHANGELOG do Claude Code, entrada 2.1.259 — https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (acesso 2026-09-07) · reconferido 2026-12-04 em texto bruto (server-managed-settings): "On a Team or Enterprise claude.ai login saved by the CLI or the VS Code extension, Anthropic usually requires your organization's settings before a session starts"; "Plan for cached settings to expire 24 hours after the last successful fetch"; `forceRemoteSettingsRefresh` é lido das fontes de administrador na própria máquina *(alta: caminhos, precedência, entrega · média: detalhe das chaves)*
 
-**[Claude Code sandbox, 2026]** — Anthropic. "Configure the sandboxed Bash tool" — Claude Code Docs. https://code.claude.com/docs/en/sandboxing (acesso 2026-08-30; reconferido 2026-09-07 — frases mantidas; CHANGELOG 2.1.257 corrigiu domínio terminado em ponto que escapava de `deniedDomains`) *(alta)*
+**[Claude Code sandbox, 2026]** — Anthropic. "Configure the sandboxed Bash tool" — Claude Code Docs. https://code.claude.com/docs/en/sandboxing (acesso 2026-08-30; reconferido 2026-09-07 — frases mantidas; CHANGELOG 2.1.257 corrigiu domínio terminado em ponto que escapava de `deniedDomains`) · reconferido 2026-12-04 em texto bruto: tabela de padrões, "Reads: Most of the machine, including credential files such as `~/.ssh` and `~/.aws/credentials`"; "Claude analyzes the failure and may retry the command with the `dangerouslyDisableSandbox` parameter. The retried command runs unsandboxed." *(alta)*
 
-**[Cursor hooks, 2026]** — Cursor. "Hooks" — Cursor Docs. https://cursor.com/docs/hooks (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
+**[Cursor hooks, 2026]** — Cursor. "Hooks" — Cursor Docs. https://cursor.com/docs/hooks (acesso 2026-08-30; reconferido 2026-09-07 e 2026-12-04, quando o endereço já redirecionava para https://docs.grok.com/build/agents-window/hooks) *(alta)*
 
 **[GitHub Docs firewall, 2026]** — GitHub. "Customizing or disabling the firewall for GitHub Copilot" — GitHub Docs. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall (acesso 2026-08-30; reconferido 2026-09-07) *(alta)*
 
-**[GitHub Docs hooks, 2026]** — GitHub. "Hooks reference" e "About hooks" — GitHub Docs. https://docs.github.com/en/copilot/reference/hooks-reference · https://docs.github.com/en/copilot/concepts/agents/hooks (acesso 2026-09-07) *(alta)*
+**[GitHub Docs hooks, 2026]** — GitHub. "Hooks reference" e "About hooks" — GitHub Docs. https://docs.github.com/en/copilot/reference/hooks-reference · https://docs.github.com/en/copilot/concepts/agents/hooks (acesso 2026-09-07) · reconferido 2026-12-04 em texto bruto: "Command hook timeouts are always fail-open, even for preToolUse and admin-deployed policy hooks" *(alta)*
 
 **[GitHub Docs code owners, 2026]** — GitHub. "About code owners" — GitHub Docs. https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners (acesso 2026-09-11) *(alta)*
 
@@ -86,7 +86,7 @@
 
 **[OpenAPI 3.1, 2026]** — OpenAPI Initiative. "Upgrading from OpenAPI 3.0 to 3.1" — learn.openapis.org/upgrading/v3.0-to-v3.1.html (acesso 2026-08-30) *(média-alta)*
 
-**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: **4.1.0 desde 2026-11-21**, relida em 2026-11-22; antes, 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) *(alta)*
+**[tlc-spec-driven, 2026]** — Tech Leads Club. *tlc-spec-driven* — skill de desenvolvimento orientado a especificação (Specify → Design → Tasks → Execute), CC-BY-4.0. https://agent-skills.techleads.club/tlc-spec-driven/ · repositório `tech-leads-club/agent-skills` (versão instalada como dependência do kit: **4.1.0 desde 2026-11-21**, relida em 2026-11-22; antes, 3.3.0 no front matter da `SKILL.md`, conferida em 2026-08-29 e em 2026-09-08 — o arquivo em `main` está no commit `691ed56`, de 2026-08-03; fonte dinâmica: o kit recomenda acompanhar as atualizações, e o livro registra a versão lida, AD-032) · reconferido 2026-12-04 em texto bruto: a página pública ainda descreve a versão 3; a fonte da versão 4.1.0 é o `SKILL.md` do repositório, que diz "a fresh Verifier always runs automatically (author ≠ verifier)" *(alta)*
 
 **[W3C Trace Context, 2021]** — W3C. "Trace Context" — W3C Recommendation, 23 nov. 2021. https://www.w3.org/TR/2021/REC-trace-context-1-20211123/ (o link "latest", https://www.w3.org/TR/trace-context/, ainda aponta para este REC — `specStatus: REC` conferido no HTML, acesso 2026-08-30) · Trace Context Level 2 continua em rascunho: Candidate Recommendation Draft de 28 mar. 2024, https://www.w3.org/TR/trace-context-2/ (`specStatus: CRD` conferido no HTML, acesso 2026-08-30; frases do bit `sampled` reconferidas em 2026-09-11 por `curl | grep` no link "latest") — ainda não é Recommendation *(alta)*
 
@@ -94,7 +94,7 @@
 
 **[Beyer et al., 2016]** — Beyer, B.; Jones, C.; Petoff, J.; Murphy, N. R. (eds.). *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. Texto completo gratuito: cap. 6 "Monitoring Distributed Systems", https://sre.google/sre-book/monitoring-distributed-systems/ (sumário em https://sre.google/sre-book/table-of-contents/; acesso 2026-08-30) *(alta: frases · média: equivalência com a edição impressa, inferida)*
 
-**[Grafana Cloud docs, 2026]** — Grafana Labs. "Understand your Grafana Cloud Metrics invoice" — Grafana Cloud documentation. https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/metrics/ (a URL de 2026-08-30, `account-management/billing-and-usage/active-series-and-dpm/`, responde 301 para esta; conteúdo relido em 2026-09-09: as duas grandezas, o percentil 95 e a janela de 20 minutos continuam iguais) *(alta)*
+**[Grafana Cloud docs, 2026]** — Grafana Labs. "Understand your Grafana Cloud Metrics invoice" — Grafana Cloud documentation. https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/metrics/ (a URL de 2026-08-30, `account-management/billing-and-usage/active-series-and-dpm/`, responde 301 para esta; conteúdo relido em 2026-09-09: as duas grandezas, o percentil 95 e a janela de 20 minutos continuam iguais) · reconferido 2026-12-04 em texto bruto: "billable_series = max(active_series, total_dpm / included_dpm)"; consultas de dashboards contam como uso de consulta e "Only query volume above the allowance is billed" *(alta)*
 
 **[traceability, 2025]** — Rehem, A. *traceability — "Traceability tools - middleware and winston logger"*. Pacote npm público, versão 3.2.3, licença MIT, última publicação em 30 jun. 2025. https://www.npmjs.com/package/traceability · https://github.com/almerindo/traceability · resumo navegável gerado por IA: https://deepwiki.com/almerindo/traceability *(alta)*
 
@@ -118,7 +118,7 @@
 
 **[Jest, 2026]** — Jest. "Snapshot Testing" — documentação oficial, https://jestjs.io/docs/snapshot-testing (acesso 2026-09-07) · "Jest CLI Options", `--testNamePattern`, https://jestjs.io/docs/cli (acesso 2026-09-12; página da versão 30.5) *(alta)*
 
-**[ts-jest, 2026]** — ts-jest. "isolatedModules" — documentação oficial (29.4), https://kulshekhar.github.io/ts-jest/docs/getting-started/options/isolatedModules (acesso 2026-09-07) *(alta)*
+**[ts-jest, 2026]** — ts-jest. "isolatedModules" — documentação oficial (29.4), https://kulshekhar.github.io/ts-jest/docs/getting-started/options/isolatedModules (acesso 2026-09-07) · reconferido 2026-12-04 em texto bruto: "This page is now DEPRECATED and will be removed together with the config option isolatedModules in the next major release. Please use isolatedModules option in tsconfig.json instead." *(alta)*
 
 **[Scrum Guide, 2020]** — Schwaber, K.; Sutherland, J. *The 2020 Scrum Guide*. Nov. 2020. https://scrumguides.org/scrum-guide.html (acesso 2026-09-08) *(alta)*
 
@@ -133,6 +133,8 @@
 **[Kamoi et al., 2024]** — Kamoi, R.; Zhang, Y.; Zhang, N.; Han, J.; Zhang, R. "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs". *TACL*, 2024. doi 10.1162/tacl_a_00713 (acesso 2026-09-08) *(alta)*
 
 **[Cihan et al., 2025]** — Cihan, U.; İçöz, A.; Haratian, V.; Tüzün, E. "Evaluating Large Language Models for Code Review". arXiv:2505.20206, 26/05/2025 (preprint; acesso 2026-09-09) *(alta)*
+
+**[Lin et al., 2026]** — Lin, H. Y.; Liang, M.; Thongtanunam, P.; Tantithamthavorn, K. "Is Agentic Code Review Helpful? Mining Developers' Feedback to CodeRabbit Reviews in the Wild". arXiv:2607.03316v2, 23/07/2026 (preprint; acesso 2026-12-04, texto integral em HTML) *(alta)*
 
 **[Huang et al., 2024]** — Huang, J.; Chen, X.; Mishra, S.; Zheng, H. S.; Yu, A. W.; Song, X.; Zhou, D. "Large Language Models Cannot Self-Correct Reasoning Yet". *ICLR 2024*. arXiv:2310.01798v2 (acesso 2026-09-09) *(alta)*
 
@@ -150,10 +152,26 @@
 
 **[Rehem, 2016]** — Rehem, A. Tese (Doutorado em Ciência da Computação). Universidade Federal da Bahia, 2016. http://repositorio.ufba.br/ri/handle/ri/23046 (registro no Repositório Institucional da UFBA; endereço informado pelo autor em 2026-09-13) *(média)*
 
-**[Gloaguen et al., 2026]** — Gloaguen, T.; Mündler, N.; Müller, M. N.; Raychev, V.; Vechev, M. "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?". arXiv:2602.11988v2, 12 fev. 2026 (v1), revisto em 23 jun. 2026 (v2, a lida); *oral* no **ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents)** (acesso 2026-09-16) *(alta)*
+**[Gloaguen et al., 2026]** — Gloaguen, T.; Mündler, N.; Müller, M. N.; Raychev, V.; Vechev, M. "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?". arXiv:2602.11988v2, 12 fev. 2026 (v1), revisto em 23 jun. 2026 (v2, a lida); *oral* no **ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems (MemAgents)** (acesso 2026-09-16) · v3 de 29 set. 2026, https://arxiv.org/abs/2602.11988v3 (reconferido 2026-12-04 em texto bruto: o resumo passa a dizer "This observation holds across different LLMs, coding agents, and for both LLM-generated and developer-committed context files" e "context files are useful for specifying non-standard coding practices"; a §4.2 mantém "improve agent performance by 2.4% on average (p=21%)" e custo "at most 19%" para o arquivo do desenvolvedor) *(alta)*
 
 **[Lulla et al., 2026]** — Lulla, J. L.; Mohsenimofidi, S.; Galster, M.; Zhang, J. M.; Baltes, S.; Treude, C. "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents". arXiv:2601.20404v2, 28 jan. 2026 (v1), revisto em 30 mar. 2026 (v2, a lida); *short paper* de 5 páginas no **Journal Ahead Workshop (JAWs) 2026 @ ICSE 2026** (Rio de Janeiro, fala de 5 min em 13 abr. 2026) (acesso 2026-09-16) *(alta)*
 
 **[Fowler, 2011]** — Fowler, M. "Tolerant Reader". martinfowler.com (bliki), 9 May 2011. https://martinfowler.com/bliki/TolerantReader.html (acesso 2026-11-15) *(alta)*
 
 **[Mattis, 2025]** — Mattis, C. "I didn't think this would actually work". Postagem no LinkedIn com duas capturas de tela, 2025-09-23. https://www.linkedin.com/posts/cameron-mattis_i-didnt-think-this-would-actually-work-activity-7376238154787364864-ni45 (acesso 2026-11-16). Reproduzida em Agarwal, R. "Can humans outsmart AI? This New York job seeker's clever trick says yes", *Business Standard*, 2025-09-24 *(alta)*
+
+**[Claude Code best practices, 2026]** — Anthropic. "Best practices for Claude Code" — Claude Code Docs. https://code.claude.com/docs/en/best-practices (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Anthropic harness, 2026]** — Rajasekaran, P. "Harness design for long-running apps". Anthropic Engineering, 24 mar. 2026. https://www.anthropic.com/engineering/harness-design-long-running-apps (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Anthropic SDK, 2025]** — Anthropic. "Building agents with the Claude Agent SDK". 29 set. 2025. https://claude.com/blog/building-agents-with-the-claude-agent-sdk (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Claude Code approvals, 2026]** — Anthropic. "Claude Approvals" — Claude Code Docs. https://code.claude.com/docs/en/approvals (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Stryker, 2026]** — Stryker Mutator. "Equivalent mutants" — documentação. https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/ (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Böckeler SDD, 2025]** — Böckeler, B. "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl". Série *Exploring Gen AI* (martinfowler.com), 15 out. 2025. https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Beyer et al., 2018]** — Thurgood, S. *et al.* "Alerting on SLOs", cap. 5 de Beyer, B.; Murphy, N. R.; Rensin, D. K.; Kawahara, K.; Thorne, S. (eds.). *The Site Reliability Workbook*. O'Reilly, 2018. https://sre.google/workbook/alerting-on-slos/ (acesso 2026-12-04, texto bruto) *(alta)*
+
+**[Osmani, 2026]** — Osmani, A. "Loop Engineering". Blog, 7 jun. 2026. https://addyosmani.com/blog/loop-engineering/ (acesso 2026-12-04, texto bruto) *(alta)*

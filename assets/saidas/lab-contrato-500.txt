@@ -1,4 +1,4 @@
-$ grep -oE "it\('[^']+'" src/__tests__/integration/contrato.int.test.ts   # os dois casos (kit @ kit--v0.6.1)
+$ grep -oE "it\('[^']+'" src/__tests__/integration/contrato.int.test.ts   # os dois casos (kit @ kit--v0.6.2)
 should answer 200 when the use case returns exactly the contract shape
 should answer 500 when the response carries a field outside the contract
 $ npx jest --ci src/__tests__/integration/contrato.int.test.ts

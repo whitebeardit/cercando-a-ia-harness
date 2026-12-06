@@ -1,4 +1,4 @@
-$ cd samples/enrichment-lab && npm run build && node <repo-do-livro>/tools/lab-trace-finder.cjs   # kit @ kit--v0.6.1
+$ cd samples/enrichment-lab && npm run build && node <repo-do-livro>/tools/lab-trace-finder.cjs   # kit @ kit--v0.6.2
 HTTP 202 {"message":"aceito","cid":"c-7a1f3e"}
 worker: ["descartado"]
 

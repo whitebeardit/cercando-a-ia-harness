@@ -200,8 +200,9 @@ Código ≤ 88 colunas, sempre injetado. Tabelas ≤ 4 colunas (5+ viram lista n
 `alt`. Capítulo ≤ 18 páginas. Títulos: sentence case. Números: "US$ 8 mil", "1,63 s" (vírgula decimal).
 
 ## Figuras e ilustrações
-- **Diagrama de estrutura** (casas, fluxos, sequências) nasce de código: `assets/figuras/<nome>.mmd`, tema neutro, caixas brancas com traço
-  preto, rótulos em português, fonte ≥ 20 px no init (legível a 5,5"). Nunca ```mermaid no texto.
+- **Diagrama de estrutura** (casas, fluxos, sequências) nasce de código: `assets/figuras/<nome>.fig.html` com `styles/figuras.css`,
+  gerado por `node tools/build-figures.mjs` (desde 05/12/2026; antes, `.mmd` pelo mermaid). Cada caixa tem faixa de título separada do
+  texto, nas fontes do livro, P&B, rótulos em português, texto ≥ 15 px numa largura de 740 px (legível a 5,5"). Nunca ```mermaid no texto.
 - **Ilustração conceitual** (abertura de capítulo, analogia) pode ser gerada por IA, com o bloco de estilo da série (tinta P&B, fundo
   branco puro, **zero texto** na imagem, paisagem 3:2). Entra só depois de `node tools/trace-figure.mjs` (limiar → vetor) e com
   ferramenta, data e termos registrados em `assets/figuras/README.md`. Uma abertura por capítulo, no máximo três figuras por capítulo.

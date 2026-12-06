@@ -2,10 +2,10 @@
 
 Este guia acompanha o livro capítulo a capítulo. Para cada um: **o conceito** em poucas frases (o mecanismo, não o
 argumento nem os casos — isso é o livro); **onde vive** neste repositório e no kit (`whitebeardit/agentic-engineering-kit`,
-tag `kit--v0.5.9`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
+tag `kit--v0.6.2`, MIT); **reproduza no seu contexto**, em passos que começam pelo que o "Você consegue" do
 capítulo pede; e **o que ler** no livro para o porquê.
 
-Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.5.9:<caminho>`, depois do clone do
+Convenções: `kit:` é um caminho no kit na tag fixada (`git -C ../kit show kit--v0.6.2:<caminho>`, depois do clone do
 passo 2 de "Antes de começar");
 `aqui:` é um caminho neste repositório; `captura:` é um arquivo de `assets/saidas/` que o livro imprime — gerado por
 comando, nunca digitado. A spec de cada capítulo, em EARS, está em `.specs/features/NNN-*/spec.md` e é o exemplo mais
@@ -28,7 +28,7 @@ A lista de artefatos por capítulo é gerada no repositório de construção com
    e `claude plugin install kit@cercando-a-ia`. O kit tem um catálogo próprio (`whitebeard-kit`) com os mesmos nomes
    de plugin; os dois valem e o `@` diz de qual você instala — este fixa a versão do livro, o do kit acompanha a mais
    nova.
-2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.5.9
+2. **Implante o enforcement** no seu repositório (apêndice A): `git clone -q --branch kit--v0.6.2
    https://github.com/whitebeardit/agentic-engineering-kit ../kit` e `bash ../kit/apply.sh .` (com `--node-ts` ou
    `--dotnet` para o perfil da sua stack). Nada é sobrescrito; a segunda execução só diz `= mantido`.
 3. **Use este repositório como gabarito**: cada mecanismo do livro tem aqui uma instância real, com o conteúdo do
@@ -68,7 +68,8 @@ respostas com data e o que o agente pode fazer enquanto a primeira que falha nã
 cruza serviços e é lido, não copiado), o gerado (o que nasce de um comando e ninguém edita) e a organização (o que
 o desenvolvedor não pode desligar). Uma regra de decisão diz qual: quem quebra se isso mudar?
 **Onde vive.** `kit: templates/AGENTS.root.md` (o contexto do diretório-pai), `kit: rules/contracts.md` (regra
-por caminho); `captura: enrichment-lab-tree.txt` (a árvore do laboratório). Aqui: `AGENTS.md › Onde estão as
+por caminho); `captura: enrichment-lab-tree.txt` (a árvore do laboratório),
+`captura: lab-generated.txt` (o documento gerado conferido por comando). Aqui: `AGENTS.md › Onde estão as
 regras`, `.private/` (gitignorado: o que é da máquina), `build/` (gerado, ignorado).
 **Reproduza.** Para cada arquivo de contexto que você tem, responda: quem quebra se mudar? vale sempre ou só em
 alguns caminhos? dá para gerar? quem lê e quando? Um `AGENTS.md` de até 150 linhas que **aponta** para o resto;
@@ -95,7 +96,8 @@ o desenvolvedor não remove; e o PR, que vale sem agente nenhum. Cada camada é 
 anterior.
 **Onde vive.** `kit: hooks/protect-paths.sh` (caminhos que o agente não escreve), `kit: hooks/guard-bash.sh`
 (comandos que não executa), `kit: templates/.claude/settings.json` (permissões e o bloco `hooks`),
-`kit: rules/legacy.md` (regra por caminho), `kit: docs/cursor-paridade.md` (o que cada ferramenta impõe). Aqui:
+`kit: rules/legacy.md` (regra por caminho), `kit: docs/cursor-paridade.md` (o que cada ferramenta impõe);
+`captura: lab-hooks-matriz.txt` (a matriz de testes dos hooks, rodada). Aqui:
 `.claude/settings.json` (o `deny` e os três hooks registrados), `.claude/hooks/check-forbidden-names.sh`,
 `.claude/hooks/check-commit.sh`; `captura: livro-hook-bloqueio.txt` (o hook bloqueando de verdade),
 `captura: livro-settings.txt`.
@@ -119,7 +121,8 @@ EARS, com a confiança declarada), no código (onde vive), no teste (um por clá
 violada). Sem os quatro, a regra é folclore.
 **Onde vive.** `kit: skills/regras-de-negocio/SKILL.md` (como escrever uma), `kit: samples/enrichment-lab/docs/
 regras/enriquecimento.md` (o documento), `src/domain/cliente/specifications/evento-elegivel-para-merge.ts`
-(o código), `src/__tests__/unit/RN_ENR_004.merge-por-unidade.unit.test.ts` (o teste com o ID no nome),
+(o código), `src/domain/cliente/cliente.entity.ts` (onde a regra é aplicada),
+`src/__tests__/unit/RN_ENR_004.merge-por-unidade.unit.test.ts` (o teste com o ID no nome),
 `src/domain/errors/domain-rule-violation.ts` (a exceção), `src/__tests__/unit/arquitetura.unit.test.ts` e
 `.dependency-cruiser.cjs` (o domínio puro, imposto). `captura: des-merge-tests.txt` (fica com o texto).
 **Reproduza.** Escolha a regra que mais dói. Dê um ID. Escreva o enunciado em EARS num arquivo `docs/regras/`.
@@ -134,7 +137,7 @@ enforcement é opinião.
 **Onde vive.** `kit: rules/contracts.md` (regra por caminho que acorda quando o agente toca um contrato),
 `kit: samples/enrichment-lab/src/contracts/asyncapi.yaml`, `src/domain/cliente/events/cliente-atualizado.v1.ts`,
 `docs/adr/0003-dominio-puro.md` (ADR com `enforced-by`); `captura: lab-contrato-400.txt` (o contrato recusando um
-campo a mais). Aqui: o revisor de contrato vem do plugin (`contract-reviewer`).
+campo a mais), `captura: lab-contrato-500.txt` (os dois casos do teste de resposta). Aqui: o revisor de contrato vem do plugin (`contract-reviewer`).
 **Reproduza.** (1) Localize o contrato de cada coisa que outro sistema consome; se não existe como arquivo, escreva.
 (2) Ligue a validação de runtime de request e response, ou um schema na borda. (3) Um diff de contrato no CI que
 falha em quebra. (4) Instale a rule por caminho do kit. (5) Liste consumidores antes de mudar, com o revisor de
@@ -176,7 +179,8 @@ que passou. (5) Teste o porteiro com um card de uma linha: se ele preencheu em v
 **Conceito.** Entre "o quê" e "como" há um gate humano; entre "como" e "pronto" há um verificador que nunca é o
 autor; e o que ele descobre vira lição em arquivo gerado, não memória.
 **Onde vive.** O método é o `tlc-spec-driven` (instalado como dependência do plugin): spec → design → tasks →
-validação. `kit: samples/enrichment-lab/.specs/features/001-merge-por-unidade/tasks.md` e `validation.md`. Aqui:
+validação. `kit: samples/enrichment-lab/.specs/features/001-merge-por-unidade/tasks.md`, `validation.md` e
+`verification.md` (o relatório do Verifier); `captura: tlc-validador-mutante.txt` (o validador da spec contra um mutante). Aqui:
 `.specs/features/NNN-*/spec.md` de cada capítulo, `.specs/STATE.md` (decisões AD-NNN) e `.specs/LESSONS.md`
 (lições, mantidas por script).
 **Reproduza.** Para o próximo card: spec com critérios de aceite em EARS; validador de spec e de tarefas; tarefas
@@ -243,7 +247,7 @@ execução. (6) Uma catraca na dependência que rastreia. (7) O procedimento de 
 **Conceito.** Quando um card cruza serviços, o critério vive no repositório dono do contrato, e a ordem em que os
 repositórios se movem é decidida antes do primeiro PR, não durante.
 **Onde vive.** `kit: agents/impact-analyzer.md`, `kit: templates/AGENTS.root.md` (o contexto do diretório-pai),
-`kit: docs/tlc-adaptacao.md`; `captura: livro-agents-root.txt` (uma medição no disco do autor — não é reproduzível
+`kit: docs/tlc-adaptacao.md`, `kit: README.md` (a seção de manutenção do kit); `captura: livro-agents-root.txt` (uma medição no disco do autor — não é reproduzível
 e diz isso).
 **Reproduza.** (1) A ordem entre os seus serviços numa linha, num `AGENTS.md` do diretório-pai. (2) O dono do
 contrato nomeado antes da spec. (3) Levantamento de impacto antes do desenho. (4) Critério de passagem de onda como
