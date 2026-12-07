@@ -5,6 +5,8 @@ code,pre{font-family:monospace;font-size:.9em}pre{white-space:pre-wrap;overflow-
 .caso-real,.tech,.analogia,.honesto,.arquivo,.codigo,.terminal,.link-codigo{border:1px solid #666;padding:.6em .9em;margin:1.2em 0}
 .caso-real>p:first-child,.tech>p:first-child,.analogia>p:first-child,.honesto>p:first-child{margin-top:0}
 table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #999;padding:.3em .4em;vertical-align:top}thead th{background:#e4e4e4;font-weight:bold;text-align:left}
+/* celular (06/12/2026): célula quebra palavra comprida e identificador em vez de empurrar a tabela para fora da tela */
+th,td{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}td code,th code{overflow-wrap:anywhere}
 
 figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto}figcaption{font-size:.85em;margin-top:.4em;text-align:left}
 

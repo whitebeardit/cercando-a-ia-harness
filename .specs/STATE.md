@@ -1535,31 +1535,39 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
 
 ## Handoff
 
-- **POR ONDE RETOMAR (estado em 06/12/2026, fim da sessão)**. A `main` está em `c8d4a3e` mais o PR deste handoff.
-  Entraram em 05 e 06/12 os PRs 9 a 15: releitura final, diagramas e tabelas refeitos, caixas que partem entre
-  páginas, texto justificado e hifenizado, título de seção preso ao texto, capa impressa com lombada para 315 pp, e o
-  roteiro de narração do livro inteiro menos os apêndices (`make audio`). Snapshot público do harness publicado em
-  `7886196` (árvore de `c8d4a3e`, sem `book/` nem `audio/`). Nada pendente de commit; a branch `versao-enxuta` está
-  no `origin` como cópia, sem PR.
-  **Próximos passos, na ordem** (o áudio vem antes do KDP, por decisão do fundador):
-  1. *Prova em voz do cap. 04.* Recomendação dada: Google Cloud Text-to-Speech, vozes Chirp 3 HD (pt-BR; 1 milhão de
-     caracteres grátis por mês, o livro tem cerca de 430 mil). Depende dele: criar o projeto no Google Cloud, ativar
-     a API, passar uma chave restrita e dizer sim ao envio do texto do capítulo. Alternativa paga: ElevenLabs.
-  2. *Decisão dele: voz sintetizada ou narração humana, e a loja.* O roteiro só serve onde se ENVIA o áudio pronto
-     (Google Play Livros, Kobo, Spotify com voz sintetizada declarada; Audible exige narração humana). Não serve na
-     narração automática do Google Play nem na voz virtual do KDP, que leem o e-book. Lojas brasileiras (Ubook,
-     Tocalivros, Storytel, Skeelo) não foram levantadas; ele ainda não respondeu se quer.
-  3. *Depois de ele ouvir*: ajustar falas e trocas (tudo em `audio/` é proposta do editor); crítica de ouvinte
-     independente nos 17 arquivos além do 04 (só o 04 passou); gerar o áudio do livro; PDF de apoio do ouvinte
-     (diagramas, endereço do kit, apêndices), que ainda não existe; conferir na política de cada loja a regra de voz
-     sintetizada antes de subir.
-  4. *KDP (M7)*: conta e dados fiscais, ISBN, capa impressa conferida na calculadora do KDP (peça pronta em
-     `assets/capa/capa-completa.png`, 4488 × 3075 px), previsualizadores, cópia de prova, preço e categorias.
-  5. *Datado*: C6 (amostrador do cap. 11) só se o livro sair depois de 01/01/2027.
+- **POR ONDE RETOMAR (estado em 07/12/2026)**. A `main` tem os PRs até o 18 mais o PR deste registro. O que mudou
+  desde o handoff de 06/12:
+  - *Harness público.* O repositório `whitebeardit/cercando-a-ia-harness` foi aberto em 06/12/2026, com o sim do
+    fundador. Antes de abrir, os 20 commits da linha foram conferidos: nenhum leva `book/`, `audio/`, capa, figuras,
+    `assets/des/` ou autorizações, e todos usam a identidade noreply. Os dois endereços de repositório que o livro
+    cita (kit e harness) respondem sem login. O GitHub mostra a licença como "Other", e não como MIT; não foi visto
+    o motivo.
+  - *E-book no KDP.* O fundador criou a conta e o título do e-book e o salvou como rascunho: R$ 31,99, plano de 70 %,
+    KDP Select, territórios mundiais; DRM e declaração de conteúdo gerado por IA preenchidos por ele. O navegador
+    bloqueia o KDP para o agente, que acompanhou pelo chat. Folha de campos em `assets/capa/kdp-metadados.md`.
+    **Antes de publicar, ele precisa trocar o manuscrito** pelo EPUB da `main` (PR 18: tabela cabe na tela do
+    celular; a 360 px eram 18 tabelas além da borda, agora nenhuma; medido no Chrome, não em aparelho Kindle).
+  - *Impresso.* Não foi criado. A ajuda do KDP diz que a amazon.com.br não distribui capa comum do KDP; falta ele
+    conferir a lista de lojas na etapa de preço do impresso. Se for assim, o impresso para o Brasil pede impressão
+    sob demanda nacional e ISBN próprio; o levantamento das plataformas foi oferecido e não respondido. Capa em PDF
+    para o KDP: gerar de `assets/capa/capa-completa.png` a 300 DPI (14,96 × 10,25 polegadas).
+  - *Audiolivro.* Áudio do livro inteiro menos os apêndices gerado em 06/12/2026: 18 arquivos, 7h06, Gemini 3.8 Flash
+    TTS, voz "Koda" (escolha dele). O cap. 04 saiu pelo uso grátis e foi ouvido e aprovado por ele; os outros 17
+    saíram pela chave paga e ninguém os ouviu. Arquivos fora do repositório, numa pasta local ao lado dele cujo caminho
+    está no registro do vault (um MP3 por capítulo e o script que os gera). Conferência automática de ritmo e de fim em silêncio: duas partes
+    regeradas (cap. 13 parte 1, cap. 15 parte 3). Detalhe em `docs/audio-roteiro.md`.
+  **Próximos passos**:
+  1. Ele troca o manuscrito no rascunho do KDP, confere as tabelas no previsualizador e publica o e-book (até 72 horas
+     de análise; os 90 dias do Select contam da publicação).
+  2. Decisão dele sobre o impresso para o Brasil; depois, título impresso, previsualizador e cópia de prova.
+  3. Ele ouve os 17 capítulos; escolhe a loja do audiolivro (o roteiro só serve onde se envia o áudio pronto; a
+     Audible exige narração humana); então créditos falados, capa quadrada, padrão de volume da loja e o PDF de
+     apoio do ouvinte, que não existe.
+  4. *Datado*: C6 (amostrador do cap. 11) só se o livro sair depois de 01/01/2027.
   **Regras de trabalho que valem**: push, PR e merge só com o sim dele; snapshot público depois de cada merge que
   mexe em ferramenta; não começar o piloto da enxuta; texto na voz dele é proposta registrada em
-  `docs/autorizacoes/entrevista-voz.md`.
-
+  `docs/autorizacoes/entrevista-voz.md`; o agente não digita dado bancário, fiscal nem senha, e não contorna o
+  bloqueio do KDP.
 - **Lote de atualização de fontes (04 e 05/12/2026, feature 102)**: fechado na `main` pelos PRs 3, 4, 5, 7 e o do
   bump para a `kit--v0.6.2`. A releitura por revisor independente (PR 7) aprovou com correções; o ponto B6 entrou no
   cap. 10 (`[Lin et al., 2026]`); A12 (cap. 04) e C4 (cap. 15) entraram com o bump; a proteção de branch do serviço

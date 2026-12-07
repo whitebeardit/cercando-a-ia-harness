@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Escopo desta licença (ver NOTICE.md): o ferramental deste repositório — tools/, hooks, agentes, skills, specs,
-documentos de processo, capturas e o catálogo de plugins. O texto do livro "Cercando a IA", as figuras e a capa
-são reservados (© 2026 Almerindo Rehem / Whitebeard) e não fazem parte deste repositório.

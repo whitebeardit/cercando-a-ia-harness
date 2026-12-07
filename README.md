@@ -105,5 +105,6 @@ e volta no próximo snapshot.
 
 ## Licença
 
-O ferramental deste repositório é MIT (`LICENSE`). O texto, as figuras e a capa do livro são reservados e não
+O ferramental deste repositório é MIT (`LICENSE`): `tools/`, hooks, agentes, skills, specs, documentos de processo,
+capturas e o catálogo de plugins. O texto, as figuras e a capa do livro são reservados e não
 estão aqui. Atribuições e licenças de terceiros: `NOTICE.md`.

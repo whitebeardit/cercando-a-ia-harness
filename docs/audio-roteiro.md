@@ -34,6 +34,11 @@ Decisão do fundador em 06/12/2026: o livro completo sai em áudio antes do KDP,
 - **Prova em voz**: recomendação dada a ele, Google Cloud Text-to-Speech com vozes Chirp 3 HD (pt-BR na lista; 1
   milhão de caracteres grátis por mês na tabela oficial de preços; o livro tem cerca de 430 mil). Falta ele criar o
   projeto, passar a chave e autorizar o envio do texto.
+- **Áudio gerado (06/12/2026)**: Gemini 3.8 Flash TTS, voz "Koda", escolhida por ele depois de ouvir duas. O cap. 04
+  saiu pela tela do AI Studio no uso grátis (o Google declara usar esse conteúdo para melhorar os produtos; ele
+  aceitou para a prova) e foi aprovado por ele. Os outros 17 arquivos saíram pela API com chave paga, em que o Google
+  declara não usar o conteúdo. São 18 arquivos e 7h06. Cada roteiro é partido em partes de cerca de 1.100 palavras,
+  porque o limite de saída do modelo dá uns 11 minutos por pedido. Os arquivos ficam fora do repositório.
 - Em aberto, decisão dele: quem narra e em que loja sai. Ele quer ouvir uma prova em voz sintetizada e disse que
   indica o serviço depois (06/12/2026). Mandar o texto
   a um serviço de voz de fora é publicar o texto fora: só com o sim dele.
