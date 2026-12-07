@@ -1535,13 +1535,14 @@ proibido e entrou no `AGENTS.md › Never`. Se algo barrar mesmo assim, o agente
 
 ## Handoff
 
-- **POR ONDE RETOMAR (estado em 07/12/2026)**. A `main` tem os PRs até o 18 mais o PR deste registro. O que mudou
+- **POR ONDE RETOMAR (estado em 07/12/2026)**. A `main` tem os PRs até o 20. O que mudou
   desde o handoff de 06/12:
   - *Harness público.* O repositório `whitebeardit/cercando-a-ia-harness` foi aberto em 06/12/2026, com o sim do
     fundador. Antes de abrir, os 20 commits da linha foram conferidos: nenhum leva `book/`, `audio/`, capa, figuras,
     `assets/des/` ou autorizações, e todos usam a identidade noreply. Os dois endereços de repositório que o livro
-    cita (kit e harness) respondem sem login. O GitHub mostra a licença como "Other", e não como MIT; não foi visto
-    o motivo.
+    cita (kit e harness) respondem sem login. O GitHub mostrava a licença como "Other": o `LICENSE` trazia
+    um parágrafo de escopo depois do texto da MIT. O PR 20 deixou só o texto padrão, com o escopo no README, e o
+    snapshot de 07/12 levou a correção; o GitHub mostra "MIT License".
   - *E-book no KDP.* O fundador criou a conta e o título do e-book e o salvou como rascunho: R$ 31,99, plano de 70 %,
     KDP Select, territórios mundiais; DRM e declaração de conteúdo gerado por IA preenchidos por ele. O navegador
     bloqueia o KDP para o agente, que acompanhou pelo chat. Folha de campos em `assets/capa/kdp-metadados.md`.
